@@ -111,7 +111,7 @@ function showResourceDetails(entry, row, infoButton) {
     </div>
     <div class="resource-tree__details-actions">
       <button type="button" class="resource-tree__download resource-tree__details-close" aria-label="Close document details" title="Close details"><i data-lucide="x" class="shrink-0 w-4 h-4"></i></button>
-      ${entry.format === 'PNG' || entry.format === 'PDF' ? `<button type="button" class="resource-tree__details-download" data-resource-view="${escapeHtml(entry.id)}">View</button>` : ''}
+      ${['PNG', 'JPG', 'JPEG', 'WEBP'].includes(entry.format) || entry.format === 'PDF' ? `<button type="button" class="resource-tree__details-download" data-resource-view="${escapeHtml(entry.id)}">View</button>` : ''}
       <a href="${escapeHtml(encodeURI(entry.url))}" download="${escapeHtml(entry.originalFilename)}" class="resource-tree__details-download"><i data-lucide="download" class="shrink-0 w-4 h-4"></i>Download ${escapeHtml(entry.format)}</a>
     </div>
   `;
@@ -349,7 +349,7 @@ async function openPdf(url, generation) {
 }
 
 function showInfographicViewer(entry, trigger) {
-  if (entry.format !== 'PNG' && entry.format !== 'PDF') return;
+  if (!['PNG', 'JPG', 'JPEG', 'WEBP', 'PDF'].includes(entry.format)) return;
   infographicViewerTrigger = trigger;
   infographicViewerTitle.textContent = entry.title;
   infographicViewerCategory.textContent = entry.subtopic ? `${entry.topic} / ${entry.subtopic}` : entry.topic;
@@ -398,7 +398,7 @@ function renderFolder(name, folderId, items, options) {
     <section class="resource-tree__folder${options.nested ? ' resource-tree__folder--nested' : ''}${options.featured ? ' resource-tree__folder--featured' : ''}${expanded ? '' : ' is-collapsed'}" data-category="${escapeHtml(name)}">
       <button type="button" class="resource-tree__folder-toggle" aria-expanded="${expanded ? 'true' : 'false'}" aria-controls="${folderId}">
         <i data-lucide="chevron-down" class="shrink-0 resource-tree__chevron w-4 h-4" aria-hidden="true"></i>
-        <i data-lucide="${options.featured ? 'star' : 'folder-open'}" class="shrink-0 resource-tree__folder-icon w-4 h-4" aria-hidden="true"></i>
+        <i data-lucide="${options.featured ? 'star' : options.newFolder ? 'sparkles' : 'folder-open'}" class="shrink-0 resource-tree__folder-icon w-4 h-4" aria-hidden="true"></i>
         <span>${escapeHtml(name)}</span>
         <span class="resource-tree__count">${options.count}</span>
       </button>
@@ -432,7 +432,7 @@ function renderResources(data) {
     count: featured.length,
     children: []
   }) : '';
-  const foldersHtml = grouped.groups.map((group, index) => {
+  const newEntries = sortWithin(data.filter((entry) => entry.isNew));\n  const newFolderHtml = newEntries.length ? renderFolder('New', 'resource-folder-new', newEntries, {\n    newFolder: true,\n    expanded: false,\n    count: newEntries.length,\n    children: []\n  }) : '';\n  const foldersHtml = grouped.groups.map((group, index) => {
     const direct = sortWithin(group.direct);
     const children = group.children.map((child) => ({ name: child.name, entries: sortWithin(child.entries) }));
     const count = direct.length + children.reduce((total, child) => total + child.entries.length, 0);
