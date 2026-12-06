@@ -293,6 +293,37 @@ Cache headers are configured in `netlify.toml`:
 
 ---
 
+## Progressive Web App Updates
+
+The site registers a root-scoped service worker from `/service-worker.js`.
+The worker uses network-first handling for page navigations and cache-first
+handling for same-origin static assets. The offline page and homepage are
+pre-cached, and older Compass Consult PWA caches are removed on activation.
+
+The update manager in `/pwa-update.js` checks for a new worker when a page
+loads, when the app returns to the foreground, and hourly while it remains
+open. When a new worker is ready, users see a branded **Update available**
+notice. Selecting **Update now** activates the waiting worker and reloads the
+page once the new worker controls it; selecting **Later** leaves the current
+session undisturbed.
+
+The service worker response is configured with `no-cache, no-store,
+must-revalidate` so browsers can detect deployments. The update manager
+revalidates on page loads. Netlify deployments therefore publish the new
+worker and site files together. Updates are checked when the PWA is running;
+mobile operating systems may defer checks while the app is fully closed.
+
+To verify after deployment:
+
+1. Open the live site in a supported browser and confirm the service worker
+   is registered in browser developer tools.
+2. Install/open the PWA and confirm it loads normally.
+3. Deploy a harmless test change to `main`.
+4. Reopen or foreground the installed PWA and wait for the update notice.
+5. Select **Update now** and confirm the new version loads.
+6. Test a page load with the network unavailable to confirm the offline
+   fallback is available.
+
 ## Rollback Procedure
 
 ### Option 1 — Netlify dashboard (fastest)
