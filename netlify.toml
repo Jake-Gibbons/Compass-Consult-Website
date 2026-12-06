@@ -30,6 +30,19 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
+# Service worker must always revalidate so browsers can discover deployments.
+[[headers]]
+  for = "/service-worker.js"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+    Service-Worker-Allowed = "/"
+
+# Update manager is deliberately revalidated on every page load.
+[[headers]]
+  for = "/pwa-update.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
 # CSS / JS — long cache (1 year); Netlify deploy hashes make these safe
 [[headers]]
   for = "/css/*"
