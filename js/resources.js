@@ -432,7 +432,14 @@ function renderResources(data) {
     count: featured.length,
     children: []
   }) : '';
-  const newEntries = sortWithin(data.filter((entry) => entry.isNew));\n  const newFolderHtml = newEntries.length ? renderFolder('New', 'resource-folder-new', newEntries, {\n    newFolder: true,\n    expanded: false,\n    count: newEntries.length,\n    children: []\n  }) : '';\n  const foldersHtml = grouped.groups.map((group, index) => {
+  const newEntries = sortWithin(data.filter((entry) => entry.isNew));
+  const newFolderHtml = newEntries.length ? renderFolder('New', 'resource-folder-new', newEntries, {
+    newFolder: true,
+    expanded: false,
+    count: newEntries.length,
+    children: []
+  }) : '';
+  const foldersHtml = grouped.groups.map((group, index) => {
     const direct = sortWithin(group.direct);
     const children = group.children.map((child) => ({ name: child.name, entries: sortWithin(child.entries) }));
     const count = direct.length + children.reduce((total, child) => total + child.entries.length, 0);
@@ -451,6 +458,7 @@ function renderResources(data) {
       <span class="resource-tree__breadcrumb" aria-label="Current directory">/ supplied folder</span>
     </div>
     ${featuredHtml}
+    ${newFolderHtml}
     ${foldersHtml}
   `;
 
