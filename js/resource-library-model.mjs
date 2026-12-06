@@ -114,7 +114,7 @@ export function topicSlug(topic) {
  * @returns {string[]}
  */
 export function directoriesForFormat(format) {
-  if (format === 'PNG') return ['infographics'];
+  if (['PNG', 'JPG', 'JPEG', 'WEBP'].includes(format)) return ['infographics'];
   return ['files'];
 }
 
@@ -397,7 +397,7 @@ export function renderResourceRow(entry) {
   ].join('');
   const dateLabel = entry.documentDateLabel || 'Date not stated on the file';
   const sizeLabel = formatBytes(entry.bytes);
-  const canView = entry.format === 'PNG' || entry.format === 'PDF';
+  const canView = ['PNG', 'JPG', 'JPEG', 'WEBP'].includes(entry.format) || entry.format === 'PDF';
   const thumb = previewUrl
     ? `<img class="resource-tree__thumb" src="${escapeHtml(previewUrl)}" alt="${escapeHtml(entry.alt || entry.title)}" width="${Number(entry.previewWidth) || 480}" height="${Number(entry.previewHeight) || 640}" loading="lazy" decoding="async" fetchpriority="low">`
     : '';
