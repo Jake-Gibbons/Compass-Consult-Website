@@ -4,6 +4,7 @@
 
   const NOTICE_ID = "compass-pwa-update-notice";
   let refreshing = false;
+  const hadControllerAtStartup = Boolean(navigator.serviceWorker.controller);
 
   function showUpdateNotice(registration) {
     if (document.getElementById(NOTICE_ID)) return;
@@ -82,7 +83,7 @@
     .catch((error) => console.warn("Compass Consult PWA update check unavailable:", error));
 
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (refreshing) return;
+    if (!hadControllerAtStartup || refreshing) return;
     refreshing = true;
     window.location.reload();
   });
