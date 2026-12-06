@@ -59,7 +59,7 @@ function formatFor(ext) {
 }
 
 function previewKindFor(format) {
-  if (format === 'PNG') return 'image';
+  if (['PNG', 'JPG', 'JPEG', 'WEBP'].includes(format)) return 'image';
   if (format === 'PDF') return 'pdf-page';
   return 'format-label';
 }
@@ -68,7 +68,7 @@ function documentTypeFor(filename, format) {
   const lower = filename.toLowerCase();
   if (format === 'PPTX') return 'Presentations';
   if (format === 'DOCX') return 'Guides';
-  if (format === 'PNG') return 'Infographics';
+  if (['PNG', 'JPG', 'JPEG', 'WEBP'].includes(format)) return 'Infographics';
   if (lower.includes('blog')) return 'Blogs';
   if (lower.includes('white paper') || lower.includes('whitepaper')) return 'Whitepapers';
   if (lower.includes('briefing') || lower.includes('update') || lower.includes('synopsis')) return 'Briefings';
@@ -141,7 +141,7 @@ async function syncResources() {
       origin: 'sync',
       aliasOf: ''
     };
-    entry.alt = format === 'PNG'
+    entry.alt = ['PNG', 'JPG', 'JPEG', 'WEBP'].includes(format)
       ? `Infographic: ${entry.title}.`
       : format === 'PDF'
         ? `First page of ${entry.title}.`
