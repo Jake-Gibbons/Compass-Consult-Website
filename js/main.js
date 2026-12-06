@@ -72,7 +72,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeSidebarScrollIndicator(); // Show/hide sidebar scroll hint
   initializeNewsletterForm();        // Newsletter subscription via the subscriber API
   initializeContactForm();           // Contact enquiry form via Netlify Forms
-  registerServiceWorker();           // Enable installability/offline shell support
 });
 
 // Fallback: re-init ticker on window.load if images weren't measured at DOMContentLoaded
@@ -1891,30 +1890,6 @@ function initializeTicker() {
   viewport._emblaInstance = embla;
   embla.on('pointerDown', () => viewport.classList.add('is-dragging'));
   embla.on('pointerUp', () => viewport.classList.remove('is-dragging'));
-}
-
-/**
- * Registers the PWA service worker for installability and offline support.
- */
-function registerServiceWorker() {
-  if (!('serviceWorker' in navigator)) {
-    return;
-  }
-
-  window.addEventListener('load', () => {
-    const hadController = Boolean(navigator.serviceWorker.controller);
-    let refreshing = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!hadController || refreshing) {
-        return;
-      }
-      refreshing = true;
-      window.location.reload();
-    });
-    navigator.serviceWorker.register('/sw.js').catch(() => {
-      // Gracefully degrade when service worker registration is unavailable.
-    });
-  });
 }
 
 // ---------------------------------------------------------------------------
