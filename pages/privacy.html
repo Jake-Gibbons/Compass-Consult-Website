@@ -32,9 +32,6 @@
     <!-- Preload LCP image (logo) for faster paint -->
     <link rel="preload" href="/assets/logos/optimized/Logo-640.webp" as="image" type="image/webp" imagesrcset="/assets/logos/optimized/Logo-320.webp 320w, /assets/logos/optimized/Logo-640.webp 640w, /assets/logos/optimized/Logo-960.webp 960w" imagesizes="(max-width: 640px) 180px, (max-width: 1024px) 240px, 280px">
     <!-- Google Fonts — Plus Jakarta Sans (weights 300–700) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
     <!-- Pre-built Tailwind CSS (replaces CDN runtime — 47 KB vs 3 MB) -->
     <link rel="stylesheet" href="/css/tailwind.min.d6d89805.css">
     <!-- Inline styles for page-specific utility classes and component overrides
@@ -56,6 +53,7 @@
     <!-- Site-wide custom stylesheet (animations, layout fixes, components) -->
     <link rel="stylesheet" href="/css/main.9eb98478.css">
     <link rel="stylesheet" href="/css/aos.1aa8845f.css">
+<style id="local-font-fallback">body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}</style>
 </head>
 <body class="font-sans text-gray-600 bg-gray-50 antialiased w-full overflow-x-hidden">
     <!-- Skip navigation — allows keyboard users to bypass the navigation -->
@@ -228,7 +226,7 @@
                     <section>
                         <h2 class="text-xl font-bold text-compass-purple mb-4">7. Cookies and Analytics</h2>
                         <p class="leading-relaxed mb-4">
-                            We use cookies and similar technologies to operate the website. This includes an essential cookie that stores your consent choice and, if you opt in, a functional cookie that remembers the last page you viewed so we can offer a quick return link. Details are provided in our <a href="/pages/cookies.html" class="text-compass-teal underline hover:text-compass-purple transition-colors">Cookie Policy</a>.
+                            We use an essential cookie to remember your cookie choices. If you enable Functional preferences, the resource library stores your selected directory, view, sort order, filter and search text in local storage so these settings can be restored on a later visit. After you subscribe to the newsletter, a separate first-party cookie stores the email address and/or subscriber ID returned by the newsletter service so this device can display your subscription status and unsubscribe control. Details are provided in our <a href="/pages/cookies.html" class="text-compass-teal underline hover:text-compass-purple transition-colors">Cookie Policy</a>.
                         </p>
                         <p class="leading-relaxed">
                             Where required, we request consent before placing non-essential cookies. You can manage cookie preferences via the website's cookie controls or your browser settings.
@@ -417,7 +415,7 @@
     <!-- main.js: site-wide behaviour (navigation, animations, accessibility) -->
     <script src="/js/aos.min.a5005b2e.js"></script>
     <script defer src="/js/lucide.min.d48e1138.js"></script>
-    <script defer src="/js/main.70cbe9c0.js?v=20261208-cookie"></script>
+    <script defer src="/js/main.70cbe9c0.js?v=20261208-consent-audit"></script>
     <!-- policy-date.js: formats #date as UK ordinal before deferred main.js runs -->
     <script src="/js/policy-date.js"></script>
     <script defer src="/pwa-update.js"></script>
