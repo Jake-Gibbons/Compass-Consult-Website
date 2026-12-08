@@ -31,6 +31,14 @@ const infographicViewerOpen = document.getElementById('infographicViewerOpen');
 const scopeButtons = document.querySelectorAll('.resource-window__scope');
 const directoryButtons = document.querySelectorAll('[data-directory]');
 const stateStorageKey = 'compass-resource-library-state';
+function hasFunctionalStorageConsent() {
+  const api = window.CompassConsultCookieConsent;
+  if (api && typeof api.hasConsent === 'function') return Boolean(api.hasConsent('functional'));
+  const raw = document.cookie.split(';').map((part) => part.trim()).find((part) => part.startsWith('compass_cookie_preferences='));
+  if (!raw) return false;
+  try { return JSON.parse(decodeURIComponent(raw.slice('compass_cookie_preferences='.length))).functional === true; }
+  catch { return false; }
+}
 
 let infographicViewerTrigger = null;
 const viewerState = {
@@ -62,6 +70,7 @@ function renderResourceIcons() {
 }
 
 function saveDirectoryState() {
+  if (!hasFunctionalStorageConsent()) return;
   try {
     localStorage.setItem(stateStorageKey, JSON.stringify({
       directory: currentDirectory,
@@ -675,7 +684,9 @@ async function loadCatalogue() {
 
 function readSavedState() {
   let savedState = {};
-  try {
+  if (!hasFunctionalStorageConsent()) {
+    try { localStorage.removeItem(stateStorageKey); } catch {}
+  } else try {
     savedState = JSON.parse(localStorage.getItem(stateStorageKey) || '{}');
   } catch {
     savedState = {};
@@ -686,6 +697,12 @@ function readSavedState() {
   searchInput.value = savedState.search || '';
   scopeButtons.forEach((button) => button.classList.toggle('is-active', button.dataset.scope === currentScope));
 }
+
+document.addEventListener('compass:cookie-consent-updated', (event) => {
+  if (!event.detail?.functional) {
+    try { localStorage.removeItem(stateStorageKey); } catch {}
+  }
+});
 
 readSavedState();
 bindControls();
