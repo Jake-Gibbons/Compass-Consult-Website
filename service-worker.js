@@ -5,6 +5,7 @@
 const CACHE_PREFIX = "compass-consult-pwa-";
 const CACHE_NAME = `${CACHE_PREFIX}v1`;
 const OFFLINE_URL = "/offline.html";
+let cachingEnabled = true;
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -28,12 +29,17 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("message", (event) => {
   if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
+  if (event.data?.type === "DISABLE_CACHING") {
+    cachingEnabled = false;
+    event.waitUntil(caches.delete(CACHE_NAME));
+  }
+  if (event.data?.type === "ENABLE_CACHING") cachingEnabled = true;
 });
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
-  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (!cachingEnabled || request.method !== "GET" || url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/.netlify/") || url.pathname.startsWith("/api/") || url.pathname === "/pwa-update.js") return;
 
   if (request.mode === "navigate") {
