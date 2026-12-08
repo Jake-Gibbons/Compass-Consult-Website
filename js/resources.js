@@ -62,7 +62,12 @@ function renderResourceIcons() {
 }
 
 function hasFunctionalStorageConsent() {
-  return Boolean(window.CompassConsultCookieConsent?.hasConsent?.('functional'));
+  const api = window.CompassConsultCookieConsent;
+  if (api && typeof api.hasConsent === 'function') return Boolean(api.hasConsent('functional'));
+  const raw = document.cookie.split(';').map((part) => part.trim()).find((part) => part.startsWith('compass_cookie_preferences='));
+  if (!raw) return false;
+  try { return JSON.parse(decodeURIComponent(raw.slice('compass_cookie_preferences='.length))).functional === true; }
+  catch { return false; }
 }
 
 function saveDirectoryState() {
