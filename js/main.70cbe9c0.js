@@ -2,7 +2,6 @@ function initializeEventPagination(){document.querySelectorAll(".events-collecti
   ensureCookieConsentStyles();
   const ui=createCookieConsentUi();
   if(!ui)return;
-  const isCookiePage=canonicalizePath(window.location.pathname)==="/pages/cookies.html";
   let preferences=readStoredCookieConsent();
   let returnFocus=null;
   const syncForm=value=>{
