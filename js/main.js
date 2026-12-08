@@ -101,7 +101,6 @@ function initializeCookieConsent() {
     return;
   }
 
-  const isCookiePolicyPage = canonicalizePath(window.location.pathname) === '/pages/cookies.html';
   let currentConsent = readStoredCookieConsent();
 
   const syncForm = (consent) => {
@@ -129,7 +128,7 @@ function initializeCookieConsent() {
     currentConsent = saveCookieConsent(nextConsent);
     syncForm(currentConsent);
     ui.banner.hidden = true;
-    ui.trigger.hidden = !isCookiePolicyPage;
+    ui.trigger.hidden = false;
     closePanel();
     applyCookieConsent(currentConsent, true);
   };
@@ -176,7 +175,7 @@ function initializeCookieConsent() {
   bindCookiePreferenceTriggers(openPanel);
   syncForm(currentConsent || buildCookieConsent());
   ui.banner.hidden = Boolean(currentConsent);
-  ui.trigger.hidden = !currentConsent || !isCookiePolicyPage;
+  ui.trigger.hidden = !currentConsent;
   applyCookieConsent(currentConsent || buildCookieConsent());
 
   window.CompassConsultCookieConsent = {
@@ -577,7 +576,7 @@ function createCookieConsentUi() {
     '          <input type="checkbox" checked disabled>',
     '          <span>',
     '            <strong>Strictly necessary</strong>',
-    '            <p>Stores your consent choice and supports essential site functions such as forms and security controls.</p>',
+    '            <p>Required for core website functions, security and remembering your cookie choice. A separate service cookie is created only if you submit the newsletter form, so this device can remember your subscription and offer an unsubscribe control.</p>',
     '            <small>Always active</small>',
     '          </span>',
     '        </label>',
@@ -585,7 +584,7 @@ function createCookieConsentUi() {
     '          <input type="checkbox" name="functional">',
     '          <span>',
     '            <strong>Functional</strong>',
-    '            <p>Reserved for optional convenience features if we introduce them later. No non-essential functional cookies are set by default.</p>',
+    '            <p>Remembers your resource-library search, filter, view and sort preferences on this device and enables offline site caching. These features are stored only if you enable Functional preferences.</p>',
     '            <small>Optional</small>',
     '          </span>',
     '        </label>',
@@ -643,7 +642,6 @@ function applyCookieConsent(consent, shouldBroadcast = false) {
   document.documentElement.dataset.cookieMarketing = String(normalizedConsent.marketing);
 
   activateDeferredCookieAssets(normalizedConsent);
-  deleteCookie('compass_last_page');
 
   if (shouldBroadcast) {
     document.dispatchEvent(
@@ -669,34 +667,41 @@ function activateDeferredCookieAssets(consent) {
 
     if (element.tagName === 'SCRIPT') {
       const script = /** @type {HTMLScriptElement} */ (element);
-      if (!isAllowed || script.dataset.cookieActivated === 'true' || script.type !== 'text/plain') {
+      if (!isAllowed) {
+        if (script.dataset.cookieActivated === 'true') {
+          const liveScript = script.nextElementSibling;
+          if (liveScript?.dataset.ccActivatedCategory === category) {
+            window.dispatchEvent(new CustomEvent('compass:cookie-category-revoked', { detail: { category } }));
+            liveScript.remove();
+          }
+          delete script.dataset.cookieActivated;
+        }
         return;
       }
+      if (script.dataset.cookieActivated === 'true' || script.type !== 'text/plain') return;
 
       const liveScript = document.createElement('script');
       Array.from(script.attributes).forEach((attribute) => {
-        if (attribute.name === 'type' || attribute.name.startsWith('data-cookie-')) {
-          return;
-        }
-
+        if (attribute.name === 'type' || attribute.name.startsWith('data-cookie-')) return;
         liveScript.setAttribute(attribute.name, attribute.value);
       });
-
-      if (script.dataset.cookieSrc) {
-        liveScript.src = script.dataset.cookieSrc;
-      } else {
-        liveScript.textContent = script.textContent;
-      }
-
+      liveScript.dataset.ccActivatedCategory = category;
+      if (script.dataset.cookieSrc) liveScript.src = script.dataset.cookieSrc;
+      else liveScript.textContent = script.textContent;
       script.dataset.cookieActivated = 'true';
       script.parentNode.insertBefore(liveScript, script.nextSibling);
       return;
     }
 
-    if (element.tagName === 'IFRAME' && isAllowed) {
+    if (element.tagName === 'IFRAME') {
       const frame = /** @type {HTMLIFrameElement} */ (element);
-      if (frame.dataset.cookieSrc && frame.getAttribute('src') !== frame.dataset.cookieSrc) {
-        frame.setAttribute('src', frame.dataset.cookieSrc);
+      if (isAllowed) {
+        if (frame.dataset.cookieSrc && frame.getAttribute('src') !== frame.dataset.cookieSrc) {
+          frame.setAttribute('src', frame.dataset.cookieSrc);
+        }
+      } else if (frame.dataset.cookieSrc) {
+        frame.removeAttribute('src');
+        frame.removeAttribute('srcdoc');
       }
     }
   });
@@ -2012,6 +2017,13 @@ function initializeNewsletterForm() {
     form.setAttribute('method', 'POST');
     const feedbackElement = ensureNewsletterFeedbackElement(form);
     const unsubscribeUi = ensureNewsletterUnsubscribeElement(form, feedbackElement);
+    if (!form.querySelector('[data-newsletter-cookie-notice]')) {
+      const notice = document.createElement('p');
+      notice.dataset.newsletterCookieNotice = 'true';
+      notice.className = 'mt-2 text-xs leading-relaxed text-gray-500';
+      notice.textContent = 'If you subscribe, this device stores a first-party cookie for up to 12 months to remember your subscription and provide an unsubscribe control. It is only set after you submit this form.';
+      form.appendChild(notice);
+    }
 
     unsubscribeUi.button.addEventListener('click', async () => {
       const subscription = readStoredNewsletterSubscription();
