@@ -1,4 +1,5 @@
-const CACHE_VERSION = 'compass-static-v12';
+const CACHE_VERSION = 'compass-static-v13';
+let cachingEnabled = true;
 const APP_SHELL_ASSETS = [
   '/offline.html',
   '/assets/icons/favicon/site.webmanifest',
@@ -33,6 +34,11 @@ function isCacheableStaticAsset(requestUrl, request) {
   );
 }
 
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'DISABLE_CACHING') { cachingEnabled = false; event.waitUntil(caches.delete(CACHE_VERSION)); }
+  if (event.data?.type === 'ENABLE_CACHING') cachingEnabled = true;
+});
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION).then((cache) => cache.addAll(APP_SHELL_ASSETS))
@@ -54,7 +60,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') {
+  if (!cachingEnabled || event.request.method !== 'GET') {
     return;
   }
 
