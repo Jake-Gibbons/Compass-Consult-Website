@@ -63,20 +63,15 @@ function transform(src, filePath) {
   );
 
   // -------------------------------------------------------------------------
-  // 4 & 5. Replace the Google Fonts link with preconnect + Google Fonts + Tailwind CSS link
-  // -------------------------------------------------------------------------
-  const googleFontsComment = /[ \t]*<!-- Google Fonts[^\n]*\n[ \t]*<link href="https:\/\/fonts\.googleapis\.com\/css2[^"]*" rel="stylesheet">/;
-  const replacement = `    <!-- Google Fonts — Plus Jakarta Sans (weights 300–700) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Pre-built Tailwind CSS (replaces CDN runtime — 47 KB vs 3 MB) -->
-    <link rel="stylesheet" href="/css/tailwind.min.css">`;
-
-  if (googleFontsComment.test(out)) {
-    out = out.replace(googleFontsComment, replacement);
+  // 4 & 5. Remove third-party Google Fonts and use the local system font stack.
+  // Fonts are intentionally self-contained: no external font requests are made.
+  out = out.replace(/[ \\t]*<!-- Google Fonts[^\\n]*\\n/g, '');
+  out = out.replace(/[ \\t]*<link rel="preconnect" href="https:\\/\\/fonts\\.(?:googleapis|gstatic)\\.com"[^>]*>\\s*/g, '');
+  out = out.replace(/[ \\t]*<link[^>]+href="https:\\/\\/fonts\\.googleapis\\.com\\/css2[^"]*"[^>]*>\\s*/g, '');
+  if (!out.includes('id="local-font-fallback"')) {
+    out = out.replace('</head>', '<style id="local-font-fallback">body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}</style>\\n</head>');
   }
-
+  // Keep the pre-built Tailwind stylesheet self-hosted.
   // -------------------------------------------------------------------------
   // 6. Replace AOS CDN CSS link with self-hosted version
   // -------------------------------------------------------------------------
