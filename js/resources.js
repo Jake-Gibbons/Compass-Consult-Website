@@ -61,7 +61,12 @@ function renderResourceIcons() {
   }
 }
 
+function hasFunctionalStorageConsent() {
+  return Boolean(window.CompassConsultCookieConsent?.hasConsent?.('functional'));
+}
+
 function saveDirectoryState() {
+  if (!hasFunctionalStorageConsent()) return;
   try {
     localStorage.setItem(stateStorageKey, JSON.stringify({
       directory: currentDirectory,
@@ -683,7 +688,9 @@ async function loadCatalogue() {
 
 function readSavedState() {
   let savedState = {};
-  try {
+  if (!hasFunctionalStorageConsent()) {
+    try { localStorage.removeItem(stateStorageKey); } catch {}
+  } else try {
     savedState = JSON.parse(localStorage.getItem(stateStorageKey) || '{}');
   } catch {
     savedState = {};
@@ -694,6 +701,12 @@ function readSavedState() {
   searchInput.value = savedState.search || '';
   scopeButtons.forEach((button) => button.classList.toggle('is-active', button.dataset.scope === currentScope));
 }
+
+document.addEventListener('compass:cookie-consent-updated', (event) => {
+  if (!event.detail?.functional) {
+    try { localStorage.removeItem(stateStorageKey); } catch {}
+  }
+});
 
 readSavedState();
 bindControls();
