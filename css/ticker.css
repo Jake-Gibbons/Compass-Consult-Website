@@ -37,13 +37,13 @@
 }
 .embla-ticker img,
 .ticker-img {
-  height: 35px !important;
-  max-height: 35px !important;
+  display: block !important;
   width: auto !important;
+  height: auto !important;
   max-width: 160px !important;
+  max-height: 35px !important;
   object-fit: contain !important;
   object-position: center !important;
-  display: block !important;
 }
 .ticker-link {
   display: inline-flex !important;
@@ -77,7 +77,7 @@ div:has(> .flex > #clients-ticker) {
   }
   .embla-ticker img,
   .ticker-img {
-    height: 30px !important;
+    height: auto !important;
     max-height: 30px !important;
     max-width: 130px !important;
   }
