@@ -134,8 +134,9 @@
         .gov-tickers:hover .gov-ticker__track,
         .gov-tickers:focus-within .gov-ticker__track { animation-play-state: paused; }
         .gov-ticker__set { display: flex; align-items: center; gap: 2.75rem; margin: 0; padding: 0 2.75rem 0 0; list-style: none; }
-        .gov-ticker__logo { display: flex; align-items: center; justify-content: center; flex: none; }
-        .gov-ticker__logo img { display: block; height: var(--gov-logo-height, 38px); width: auto; max-width: none; object-fit: contain; object-position: center; }
+        .gov-ticker__logo { display: flex; align-items: center; justify-content: center; flex: none; width: max-content; max-width: 300px; padding-inline: 0.5rem; }
+        /* Preserve supplied government artwork: scale proportionally, never crop, recolour, stretch or apply effects. */
+        .gov-ticker__logo img { display: block; height: var(--gov-logo-height, 38px); width: auto; max-width: 100%; object-fit: contain; object-position: center; filter: none; transform: none; }
         .gov-ticker--wordmark { --gov-logo-height: 38px; --gov-ticker-duration: 79s; }
         .gov-ticker--stacked { --gov-logo-height: 72px; --gov-ticker-duration: 75s; }
         .gov-ticker__logo--gla { --gov-logo-height: 24px; }
@@ -151,6 +152,7 @@
             .gov-ticker__logo--gla { --gov-logo-height: 19px; }
             .gov-ticker__logo--hmpps { --gov-logo-height: 41px; }
             .gov-ticker__logo--dwp { --gov-logo-height: 36px; }
+            .gov-ticker__logo { max-width: 220px; padding-inline: 0.25rem; }
             .gov-ticker__set { gap: 1.75rem; padding-right: 1.75rem; }
         }
         @media (min-width: 640px) {
