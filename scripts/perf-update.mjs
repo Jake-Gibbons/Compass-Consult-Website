@@ -65,11 +65,10 @@ function transform(src, filePath) {
   // -------------------------------------------------------------------------
   // 4 & 5. Remove third-party Google Fonts and use the local system font stack.
   // Fonts are intentionally self-contained: no external font requests are made.
-  out = out.replace(/[ \\t]*<!-- Google Fonts[^\\n]*\\n/g, '');
-  out = out.replace(/[ \\t]*<link rel="preconnect" href="https:\\/\\/fonts\\.(?:googleapis|gstatic)\\.com"[^>]*>\\s*/g, '');
-  out = out.replace(/[ \\t]*<link[^>]+href="https:\\/\\/fonts\\.googleapis\\.com\\/css2[^"]*"[^>]*>\\s*/g, '');
+  out = out.replace(/[ \t]*<!-- Google Fonts[^\n]*\n/g, '');
+  out = out.replace(/[ \t]*<link[^>]+(?:fonts\.googleapis\.com|fonts\.gstatic\.com)[^>]*>\s*/g, '');
   if (!out.includes('id="local-font-fallback"')) {
-    out = out.replace('</head>', '<style id="local-font-fallback">body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}</style>\\n</head>');
+    out = out.replace('</head>', '<style id="local-font-fallback">body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}</style>\n</head>');
   }
   // Keep the pre-built Tailwind stylesheet self-hosted.
   // -------------------------------------------------------------------------
