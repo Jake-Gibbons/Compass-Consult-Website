@@ -33,9 +33,6 @@
     <!-- Preload LCP image (logo) for faster paint -->
     <link rel="preload" href="/assets/logos/optimized/Logo-640.webp" as="image" type="image/webp" imagesrcset="/assets/logos/optimized/Logo-320.webp 320w, /assets/logos/optimized/Logo-640.webp 640w, /assets/logos/optimized/Logo-960.webp 960w" imagesizes="(max-width: 640px) 180px, (max-width: 1024px) 240px, 280px">
     <!-- Google Fonts — Plus Jakarta Sans (weights 300–700) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
     <!-- Pre-built Tailwind CSS (replaces CDN runtime — 47 KB vs 3 MB) -->
     <link rel="stylesheet" href="/css/tailwind.min.d6d89805.css">
     <!-- Inline styles for page-specific utility classes and component overrides
@@ -57,6 +54,7 @@
     <!-- Site-wide custom stylesheet (animations, layout fixes, components) -->
     <link rel="stylesheet" href="/css/main.9eb98478.css">
     <link rel="stylesheet" href="/css/aos.1aa8845f.css">
+<style id="local-font-fallback">body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}</style>
 </head>
 <body class="font-sans text-gray-600 bg-gray-50 antialiased w-full overflow-x-hidden">
     <!-- Skip navigation — allows keyboard users to bypass the navigation -->
@@ -185,8 +183,10 @@
                         <h2 class="text-xl font-bold text-compass-purple mb-4">3. Cookies We Currently Use</h2>
                         <p class="leading-relaxed mb-4">The table below summarises the cookies currently used by the website or enabled by your preferences:</p>
                         <ul class="list-disc pl-5 space-y-2">
-                            <li><strong>compass_cookie_preferences</strong> - essential - stored for up to 180 days - remembers whether you accepted, rejected, or customised cookie settings.</li>
-                            <li><strong>Netlify technical cookies</strong> - essential - usually session-based or short-lived - may be used when forms are submitted or to support core hosting functionality.</li>
+                            <li><strong>compass_cookie_preferences</strong> - essential - stored for up to 180 days - remembers your cookie choices so we do not repeatedly ask you.</li>
+                            <li><strong>compass_newsletter_subscription</strong> - functional service cookie - stored for up to 365 days after you subscribe - stores the email address and/or subscriber ID returned by the newsletter service so this device can show your subscription status and offer an unsubscribe control. It is created only after you submit the newsletter form. You can remove it using the unsubscribe control or by clearing your browser cookies.</li>
+                            <li><strong>compass-resource-library-state</strong> - functional local storage - stored until removed - remembers the resource library directory, view, sort, filter and search preferences. It is only saved when you enable Functional preferences and is deleted when you withdraw that permission.</li>
+                            <li><strong>Hosting and form processing</strong> - Netlify processes requests for hosting and form handling. Any cookies or other device storage set by the hosting or form service must be confirmed against the live production configuration; this policy does not assume that every Netlify cookie is present on every visit.</li>
                             <li><strong>No standalone functional, analytics, or marketing cookies are set by default</strong> - optional categories remain inactive unless future features are added and consented to.</li>
                         </ul>
                         <p class="leading-relaxed mt-4">If additional optional tools are introduced in future, we will update this policy before those cookies are activated.</p>
@@ -198,8 +198,9 @@
                             In some cases, trusted third parties may set cookies when their services are used on our website. At present, the main examples are:
                         </p>
                         <ul class="list-disc pl-5 space-y-2">
-                            <li><strong>Netlify:</strong> Our website is hosted on Netlify, which may set technical cookies related to form submissions and site functionality.</li>
-                            <li><strong>Embedded Content:</strong> If we add videos, maps, or other third-party embeds, those providers may set their own cookies once the content is loaded and, where required, once you have consented.</li>
+                            <li><strong>Netlify:</strong> Our website is hosted on Netlify. Netlify processes hosting and form requests and may use technical storage where required for those services. We will update this policy if our live configuration introduces additional storage or tracking.</li>
+                            <li><strong>Google Fonts:</strong> The website no longer loads fonts from Google. Fonts use the visitor’s local system font stack, so pages do not make a Google Fonts request.</li>
+                            <li><strong>Embedded Content:</strong> If we add videos, maps, or other third-party embeds, those providers may access device information or set storage when loaded. We will hold them back until the relevant consent is given where required.</li>
                             <li><strong>Future Analytics or Campaign Tools:</strong> If these are introduced later, they will be configured so they only load after the relevant consent category has been accepted.</li>
                         </ul>
                         <p class="leading-relaxed mt-4">
@@ -328,7 +329,7 @@
     <!-- main.js: site-wide behaviour (navigation, animations, accessibility) -->
     <script src="/js/aos.min.a5005b2e.js"></script>
     <script defer src="/js/lucide.min.d48e1138.js"></script>
-    <script defer src="/js/main.70cbe9c0.js?v=20261208-cookie"></script>
+    <script defer src="/js/main.70cbe9c0.js?v=20261208-consent-audit"></script>
     <!-- policy-date.js: formats #date as UK ordinal before deferred main.js runs -->
     <script src="/js/policy-date.js"></script>
     <script defer src="/pwa-update.js"></script>
