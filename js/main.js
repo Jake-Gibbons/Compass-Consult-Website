@@ -173,7 +173,7 @@ function initializeCookieConsent() {
   bindCookiePreferenceTriggers(openPanel);
   syncForm(currentConsent || buildCookieConsent());
   ui.banner.hidden = Boolean(currentConsent);
-  ui.trigger.hidden = !currentConsent;
+  ui.trigger.hidden = false;
   applyCookieConsent(currentConsent || buildCookieConsent());
 
   window.CompassConsultCookieConsent = {
