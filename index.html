@@ -135,19 +135,19 @@
         /* Preserve supplied government artwork: scale proportionally, never crop, recolour, stretch or apply effects. */
         .gov-ticker__logo img { display: block; height: var(--gov-logo-height, 38px); width: auto; max-width: 100%; object-fit: contain; object-position: center; filter: none; transform: none; }
         .gov-ticker--wordmark { --gov-logo-height: 38px; --gov-ticker-duration: 79s; }
-        .gov-ticker--stacked { --gov-logo-height: 72px; --gov-ticker-duration: 75s; }
-        .gov-ticker__logo--gla { --gov-logo-height: 24px; }
-        .gov-ticker__logo--hmpps { --gov-logo-height: 52px; }
-        .gov-ticker__logo--dwp { --gov-logo-height: 46px; }
+        .gov-ticker--stacked { --gov-logo-height: 48px; --gov-ticker-duration: 75s; }
+        .gov-ticker__logo--gla { --gov-logo-height: 32px; max-width: 400px; }
+        .gov-ticker__logo--hmpps { --gov-logo-height: 48px; }
+        .gov-ticker__logo--dwp { --gov-logo-height: 42px; }
         .trusted-values li { display: flex; gap: 0.75rem; align-items: flex-start; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.85rem; padding: 0.9rem; }
         .trusted-icon { width: 2.5rem; height: 2.5rem; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: #f5f3ff; color: #483086; }
         .trusted-icon svg { width: 1.25rem; height: 1.25rem; }
         .trusted-values p { margin: 0.15rem 0 0; color: #1f2937; font-weight: 700; line-height: 1.4; }
         @media (max-width: 639px) {
             .gov-ticker--wordmark { --gov-logo-height: 30px; }
-            .gov-ticker--stacked { --gov-logo-height: 56px; }
-            .gov-ticker__logo--gla { --gov-logo-height: 19px; }
-            .gov-ticker__logo--hmpps { --gov-logo-height: 41px; }
+            .gov-ticker--stacked { --gov-logo-height: 42px; }
+            .gov-ticker__logo--gla { --gov-logo-height: 24px; max-width: 320px; }
+            .gov-ticker__logo--hmpps { --gov-logo-height: 40px; }
             .gov-ticker__logo--dwp { --gov-logo-height: 36px; }
             .gov-ticker__logo { max-width: 220px; padding-inline: 0.25rem; }
             .gov-ticker__set { gap: 1.75rem; padding-right: 1.75rem; }
@@ -386,9 +386,9 @@
         <section class="pb-16 lg:pb-20" aria-labelledby="trusted-gov-heading">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="trusted-panel">
-                    <h2 id="trusted-gov-heading">Trusted by government</h2>
-                    <p class="trusted-tagline">Proven experience. Trusted partnerships. Excellent delivery.</p>
-                    <p class="trusted-callout">We are proud to deliver high-quality, impactful services for key government departments and public sector partners across the UK.</p>
+                    <h2 id="trusted-gov-heading">Public sector experience</h2>
+                    <p class="trusted-tagline">Experience. Collaboration. Delivery.</p>
+                    <p class="trusted-callout">Our work spans government departments, agencies and public sector partners across the UK.</p>
                     <div class="gov-tickers" role="group" aria-label="Government departments and public sector partners">
                         <div class="gov-ticker gov-ticker--wordmark" data-ticker data-ticker-direction="left" tabindex="0">
                             <div class="gov-ticker__viewport">
