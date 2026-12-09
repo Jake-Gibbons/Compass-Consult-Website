@@ -52,7 +52,6 @@ function initializeEventPagination() {
 document.addEventListener('DOMContentLoaded', () => {
   initializeEventPagination();
   initializeCookieConsent();     // Ask for consent, persist preferences, and apply cookie-driven UX
-  initializeButtonIcons();      // Add icons to text-based buttons before Lucide renders
   initializeIcons();            // Render Lucide SVG icons
   initializeYearAndDate();      // Inject current year / date into placeholders
   initializeMobileMenu();       // Wire up the hamburger navigation
@@ -217,9 +216,9 @@ function ensureCookieConsentStyles() {
     .cc-cookie-button-primary,.cc-cookie-button-secondary{background:#483086;color:#fff}
     .cc-cookie-button-primary:hover,.cc-cookie-button-secondary:hover{background:#38246f}
     .cc-cookie-button-ghost{background:#fff;color:#39266f;border-color:#77718b}
-    .cc-cookie-trigger{position:fixed;right:1rem;bottom:1rem;z-index:80;padding:.65rem 1rem;border:1px solid #d1d5db;
-      border-radius:.45rem;background:#fff;color:#29243c;box-shadow:0 4px 16px rgba(15,23,42,.12);
-      font:inherit;font-size:.9rem;font-weight:650;cursor:pointer}
+    .cc-cookie-trigger{display:inline-flex;align-items:center;padding:0;border:0;border-radius:0;background:transparent;color:#9ca3af;box-shadow:none;font:inherit;font-size:inherit;font-weight:400;text-align:left;text-decoration:none;cursor:pointer}
+    .cc-cookie-trigger:hover{color:#fff;text-decoration:underline;text-underline-offset:.2em}
+    .cookie-settings-footer-item{margin-top:1rem}
     .cc-cookie-overlay{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:1rem;background:rgba(17,24,39,.58)}
     .cc-cookie-panel{width:min(100%,42rem);max-height:calc(100dvh - 2rem);overflow:auto;padding:1.5rem;background:#fff;color:#202334;
       border:1px solid #e5e7eb;border-radius:.75rem;box-shadow:0 24px 70px rgba(0,0,0,.28)}
@@ -329,6 +328,16 @@ function createCookieConsentUi() {
   ].join('');
 
   document.body.appendChild(wrapper);
+
+  const cookiePolicyLink = document.querySelector('footer a[href="/pages/cookies.html"]');
+  if (cookiePolicyLink) {
+    const settingsItem = document.createElement('li');
+    settingsItem.className = 'cookie-settings-footer-item';
+    const trigger = wrapper.querySelector('#cc-cookie-trigger');
+    trigger.classList.add('cc-cookie-trigger--footer');
+    settingsItem.appendChild(trigger);
+    cookiePolicyLink.closest('li').insertAdjacentElement('afterend', settingsItem);
+  }
 
   return {
     banner: document.getElementById('cc-cookie-banner'),
