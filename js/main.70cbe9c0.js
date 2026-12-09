@@ -1,4 +1,4 @@
-function initializeEventPagination(){document.querySelectorAll(".events-collection").forEach(t=>{if(t.closest("[data-events-managed]"))return;const n=Array.from(t.children);if(n.length>3){for(let r=3;r<n.length;r++)n[r].style.display="none";const o=document.createElement("button");o.className="mt-8 mx-auto flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-700 hover:bg-blue-800 transition-colors",o.textContent="Show More";const i=document.createElement("div");i.className="text-center w-full mt-6 mb-12 flex justify-center col-span-full",i.appendChild(o),t.parentNode.insertBefore(i,t.nextSibling),o.addEventListener("click",()=>{for(let r=3;r<n.length;r++)n[r].style.display="";i.style.display="none",typeof window.AOS!="undefined"&&window.AOS.refresh()})}})}document.addEventListener("DOMContentLoaded",()=>{initializeEventPagination(),initializeCookieConsent(),initializeButtonIcons(),initializeIcons(),initializeYearAndDate(),initializeMobileMenu(),initializeAOSAnimations(),initializeSidebarEnhancements(),initializeStickyTalkButton(),initializeRevealAnimations(),initializeBioReadMore(),initializeInteractiveMotion(),initializeStaggeredCardReveal(),enhanceExternalLinks(),initializeComingSoonSocialLinks(),connectFormLabels(),optimizeImages(),initializeTickerImageFallback(),initializeTicker(),initializeSidebarScrollIndicator(),initializeNewsletterForm(),initializeContactForm()}),window.addEventListener("load",()=>{const e=document.getElementById("clients-ticker");e&&!e._emblaInstance&&initializeTicker()});const COOKIE_CONSENT_NAME="compass_cookie_preferences",COOKIE_CONSENT_MAX_AGE=3600*24*180,NEWSLETTER_SUBSCRIPTION_COOKIE_NAME="compass_newsletter_subscription",NEWSLETTER_SUBSCRIPTION_MAX_AGE=3600*24*365;function initializeCookieConsent(){
+function initializeEventPagination(){document.querySelectorAll(".events-collection").forEach(t=>{if(t.closest("[data-events-managed]"))return;const n=Array.from(t.children);if(n.length>3){for(let r=3;r<n.length;r++)n[r].style.display="none";const o=document.createElement("button");o.className="mt-8 mx-auto flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-700 hover:bg-blue-800 transition-colors",o.textContent="Show More";const i=document.createElement("div");i.className="text-center w-full mt-6 mb-12 flex justify-center col-span-full",i.appendChild(o),t.parentNode.insertBefore(i,t.nextSibling),o.addEventListener("click",()=>{for(let r=3;r<n.length;r++)n[r].style.display="";i.style.display="none",typeof window.AOS!="undefined"&&window.AOS.refresh()})}})}document.addEventListener("DOMContentLoaded",()=>{initializeEventPagination(),initializeCookieConsent(),initializeIcons(),initializeYearAndDate(),initializeMobileMenu(),initializeAOSAnimations(),initializeSidebarEnhancements(),initializeStickyTalkButton(),initializeRevealAnimations(),initializeBioReadMore(),initializeInteractiveMotion(),initializeStaggeredCardReveal(),enhanceExternalLinks(),initializeComingSoonSocialLinks(),connectFormLabels(),optimizeImages(),initializeTickerImageFallback(),initializeTicker(),initializeSidebarScrollIndicator(),initializeNewsletterForm(),initializeContactForm()}),window.addEventListener("load",()=>{const e=document.getElementById("clients-ticker");e&&!e._emblaInstance&&initializeTicker()});const COOKIE_CONSENT_NAME="compass_cookie_preferences",COOKIE_CONSENT_MAX_AGE=3600*24*180,NEWSLETTER_SUBSCRIPTION_COOKIE_NAME="compass_newsletter_subscription",NEWSLETTER_SUBSCRIPTION_MAX_AGE=3600*24*365;function initializeCookieConsent(){
   ensureCookieConsentStyles();
   const ui=createCookieConsentUi();
   if(!ui)return;
@@ -107,11 +107,9 @@ function initializeEventPagination(){document.querySelectorAll(".events-collecti
     .cc-cookie-button-primary:hover{background:#38246f}
     .cc-cookie-button-secondary{background:#483086;color:#fff}.cc-cookie-button-secondary:hover{background:#38246f}
     .cc-cookie-button-ghost{background:#fff;color:#39266f;border-color:#77718b}
-    .cc-cookie-trigger{
-      position:fixed;right:1rem;bottom:1rem;z-index:80;padding:.65rem 1rem;
-      border:1px solid #d1d5db;border-radius:.45rem;background:#fff;color:#29243c;
-      box-shadow:0 4px 16px rgba(15,23,42,.12);font:inherit;font-size:.9rem;font-weight:650;cursor:pointer
-    }
+    .cc-cookie-trigger{display:inline-flex;align-items:center;padding:0;border:0;border-radius:0;background:transparent;color:#9ca3af;box-shadow:none;font:inherit;font-size:inherit;font-weight:400;text-align:left;text-decoration:none;cursor:pointer}
+    .cc-cookie-trigger:hover{color:#fff;text-decoration:underline;text-underline-offset:.2em}
+    .cookie-settings-footer-item{margin-top:1rem}
     .cc-cookie-overlay{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:1rem;background:rgba(17,24,39,.58)}
     .cc-cookie-panel{
       width:min(100%,42rem);max-height:calc(100dvh - 2rem);overflow:auto;
@@ -214,6 +212,15 @@ function initializeEventPagination(){document.querySelectorAll(".events-collecti
     '</div>'
   ].join("");
   document.body.appendChild(wrapper);
+  const cookiePolicyLink=document.querySelector('footer a[href="/pages/cookies.html"]');
+  if(cookiePolicyLink){
+    const settingsItem=document.createElement("li");
+    settingsItem.className="cookie-settings-footer-item";
+    const trigger=wrapper.querySelector("#cc-cookie-trigger");
+    trigger.classList.add("cc-cookie-trigger--footer");
+    settingsItem.appendChild(trigger);
+    cookiePolicyLink.closest("li").insertAdjacentElement("afterend",settingsItem);
+  }
   const overlay=document.getElementById("cc-cookie-overlay");
   return{
     banner:document.getElementById("cc-cookie-banner"),
