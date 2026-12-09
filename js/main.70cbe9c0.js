@@ -44,7 +44,7 @@ function initializeEventPagination(){document.querySelectorAll(".events-collecti
     });
   };
   ui.bannerManageButton.addEventListener("click",openPanel);
-  ui.trigger.addEventListener("click",openPanel);
+  
   ui.overlay.addEventListener("click",event=>{
     if(event.target===ui.overlay||event.target.hasAttribute("data-cc-close"))closePanel();
   });
@@ -64,7 +64,7 @@ function initializeEventPagination(){document.querySelectorAll(".events-collecti
   bindCookiePreferenceTriggers(openPanel);
   syncForm(preferences||buildCookieConsent());
   ui.banner.hidden=!!preferences;
-  ui.trigger.hidden=!preferences;
+  ui.trigger.hidden=false;
   applyCookieConsent(preferences||buildCookieConsent());
   window.CompassConsultCookieConsent={
     getPreferences:()=>readStoredCookieConsent()||buildCookieConsent(),
@@ -78,8 +78,8 @@ function initializeEventPagination(){document.querySelectorAll(".events-collecti
   style.id="cc-cookie-styles";
   style.textContent=`
     .cc-cookie-lock{overflow:hidden}
-    .cc-cookie-banner,.cc-cookie-trigger,.cc-cookie-overlay{font-family:inherit}
-    .cc-cookie-banner[hidden],.cc-cookie-trigger[hidden],.cc-cookie-overlay[hidden]{display:none}
+    .cc-cookie-banner,.cc-cookie-overlay{font-family:inherit}
+    .cc-cookie-banner[hidden],.cc-cookie-overlay[hidden]{display:none}
     .cc-cookie-banner{
       position:fixed;z-index:90;left:50%;bottom:1.25rem;transform:translateX(-50%);
       display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
@@ -107,9 +107,7 @@ function initializeEventPagination(){document.querySelectorAll(".events-collecti
     .cc-cookie-button-primary:hover{background:#38246f}
     .cc-cookie-button-secondary{background:#483086;color:#fff}.cc-cookie-button-secondary:hover{background:#38246f}
     .cc-cookie-button-ghost{background:#fff;color:#39266f;border-color:#77718b}
-    .cc-cookie-trigger{display:inline-flex;align-items:center;padding:0;border:0;border-radius:0;background:transparent;color:#9ca3af;box-shadow:none;font:inherit;font-size:inherit;font-weight:400;text-align:left;text-decoration:none;cursor:pointer}
-    .cc-cookie-trigger:hover{color:#fff;text-decoration:underline;text-underline-offset:.2em}
-    .cookie-settings-footer-item{margin-top:1rem}
+
     .cc-cookie-overlay{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:1rem;background:rgba(17,24,39,.58)}
     .cc-cookie-panel{
       width:min(100%,42rem);max-height:calc(100dvh - 2rem);overflow:auto;
@@ -150,7 +148,7 @@ function initializeEventPagination(){document.querySelectorAll(".events-collecti
     return{
       banner:existing,
       bannerManageButton:document.getElementById("cc-cookie-banner-manage"),
-      trigger:document.getElementById("cc-cookie-trigger"),
+      trigger:document.querySelector("[data-cookie-preferences]"),
       overlay,
       panel:overlay.querySelector(".cc-cookie-panel"),
       form:document.getElementById("cc-cookie-form"),
@@ -172,7 +170,6 @@ function initializeEventPagination(){document.querySelectorAll(".events-collecti
     '    <button type="button" data-cc-accept class="cc-cookie-button cc-cookie-button-primary">Accept all</button>',
     '  </div>',
     '</section>',
-    '<button type="button" id="cc-cookie-trigger" class="cc-cookie-trigger">Cookie settings</button>',
     '<div id="cc-cookie-overlay" class="cc-cookie-overlay" hidden>',
     '  <div class="cc-cookie-panel" role="dialog" aria-modal="true" aria-labelledby="cc-cookie-panel-title" aria-describedby="cc-cookie-panel-description" tabindex="-1">',
     '    <div class="cc-cookie-panel-header">',
@@ -212,15 +209,6 @@ function initializeEventPagination(){document.querySelectorAll(".events-collecti
     '</div>'
   ].join("");
   document.body.appendChild(wrapper);
-  const cookiePolicyLink=document.querySelector('footer a[href="/pages/cookies.html"]');
-  if(cookiePolicyLink){
-    const settingsItem=document.createElement("li");
-    settingsItem.className="cookie-settings-footer-item";
-    const trigger=wrapper.querySelector("#cc-cookie-trigger");
-    trigger.classList.add("cc-cookie-trigger--footer");
-    settingsItem.appendChild(trigger);
-    cookiePolicyLink.closest("li").insertAdjacentElement("afterend",settingsItem);
-  }
   const overlay=document.getElementById("cc-cookie-overlay");
   return{
     banner:document.getElementById("cc-cookie-banner"),
