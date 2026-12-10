@@ -9,7 +9,7 @@ The renderer is `scripts/render-news-events.mjs`. Netlify runs it before the pro
 
 ## Editorial workflow
 
-Use Pages CMS to add every new Compass Consult company LinkedIn post. Classify general company updates as News and event announcements as Events. Work on the `editorial` branch, not `main`. The GitHub Action opens or updates a pull request to `main`; the reviewer checks the Netlify Deploy Preview and merges it to publish.
+Use Pages CMS to add every new Compass Consult company LinkedIn post. Classify general company updates as News and event announcements as Events. Work on the `editorial` branch, not `main`. The GitHub Action opens or updates a pull request to `main`; the reviewer checks the Netlify Deploy Preview and merges it to publish. After the initial setup PR, merge subsequent editorial PRs using a merge commit so the branch stays aligned.
 
 See [Editorial CMS setup and workflow](EDITORIAL-CMS.md) for onboarding and [LinkedIn integration status](LINKEDIN-SYNC.md) for the current automation limitation.
 

@@ -13,9 +13,9 @@ Pages CMS hosted collaborators can be invited by email and do not need GitHub ac
 3. Select the `editorial` branch for the project. Editors must work on this branch, not `main`.
 4. Confirm that the **News & Events drafts** collection points to `data/editorial-inbox`.
 5. Invite editors by email from the Pages CMS project. Give them collaborator access, not manager access.
-6. The `editorial` branch has been created for the CMS workflow. Keep it aligned with `main` after major website changes.
+6. The `editorial` branch has been created for the CMS workflow. Do not start editing it until the initial setup PR (#76) has been merged and the branch has been reset to the resulting `main` commit. This avoids carrying the setup commits into the first content PR.
 
-The `editorial` branch is the staging area. Every save is a Git commit. The Editorial content review GitHub Action opens or updates a pull request from `editorial` to `main`. A designated reviewer checks the Netlify Deploy Preview and merges the pull request to publish.
+The `editorial` branch is the staging area. Every save is a Git commit. The Editorial content review GitHub Action opens or updates a pull request from `editorial` to `main`. A designated reviewer checks the Netlify Deploy Preview and merges the pull request to publish. For subsequent editorial PRs, use **Create a merge commit** so the persistent editorial branch retains its ancestry with `main`; do not squash or rebase those content PRs.
 
 ## Editorial workflow
 

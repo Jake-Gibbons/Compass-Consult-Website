@@ -228,7 +228,7 @@ Core editable content is represented in JSON under `data/` (for example team, se
 
 News & Events are managed through the hosted Pages CMS dashboard. Editors work in the private editorial inbox; approved content is reviewed through a pull request before it reaches the live site. See [Editorial CMS setup and workflow](docs/EDITORIAL-CMS.md).
 
-New company posts are added through the editorial CMS. No daily LinkedIn polling job is used; see [LinkedIn integration status](docs/LINKEDIN-SYNC.md) for why a true post-created webhook still needs LinkedIn confirmation.
+New company posts are added through the editorial CMS. No daily LinkedIn polling job or unverified post-created webhook is used; see [LinkedIn integration status](docs/LINKEDIN-SYNC.md) for the current limitation.
 
 ## Resource Library Automation
 
