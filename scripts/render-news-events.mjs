@@ -1,7 +1,9 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  activityIdsForEntry,
+  formatLondonDate,
   resolvedPlacement,
   sortEvents,
   sortNews,
@@ -13,6 +15,114 @@ const dataPath = path.join(rootDir, "data", "news-events.json");
 const pagePath = path.join(rootDir, "pages", "events.html");
 const START = "<!-- NEWS_EVENTS_RENDER_START -->";
 const END = "<!-- NEWS_EVENTS_RENDER_END -->";
+
+/**
+ * Published editorial inbox records are merged into the legacy catalogue at
+ * build time. Pending records remain private to the editorial workflow.
+ */
+export function editorialInboxEntry(item, index = 0) {
+  if (item?.status !== "published") return null;
+  if (!item.id || !String(item.title || "").trim() || !String(item.body || "").trim()) {
+    throw new Error("Published editorial records require an id, title and body.");
+  }
+  if (item.kind !== "news" && item.kind !== "event") {
+    throw new Error(`Editorial record ${item.id} must be News or Event.`);
+  }
+  if (item.sourceUrl && !/^https:\/\//i.test(item.sourceUrl)) {
+    throw new Error(`Editorial record ${item.id} has an invalid source URL.`);
+  }
+  if (item.kind === "event" && !item.eventStart) {
+    throw new Error(`Published event ${item.id} needs an event start date.`);
+  }
+  if (item.eventStart && item.eventEnd && Date.parse(item.eventEnd) < Date.parse(item.eventStart)) {
+    throw new Error(`Editorial event ${item.id} ends before it starts.`);
+  }
+
+  const kind = item.kind;
+  const start = item.eventStart || null;
+  const end = item.eventEnd || start;
+  const isTimed = Boolean(start && String(start).includes("T") && item.allDay !== true);
+  const dateKey = start ? String(start).slice(0, 10) : "";
+  const dateLabel = dateKey
+    ? formatLondonDate(new Date(`${dateKey}T12:00:00Z`))
+    : (kind === "news" ? "" : "Date not stated");
+  const paragraphs = String(item.body).split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+  const links = [];
+  if (item.sourceUrl) links.push({ label: "View original LinkedIn post", href: item.sourceUrl });
+  if (item.bookingUrl) {
+    if (!/^https:\/\//i.test(item.bookingUrl)) throw new Error(`Editorial event ${item.id} has an invalid booking URL.`);
+    links.unshift({ label: item.ctaLabel || "Event details and booking", href: item.bookingUrl });
+  }
+  const image = item.image ? {
+    src: item.image,
+    alt: item.imageAlt || "",
+    width: Number(item.imageWidth || 1200),
+    height: Number(item.imageHeight || 675)
+  } : null;
+  const activityId = String(item.id).match(/(\d{8,})$/)?.[1] || null;
+  const received = Date.parse(item.receivedAt || "");
+  const feedOrder = (Number.isFinite(received) ? -received : -1) + index;
+
+  return {
+    baseline: false,
+    source: item.sourcePostUrn ? "linkedin-webhook" : "manual",
+    kind,
+    title: String(item.title).trim(),
+    subtitle: item.subtitle || "",
+    paragraphs,
+    links,
+    image,
+    icon: kind === "event" ? "calendar-days" : "newspaper",
+    location: item.location || "",
+    lists: [],
+    id: `editorial-${item.id}`,
+    sources: item.sourcePostUrn && activityId ? [{
+      role: "company",
+      activityId,
+      url: item.sourceUrl || `https://www.linkedin.com/feed/update/${item.sourcePostUrn}/`
+    }] : [],
+    schedule: kind === "event" ? {
+      precision: isTimed ? "datetime" : "date",
+      allDay: !isTimed,
+      start,
+      end,
+      editorialPlacement: "upcoming",
+      dateLabel
+    } : {
+      precision: "unknown",
+      editorialPlacement: "news",
+      dateLabel: ""
+    },
+    feedOrder,
+    ...(kind === "news" ? { newsList: "latest" } : {})
+  };
+}
+
+export function mergeEditorialEntries(catalogue, inboxItems = []) {
+  const existingActivityIds = new Set(catalogue.entries.flatMap(activityIdsForEntry));
+  const existingIds = new Set(catalogue.entries.map((entry) => entry.id));
+  const additions = [];
+  inboxItems.forEach((item, index) => {
+    const entry = editorialInboxEntry(item, index);
+    if (!entry) return;
+    const activityIds = activityIdsForEntry(entry);
+    if (existingIds.has(entry.id) || activityIds.some((id) => existingActivityIds.has(id))) return;
+    existingIds.add(entry.id);
+    activityIds.forEach((id) => existingActivityIds.add(id));
+    additions.push(entry);
+  });
+  return { ...catalogue, entries: [...catalogue.entries, ...additions] };
+}
+
+function readEditorialInbox(root) {
+  const directory = path.join(root, "data", "editorial-inbox");
+  if (!existsSync(directory)) return [];
+  return readdirSync(directory)
+    .filter((name) => name.endsWith(".json"))
+    .sort()
+    .map((name) => JSON.parse(readFileSync(path.join(directory, name), "utf8")));
+}
+
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -258,7 +368,8 @@ function dataAttributes(entry, placement) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const catalogue = JSON.parse(readFileSync(dataPath, "utf8"));
+  const baseCatalogue = JSON.parse(readFileSync(dataPath, "utf8"));
+  const catalogue = mergeEditorialEntries(baseCatalogue, readEditorialInbox(rootDir));
   const now = process.env.NEWS_EVENTS_NOW ? new Date(process.env.NEWS_EVENTS_NOW) : new Date();
   const html = readFileSync(pagePath, "utf8");
   writeFileSync(pagePath, splicePage(html, renderRegion(catalogue, now)));

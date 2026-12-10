@@ -1,0 +1,87 @@
+media:
+  input: assets/images
+  output: /assets/images
+
+content:
+  - name: editorial-inbox
+    label: LinkedIn review queue
+    type: collection
+    path: data/editorial-inbox
+    filename:
+      template: "{primary}.json"
+      field: false
+    view:
+      primary: id
+      fields: [title, kind, status, receivedAt]
+      sort: [receivedAt, title]
+      default:
+        sort: receivedAt
+        order: desc
+    fields:
+      - name: id
+        type: string
+        required: true
+        description: Unique post ID. LinkedIn-created entries use the activity ID.
+      - name: sourcePostUrn
+        type: string
+        readonly: true
+      - name: sourceUrl
+        type: string
+        readonly: true
+      - name: notificationId
+        type: string
+        readonly: true
+      - name: receivedAt
+        type: date
+        readonly: true
+      - name: title
+        type: string
+        required: true
+      - name: body
+        type: text
+        required: true
+      - name: kind
+        type: select
+        options:
+          values:
+            - news
+            - event
+        default: news
+      - name: status
+        type: select
+        options:
+          values:
+            - needs-review
+            - pending
+            - published
+            - rejected
+        default: needs-review
+      - name: eventStart
+        type: date
+        description: Required for Events. Use the local UK date/time.
+      - name: eventEnd
+        type: date
+        description: Optional. Defaults to the start date/time.
+      - name: allDay
+        type: boolean
+        default: true
+      - name: location
+        type: string
+      - name: bookingUrl
+        type: string
+      - name: ctaLabel
+        type: string
+      - name: image
+        type: image
+      - name: imageAlt
+        type: string
+      - name: imageWidth
+        type: number
+      - name: imageHeight
+        type: number
+      - name: reviewNotes
+        type: text
+
+settings:
+  content:
+    merge: true

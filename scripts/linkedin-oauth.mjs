@@ -17,7 +17,7 @@ if (!code) {
   url.searchParams.set("response_type", "code");
   url.searchParams.set("client_id", clientId);
   url.searchParams.set("redirect_uri", redirectUri);
-  url.searchParams.set("scope", "r_organization_social");
+  url.searchParams.set("scope", "r_organization_social rw_organization_admin");
   url.searchParams.set("state", "compass-company-news");
   console.log("Open this URL as a Compass Consult company page admin, then run this command again with the returned code:");
   console.log(url.toString());
@@ -42,7 +42,7 @@ if (!response.ok) {
 }
 
 const payload = await response.json();
-console.log("Copy these into GitHub Actions secrets. Do not commit them.");
+console.log("Copy these into the appropriate secret environment settings. Do not commit them. Do not commit them.");
 console.log(`LINKEDIN_ACCESS_TOKEN=${payload.access_token || ""}`);
 console.log(`LINKEDIN_REFRESH_TOKEN=${payload.refresh_token || ""}`);
 if (payload.expires_in) console.log(`Access token expires in ${payload.expires_in} seconds.`);

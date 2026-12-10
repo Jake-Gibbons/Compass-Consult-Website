@@ -36,6 +36,7 @@ Official website repository for **Compass Consult (Employability & Skills) Ltd**
 - [Getting Started](#getting-started)
 - [Available Scripts](#available-scripts)
 - [Architecture Notes](#architecture-notes)
+- [Editorial CMS](#editorial-cms)
 - [Resource Library Automation](#resource-library-automation)
 - [Deployment and CI/CD](#deployment-and-cicd)
 - [Security](#security)
@@ -222,6 +223,12 @@ Core editable content is represented in JSON under `data/` (for example team, se
 `netlify/functions/subscribers.mts` handles newsletter subscription writes to Netlify Blobs.
 
 ---
+
+## Editorial CMS
+
+News & Events are managed through the hosted Pages CMS dashboard. Editors work in the private editorial inbox; approved content is reviewed through a pull request before it reaches the live site. See [Editorial CMS setup and workflow](docs/EDITORIAL-CMS.md).
+
+LinkedIn intake is designed around approved event notifications rather than a daily polling job. The legacy LinkedIn backfill workflow is manual-only and is not scheduled.
 
 ## Resource Library Automation
 

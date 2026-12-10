@@ -1,9 +1,6 @@
-name: LinkedIn company news sync
+name: Manual LinkedIn backfill (no scheduled polling)
 
 on:
-  schedule:
-    # 06:00 UTC: 06:00 in the UK during Greenwich Mean Time, 07:00 during British Summer Time.
-    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
