@@ -33,15 +33,16 @@ function sortCards(container, direction) {
 
 function placeByClock(now) {
   const upcoming = document.getElementById("upcoming-events-list");
-  const past = document.getElementById("past-events-list");
-  if (!upcoming || !past) return;
-  const cards = [...document.querySelectorAll("#upcoming-events-list .story-card, #past-events-list .story-card")];
+  if (!upcoming) return;
+  const cards = [...upcoming.querySelectorAll(":scope > .story-card")];
   for (const card of cards) {
     const automatic = classifyEvent(scheduleFromCard(card), now);
     const placement = automatic || card.dataset.editorialPlacement || "past";
-    const target = placement === "upcoming" ? upcoming : past;
-    if (card.parentElement !== target) target.appendChild(card);
-    card.dataset.resolvedPlacement = placement;
+    if (placement !== "upcoming") {
+      card.remove();
+      continue;
+    }
+    card.dataset.resolvedPlacement = "upcoming";
   }
   const empty = document.getElementById("upcoming-empty");
   if (empty) empty.hidden = upcoming.querySelector(".story-card") !== null;
@@ -87,7 +88,6 @@ function selectTab(tab) {
 function start() {
   placeByClock(new Date());
   sortCards(document.getElementById("upcoming-events-list"), "soonest");
-  sortCards(document.getElementById("past-events-list"), "newest");
 
   const tabs = [...document.querySelectorAll(".story-tab")];
   for (const tab of tabs) {

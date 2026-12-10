@@ -15,7 +15,7 @@ See [Editorial CMS setup and workflow](EDITORIAL-CMS.md) for onboarding and [Lin
 
 ## Event lifecycle
 
-Event start and end values are interpreted in `Europe/London`. All-day events remain upcoming through their end date. Timed events move out of Upcoming at their end instant. The underlying editorial record remains available; no daily expiry job is used.
+Event start and end values are interpreted in `Europe/London`. All-day events remain upcoming through their end date. Timed events move out of Upcoming at their end instant. The underlying editorial record remains available for internal reference, but completed events are hidden entirely from the public News & Events page. No daily expiry job is used.
 
 ## Validation
 

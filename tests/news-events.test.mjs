@@ -96,18 +96,21 @@ describe("news curation", () => {
 });
 
 describe("rendered page", () => {
-  it("puts Basecamp in past, ERSA in upcoming, and 18 May off the calendar date attributes", () => {
+  it("shows upcoming events only and removes completed events from the public page", () => {
     const html = renderRegion(catalogue, asOf);
-    const basecampAt = html.indexOf('id="iep-basecamp-2026"');
-    const basecamp = html.slice(basecampAt, html.indexOf("<article", basecampAt + 10));
-    expect(html.indexOf('id="iep-basecamp-2026"')).toBeGreaterThan(html.indexOf('id="past-events-list"'));
-    expect(html.indexOf('id="ersa-annual-conference"')).toBeLessThan(html.indexOf('id="past-events-list"'));
-    expect(basecamp).toContain("looking forward to attending");
-    expect(basecamp).not.toContain("will be at");
-    expect(html).not.toContain('data-event-start="2026-05-18"');
-    expect(html).toContain(">18<");
-    expect(html).toContain("Year not stated");
-    expect(html).toContain("Date not stated");
+    expect(html).toContain('id="ersa-annual-conference"');
+    expect(html).toContain('id="esec-liverpool-2026"');
+    expect(html).toContain('id="apprenticeships-conference-2027"');
+    expect(html).not.toContain('id="iep-basecamp-2026"');
+    expect(html).not.toContain('id="event-full-potential-celebrating-success"');
+    expect(html).not.toContain('id="clf-youth-guarantee-webinar"');
+    expect(html).not.toContain('id="event-iep-fellows-lecture-london-2026"');
+    expect(html).not.toContain('id="iep-fellows-chester-2026"');
+    expect(html).not.toContain('id="past-events-section"');
+    expect(html).not.toContain('id="past-events-list"');
+    expect(html).not.toContain("Past events");
+    expect(html).not.toContain("Date not stated");
+    expect(html).not.toContain("Year not stated");
     expect(html).toContain('src="/assets/images/events/sercoersaawards.webp"');
     expect(html).toContain('loading="lazy"');
     expect(html).toContain("story-media-fallback");
@@ -119,15 +122,9 @@ describe("rendered page", () => {
     expect(html).not.toContain("114-post");
     expect(html).not.toContain("order they were reviewed");
     expect(html).not.toContain("Europe/London clock");
-    const stayingAt = html.indexOf('id="news-staying-close-leaving-care"');
-    const staying = html.slice(stayingAt, html.indexOf("<article", stayingAt + 10));
-    expect(staying).toContain('class="story-mark"');
-    expect(staying).not.toContain("Date not stated");
-    expect(html).toContain('<details id="past-events-section"');
-    expect(html).not.toContain('<details id="past-events-section" class="story-archive" data-section-kind="event" open');
+    expect(html).toContain('id="ersa-annual-conference"');
     expect(html.indexOf('id="ersa-annual-conference"')).toBeLessThan(html.indexOf('id="esec-liverpool-2026"'));
     expect(html.indexOf('id="esec-liverpool-2026"')).toBeLessThan(html.indexOf('id="apprenticeships-conference-2027"'));
-    expect(html.indexOf('id="apprenticeships-conference-2027"')).toBeLessThan(html.indexOf('id="past-events-list"'));
     const conferenceAt = html.indexOf('id="apprenticeships-conference-2027"');
     const conference = html.slice(conferenceAt, html.indexOf("<article", conferenceAt + 10));
     expect(conference).toContain("Event details and booking");
@@ -145,21 +142,12 @@ describe("rendered page", () => {
     expect(html.match(/Connect to Work: devolution/g)).toHaveLength(1);
     expect(html).not.toContain("23 February 2027");
     expect(html).not.toContain("Capability Framework");
-    const lectureAt = html.indexOf('id="event-iep-fellows-lecture-london-2026"');
-    const lecture = html.slice(lectureAt, html.indexOf("<article", lectureAt + 10));
-    expect(lecture).toContain("7:00pm to 11:00pm");
-    expect(lecture).not.toContain("RSA House");
     expect(html).not.toContain('id="event-sector-supplier-awards-2027"');
-    expect(basecamp).toContain("/assets/images/news-events/iep-basecamp-2026.webp");
-    expect(basecamp).toContain("story-media-contain");
-    expect(html).toContain('id="iep-fellows-chester-2026"');
-    const chesterAt = html.indexOf('id="iep-fellows-chester-2026"');
-    const chester = html.slice(chesterAt, html.indexOf("<article", chesterAt + 10));
-    expect(chester).toContain("story-media-fallback");
   });
 
-  it("does not hide the past-events list on small screens", () => {
+  it("does not render a public past-events archive", () => {
     const page = readFileSync(path.join(rootDir, "pages", "events.html"), "utf8");
-    expect(page).not.toContain("#past-events-section:not(.is-open)");
+    expect(page).not.toContain('id="past-events-section"');
+    expect(page).not.toContain('id="past-events-list"');
   });
 });

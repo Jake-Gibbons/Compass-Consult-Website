@@ -39,7 +39,7 @@ There is no daily 06:00 polling job. Until LinkedIn confirms an approved post-cr
 
 ## Event expiry
 
-Event start and end values are interpreted in `Europe/London`. All-day events remain upcoming through their end date; timed events move out of Upcoming at their end instant. The catalogue record remains available, but the public Upcoming list is recalculated when the page loads. No daily expiry job is used.
+Event start and end values are interpreted in `Europe/London`. All-day events remain upcoming through their end date; timed events move out of Upcoming at their end instant. The catalogue record remains available for internal reference, but completed and undated past events are hidden entirely from the public News & Events page. The public page recalculates event expiry when it loads, so no daily expiry job is used.
 
 ## Cost and deployment
 

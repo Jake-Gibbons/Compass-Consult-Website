@@ -277,7 +277,6 @@ export function renderRegion(catalogue, now) {
   if (errors.length) throw new Error(errors.join("\n"));
   const events = catalogue.entries.filter((entry) => entry.kind === "event");
   const upcoming = events.filter((entry) => resolvedPlacement(entry, now) === "upcoming").sort((left, right) => byStart(left, right, "soonest"));
-  const past = events.filter((entry) => resolvedPlacement(entry, now) !== "upcoming").sort((left, right) => byStart(left, right, "newest"));
   const latest = sortNews(catalogue.entries, "latest");
   const archive = sortNews(catalogue.entries, "archive");
   return `${START}
@@ -311,12 +310,6 @@ export function renderRegion(catalogue, now) {
     ${latest.map((entry) => renderStoryCard(entry, "news")).join("\n")}
   </div>
 </section>
-<details id="past-events-section" class="story-archive" data-section-kind="event">
-  <summary>Past events <span class="story-count">${past.length}</span></summary>
-  <div id="past-events-list" class="story-list" data-events-managed="true">
-    ${past.map((entry) => renderStoryCard(entry, "past")).join("\n")}
-  </div>
-</details>
 <details id="news-archive" class="story-archive" data-section-kind="news">
   <summary>Earlier news <span class="story-count">${archive.length}</span></summary>
   <div id="news-archive-list" class="story-list">
