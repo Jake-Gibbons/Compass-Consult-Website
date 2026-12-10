@@ -228,7 +228,7 @@ Core editable content is represented in JSON under `data/` (for example team, se
 
 News & Events are managed through the hosted Pages CMS dashboard. Editors work in the private editorial inbox; approved content is reviewed through a pull request before it reaches the live site. See [Editorial CMS setup and workflow](docs/EDITORIAL-CMS.md).
 
-LinkedIn intake is designed around approved event notifications rather than a daily polling job. The legacy LinkedIn backfill workflow is manual-only and is not scheduled.
+LinkedIn intake is designed around approved event notifications rather than a daily polling job. See [LinkedIn webhook setup](docs/LINKEDIN-SYNC.md) for the permissions and one-time configuration required.
 
 ## Resource Library Automation
 

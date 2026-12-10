@@ -1,70 +1,28 @@
 # News and events
 
-`data/news-events.json` is the reviewed source for `pages/events.html`. `scripts/render-news-events.mjs` writes the cards into the page, so the stories are in the HTML without JavaScript. `js/events.mjs` then re-sorts events and moves them between Upcoming and Past using the Europe/London clock.
+The public News & Events page is rendered from two sources:
 
-## What this batch is
+- `data/news-events.json` — the existing curated catalogue, retained to preserve all current stories and manually maintained entries.
+- `data/editorial-inbox/*.json` — new editorial records created from LinkedIn notifications or directly in the CMS. Only records with status `published` are rendered.
 
-News and events on the site come from the Compass Consult company LinkedIn page only:
+The renderer is `scripts/render-news-events.mjs`. Netlify runs it before the production asset build, so a merged editorial change is reflected in the static HTML without browser-side content fetching.
 
-https://www.linkedin.com/company/compass-consult-employability-and-skills-ltd/posts/?feedView=all
+## Editorial workflow
 
-The public page uses a short visitor introduction and does not repeat this coverage note. The note stays here and in `coverage.publicNote`.
+Use Pages CMS to edit the LinkedIn review queue. Work on the `editorial` branch, not `main`. The GitHub Action opens or updates a pull request to `main`; the reviewer checks the Netlify Deploy Preview and merges it to publish.
 
-This is a selected review, not a complete one. On 11 November 2026, 114 company posts were listed and 64 were read in full. Still unreviewed: 37 preview-only posts, 5 third-party reposts, and 4 document titles. 4 job adverts were excluded. There is no confirmed end of that feed. Personal profile posts are not a source. Where the same story had also been read on a personal profile, the page cites the company post.
+See [Editorial CMS setup and workflow](EDITORIAL-CMS.md) for onboarding and [LinkedIn webhook setup](LINKEDIN-SYNC.md) for live intake configuration.
 
-No company post showed an absolute publication time. Undated items follow the order of the reviewed company posts. They are not dated by activity IDs or by labels such as "1w".
+## News classification
 
-## Importing a later company batch
+Every accepted LinkedIn SHARE notification starts in `needs-review`. The editor opens the original LinkedIn post, chooses News or Event, adds an approved title and summary, and changes status to `published` when ready. Posts are not discarded because they are ordinary updates. Events require a verified start date before publication.
 
-Collection stays outside this repository. A scheduled job can read the signed-in company feed and write a JSON file. This repository only merges that file:
+The webhook stores the original post URL and notification metadata only; it does not copy LinkedIn post text or media into the website. Editors create the website summary in the CMS.
 
-```bash
-npm run news:import -- path/to/batch.json
-npm run render:news
-```
+## Event lifecycle
 
-`data/linkedin-sync-state.json` records `newestActivityId` and every processed company activity id. A later batch should be newest-first. Posts whose activity id is already recorded are skipped. The import rejects a hand-written `publishedAt`. A timestamp is stored only when `publishedAtSource` is `linkedin-api`, which `npm run news:sync` sets from the Posts API.
+Event start and end values are interpreted in `Europe/London`. All-day events remain upcoming through their end date. Timed events move out of Upcoming at their end instant. The underlying editorial record remains in the catalogue; the public Upcoming list is recalculated at page render time. There is no daily expiry job.
 
-```json
-{
-  "account": "company",
-  "collectedOn": "2026-11-12",
-  "feedUrl": "https://www.linkedin.com/company/compass-consult-employability-and-skills-ltd/posts/?feedView=all",
-  "posts": [
-    {
-      "canonicalSourceUrl": "https://www.linkedin.com/feed/update/urn:li:activity:1234567890123456789/",
-      "activityId": "1234567890123456789",
-      "relativeTimeLabel": "1d",
-      "title": "Short title",
-      "body": "Full company post text.",
-      "kind": "news",
-      "links": [{ "label": "Related page", "href": "https://example.com/source" }],
-      "image": { "src": "/assets/images/news-events/1234567890123456789.webp", "alt": "Short title", "width": 1200, "height": 675 }
-    }
-  ]
-}
-```
+## Validation
 
-`image` is optional. `src` must be a local path under `/assets/images/`. Do not use a LinkedIn or `media.licdn.com` URL. `alt`, `width` and `height` are required when `src` is set. `npm run news:sync` fills this from the Images API when the post has an image.
-
-For an event, add `event`. Use `start` and `end` only when the post or an organiser page states them (`YYYY-MM-DD` or `YYYY-MM-DDTHH:mm`). If there is no date, set `event.sectionStatus` to `upcoming` or `past` instead of guessing. `attendance` is optional wording taken from the company post.
-
-## What stays manual, and what the API job does
-
-`npm run news:import` only reads a local JSON file. It does not call LinkedIn.
-
-An entry with `"source": "manual"` stays as it was written. Import and sync do not remove or overwrite it. The Apprenticeships Conference 2027 card is one of these: Jake asked for it from the organiser's article, and it is not a Compass company post.
-
-`npm run news:sync` calls the official LinkedIn Posts API when the secrets in `docs/LINKEDIN-SYNC.md` are present. If they are missing, it prints that it is not configured and exits successfully. The daily workflow opens a review pull request and does not merge it unless the repository variable `LINKEDIN_AUTO_MERGE` is `true`. That variable is unset. There is no scraper and no committed credential.
-
-## Dates
-
-Publication times were not shown as absolute dates, so new stories have no publication date. They are ordered by their place in the company feed. Existing on-site dates stay unless a source disproved them. Event dates come from the existing page, an organiser page, or an explicit date in a post or post image.
-
-The Full Potential celebration is shown as 18 May with the year labelled “Year not stated”. No year is invented.
-
-An all-day event stays in Upcoming through the end date in Europe/London, and moves to Past on the next London day. A timed event moves to Past at its end time. A card with no machine date stays in the section it was given.
-
-## Held, not published
-
-Two company posts promised a resource "tomorrow" or "later today": a Local Government Reorganisation briefing (activity `7521653467967422466`) and a Budget synopsis (activity `7521515449965203471`). The library already has an LGR factsheet, an LGR update dated 25 March 2026, and an Autumn 2026 Budget infographic. Those files were not matched to these posts, so the stale promises are not published and the resource files were not changed.
+The build validates the merged catalogue. Duplicate LinkedIn activity IDs are ignored when a legacy catalogue entry already references the same post. A published event without a start date, a non-HTTPS source or booking link, or an invalid local image path fails validation rather than silently publishing broken content.
