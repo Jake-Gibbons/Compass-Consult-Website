@@ -59,6 +59,19 @@ describe("editorial inbox publication", () => {
     })).toThrow(/end time/);
   });
 
+  it("requires a complete end timestamp for a timed event", () => {
+    expect(() => editorialInboxEntry({
+      id: "9999999999999999994",
+      title: "Timed event",
+      body: "Event details",
+      kind: "event",
+      status: "published",
+      eventStart: "2027-02-24T09:30",
+      eventEnd: "2027-02-24",
+      allDay: false
+    })).toThrow(/end date and time/);
+  });
+
   it("maps an approved event to a London-aware schedule", () => {
     const entry = editorialInboxEntry({
       id: "9999999999999999996",

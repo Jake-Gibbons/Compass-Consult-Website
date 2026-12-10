@@ -59,7 +59,8 @@ content:
         description: Required for timed Events (YYYY-MM-DDTHH:mm). For all-day Events, use YYYY-MM-DD.
       - name: allDay
         type: boolean
-        default: true
+        default: false
+        description: Leave false for timed events. A date-only start is treated as an all-day event.
       - name: location
         type: string
       - name: bookingUrl

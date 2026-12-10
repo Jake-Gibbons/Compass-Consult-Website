@@ -34,8 +34,8 @@ export function editorialInboxEntry(item, index = 0) {
   if (item.kind === "event" && !item.eventStart) {
     throw new Error(`Published event ${item.id} needs an event start date.`);
   }
-  if (item.kind === "event" && String(item.eventStart).includes("T") && item.allDay !== true && !item.eventEnd) {
-    throw new Error(`Timed event ${item.id} needs a verified end time.`);
+  if (item.kind === "event" && String(item.eventStart).includes("T") && item.allDay !== true && (!item.eventEnd || !String(item.eventEnd).includes("T"))) {
+    throw new Error(`Timed event ${item.id} needs a verified end date and time.`);
   }
   if (item.eventStart && item.eventEnd && Date.parse(item.eventEnd) < Date.parse(item.eventStart)) {
     throw new Error(`Editorial event ${item.id} ends before it starts.`);
