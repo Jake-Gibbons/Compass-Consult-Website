@@ -11,58 +11,35 @@ Pages CMS hosted collaborators can be invited by email and do not need GitHub ac
 1. Open [Pages CMS](https://app.pagescms.org/) and sign in with the GitHub account that can administer this repository.
 2. Add `Jake-Gibbons/Compass-Consult-Website` as a project.
 3. Select the `editorial` branch for the project. Editors must work on this branch, not `main`.
-4. Confirm that the **LinkedIn review queue** collection points to `data/editorial-inbox`.
+4. Confirm that the **News & Events drafts** collection points to `data/editorial-inbox`.
 5. Invite editors by email from the Pages CMS project. Give them collaborator access, not manager access.
-6. Create the `editorial` branch from the current `main` branch if it does not already exist.
+6. The `editorial` branch has been created for the CMS workflow. Keep it aligned with `main` after major website changes.
 
-The `editorial` branch is the staging area. Every save is a Git commit. The Editorial content review GitHub Action opens or updates a pull request from `editorial` to `main`. A designated reviewer checks the preview and merges the pull request to publish.
+The `editorial` branch is the staging area. Every save is a Git commit. The Editorial content review GitHub Action opens or updates a pull request from `editorial` to `main`. A designated reviewer checks the Netlify Deploy Preview and merges the pull request to publish.
 
 ## Editorial workflow
 
-1. A LinkedIn company-page SHARE notification is received at `https://compassconsultes.co.uk/linkedin/webhook`.
-2. The webhook verifies LinkedIn's HMAC signature and creates a minimal inbox record on the `editorial` branch. It stores the LinkedIn post URL and notification metadata only; it does not copy LinkedIn post text or images.
-3. Editors open the original post, add an approved title and summary, and classify it as **News** or **Event**.
-4. For events, enter and verify the UK start/end date, time, venue and booking URL. An event without a verified start date must not be published.
-5. Set status to **published** when the entry is ready. Records marked `needs-review`, `pending` or `rejected` are not rendered publicly.
+The CEO's requirement is that every company LinkedIn post is represented on the website:
+
+1. When a new company post is published, an editor creates a record in the CMS and pastes the original LinkedIn post URL.
+2. Add an approved title and editorial summary.
+3. Classify it as **News** or **Event**. Ordinary company updates belong in News; event announcements belong in Events.
+4. For Events, enter and verify the UK start/end date, time, venue and booking URL. Use `YYYY-MM-DD` for all-day dates or `YYYY-MM-DDTHH:mm` for UK local times.
+5. Leave status as `needs-review` or `pending` until it is ready. Set status to **published** only when approved.
 6. The GitHub Action updates the editorial pull request. The reviewer checks the Netlify Deploy Preview and merges the PR.
 7. Netlify rebuilds the site. The build runs `npm run render:news` before the asset build, so the approved entry appears in the static HTML.
 
-Editors can also create a new record directly in the review queue for a manually supplied company post. Use a unique ID (a LinkedIn activity ID is ideal), include its original URL, and follow the same approval steps.
+Records marked `needs-review`, `pending` or `rejected` remain hidden from the public page. A published event without a verified start date fails validation rather than being displayed with an invented date.
+
+## LinkedIn automation limitation
+
+The official LinkedIn Organization Social Action Notifications webhook documents actions such as likes, comments and shares on existing posts. It does not document a dedicated `new company post published` event. It would therefore be misleading to use that webhook as a new-post detector.
+
+There is no daily 06:00 polling job. Until LinkedIn confirms an approved post-created event or another compliant real-time delivery method, new posts must be added to the CMS by an editor. This is preferable to scraping LinkedIn or relying on an unsupported API event. See [LinkedIn integration status](LINKEDIN-SYNC.md).
 
 ## Event expiry
 
-The public page calculates event placement using `Europe/London`. All-day events remain upcoming through their end date; timed events expire at their end instant. The catalogue record remains available in the editorial data, but the event moves out of Upcoming automatically. No daily expiry job is used.
-
-## LinkedIn live intake prerequisites
-
-Live intake requires a LinkedIn app with Community Management API access and an approved webhook use case. The Organization Social Action Notifications API requires the subscribing page administrator to authorise `rw_organization_admin`. The webhook must be registered and validated in the LinkedIn Developer Portal. The app must then subscribe the admin and company organisation to `ORGANIZATION_SOCIAL_ACTION_NOTIFICATIONS`.
-
-LinkedIn documents webhook notifications for organisation social actions such as SHARE, LIKE and COMMENT. This receiver deliberately queues only `SHARE` notifications for the configured company organisation. Before relying on it for every new company post, test that publishing a new company-page post generates the expected SHARE notification for the Compass app and page. If LinkedIn does not emit that event for a new post, do not add polling as a workaround without approval; ask LinkedIn to confirm the correct event subscription for this use case.
-
-### Netlify environment variables
-
-Set these in the Netlify project's environment variables with **Functions** scope, then redeploy:
-
-| Variable | Purpose |
-|---|---|
-| `LINKEDIN_CLIENT_SECRET` | Used for LinkedIn webhook challenge and signature verification |
-| `LINKEDIN_ORG_ID` | Numeric company organisation ID or full organisation URN |
-| `EDITORIAL_GITHUB_TOKEN` | Fine-grained GitHub token with Contents read/write on this repository; used to add inbox files to the editorial branch |
-| `EDITORIAL_BRANCH` | Optional; defaults to `editorial` |
-
-Never commit these values or put them in `.pages.yml`.
-
-### LinkedIn Developer Portal
-
-1. Request Community Management API access and the webhook use case for the Compass app.
-2. Confirm the app has the `rw_organization_admin` permission. The existing `r_organization_social` permission alone is not sufficient to create notification subscriptions.
-3. Register `https://compassconsultes.co.uk/linkedin/webhook` in the app's Webhooks tab. LinkedIn validates it with a GET challenge; this function responds using HMAC-SHA256 and the app client secret.
-4. Complete the OAuth consent as a Compass Consult company-page administrator.
-5. Set `LINKEDIN_CLIENT_SECRET`, `LINKEDIN_ORG_ID`, `EDITORIAL_GITHUB_TOKEN` in Netlify.
-6. Set `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_APP_ID`, `LINKEDIN_MEMBER_ID`, `LINKEDIN_ORG_ID`, `LINKEDIN_WEBHOOK_URL` and optionally `LINKEDIN_VERSION` in your local shell, then run `npm run linkedin:webhook:subscribe`.
-7. Confirm a test post creates exactly one item in the Pages CMS review queue. Repeated webhook deliveries are deduplicated by the activity ID.
-
-The OAuth helper now requests both `r_organization_social` and `rw_organization_admin`. LinkedIn must approve the relevant product, permission and webhook use case; adding the code does not grant those permissions automatically.
+Event start and end values are interpreted in `Europe/London`. All-day events remain upcoming through their end date; timed events move out of Upcoming at their end instant. The catalogue record remains available, but the public Upcoming list is recalculated when the page loads. No daily expiry job is used.
 
 ## Cost and deployment
 
@@ -72,5 +49,5 @@ Pages CMS is the free Git-backed editor. The website continues to use the existi
 
 - Revert the editorial pull request in GitHub to undo a published content change.
 - Restore a deleted inbox JSON file from Git history.
-- If LinkedIn delivery fails, inspect Netlify function logs and the LinkedIn Developer Portal webhook status. LinkedIn retries failed notifications for a limited period; restore the endpoint promptly.
-- The manual LinkedIn backfill workflow remains available for an explicitly approved one-off recovery/backfill. It is not scheduled.
+- If the CMS cannot save, check the Pages CMS project branch and repository permissions.
+- If Netlify deployment fails, inspect the Deploy Preview build log before merging.

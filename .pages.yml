@@ -4,7 +4,7 @@ media:
 
 content:
   - name: editorial-inbox
-    label: LinkedIn review queue
+    label: News & Events drafts
     type: collection
     path: data/editorial-inbox
     filename:
@@ -24,16 +24,13 @@ content:
         description: Unique post ID. LinkedIn-created entries use the activity ID.
       - name: sourcePostUrn
         type: string
-        readonly: true
       - name: sourceUrl
         type: string
-        readonly: true
       - name: notificationId
         type: string
         readonly: true
       - name: receivedAt
         type: date
-        readonly: true
       - name: title
         type: string
         required: true
@@ -57,11 +54,11 @@ content:
             - rejected
         default: needs-review
       - name: eventStart
-        type: date
-        description: Required for Events. Use the local UK date/time.
+        type: string
+        description: Required for Events. Use YYYY-MM-DD for all-day or YYYY-MM-DDTHH:mm for a UK local start time.
       - name: eventEnd
-        type: date
-        description: Optional. Defaults to the start date/time.
+        type: string
+        description: For timed Events, provide YYYY-MM-DDTHH:mm. For all-day Events, use YYYY-MM-DD. Required for timed events.
       - name: allDay
         type: boolean
         default: true
