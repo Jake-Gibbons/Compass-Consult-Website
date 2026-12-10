@@ -1,0 +1,44 @@
+name: Editorial content review
+
+on:
+  push:
+    branches: [editorial]
+    paths:
+      - "data/editorial-inbox/**"
+      - "assets/images/**"
+      - ".pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  open-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open or update the editorial review pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PR_NUMBER=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head editorial --base main --json number --jq '.[0].number')
+          BODY=$(cat <<'EOF'
+          ## Editorial content review
+
+          This pull request contains content prepared in the Compass Consult editorial dashboard.
+
+          - Review each item in the LinkedIn review queue.
+          - Confirm the News / Events classification.
+          - Complete the title and editorial summary.
+          - For Events, verify the UK start/end date, time, venue and booking link.
+          - Set status to `published` only when ready for the public website.
+          - Items still marked `needs-review` or `pending` remain hidden from the public page.
+
+          Merge this pull request to publish approved content. Netlify rebuilds the site after merge.
+          EOF
+          )
+          if [ -n "$PR_NUMBER" ]; then
+            gh pr edit "$PR_NUMBER" --repo "${GITHUB_REPOSITORY}" --title "Review News & Events content" --body "$BODY"
+          else
+            gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head editorial --title "Review News & Events content" --body "$BODY"
+          fi
