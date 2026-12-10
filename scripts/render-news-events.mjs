@@ -34,6 +34,9 @@ export function editorialInboxEntry(item, index = 0) {
   if (item.kind === "event" && !item.eventStart) {
     throw new Error(`Published event ${item.id} needs an event start date.`);
   }
+  if (item.kind === "event" && String(item.eventStart).includes("T") && item.allDay !== true && !item.eventEnd) {
+    throw new Error(`Timed event ${item.id} needs a verified end time.`);
+  }
   if (item.eventStart && item.eventEnd && Date.parse(item.eventEnd) < Date.parse(item.eventStart)) {
     throw new Error(`Editorial event ${item.id} ends before it starts.`);
   }
@@ -60,8 +63,8 @@ export function editorialInboxEntry(item, index = 0) {
     height: Number(item.imageHeight || 675)
   } : null;
   const activityId = String(item.id).match(/(\d{8,})$/)?.[1] || null;
-  const received = Date.parse(item.receivedAt || "");
-  const feedOrder = (Number.isFinite(received) ? -received : -1) + index;
+  const received = Date.parse(item.receivedAt || "2000-01-01T00:00:00.000Z");
+  const feedOrder = (Number.isFinite(received) ? -received : -946684800000) + index;
 
   return {
     baseline: false,
