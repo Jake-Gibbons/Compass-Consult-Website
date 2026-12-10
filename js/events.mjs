@@ -69,7 +69,8 @@ function applyFilter() {
   for (const section of document.querySelectorAll("[data-section-kind]")) {
     const kindMatch = selected === "all" || section.dataset.sectionKind === selected;
     const hasVisible = [...section.querySelectorAll(".story-card")].some((card) => !card.hidden);
-    section.hidden = !kindMatch || !hasVisible;
+    const hasVisibleEmptyState = [...section.querySelectorAll(".story-empty")].some((message) => !message.hidden);
+    section.hidden = !kindMatch || (!hasVisible && !hasVisibleEmptyState);
   }
   const empty = document.getElementById("story-search-empty");
   if (empty) empty.hidden = !query || visible > 0;

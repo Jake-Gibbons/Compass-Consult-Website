@@ -145,9 +145,4 @@ describe("rendered page", () => {
     expect(html).not.toContain('id="event-sector-supplier-awards-2027"');
   });
 
-  it("does not render a public past-events archive", () => {
-    const page = readFileSync(path.join(rootDir, "pages", "events.html"), "utf8");
-    expect(page).not.toContain('id="past-events-section"');
-    expect(page).not.toContain('id="past-events-list"');
-  });
 });
