@@ -192,7 +192,111 @@
         @media (max-width: 640px) { .site-logo { max-height: 60px; } }
         /* removed sidebar full-width; keep original sizing */
     </style>
-    <!-- Site-wide custom stylesheet (animations, layout fixes, components) -->
+    <style id="cc-christmas-hero-styles">\n
+        /* Seasonal homepage hero — entirely live HTML, CSS and SVG (no flattened artwork). */
+        .cc-christmas-hero {
+            --cc-purple: #50127e; --cc-teal: #087f83; --cc-ink: #17465a;
+            isolation: isolate; position: relative; width: 100%; min-height: 760px;
+            padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 3vw, 2.5rem) 7rem;
+            overflow: hidden; display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--cc-ink); background: #eaf5ff;
+        }
+        .cc-winter-sky { position:absolute; inset:0; z-index:-4; background:
+            radial-gradient(ellipse at 50% 35%,rgba(255,255,255,.98) 0 25%,rgba(244,250,255,.87) 58%,rgba(199,222,241,.9) 100%),
+            linear-gradient(180deg,#d9eafa 0%,#fff 58%,#c7deef 100%); }
+        .cc-winter-sky:before { content:""; position:absolute; inset:0; opacity:.55; background-image:
+            radial-gradient(circle at 8% 14%,#fff 0 3px,transparent 5px),radial-gradient(circle at 90% 22%,#fff 0 4px,transparent 7px),
+            radial-gradient(circle at 18% 72%,#fff 0 2px,transparent 5px),radial-gradient(circle at 80% 78%,#fff 0 3px,transparent 6px);
+            background-size:115px 105px,155px 145px,95px 125px,135px 115px; }
+        .cc-snowbank { position:absolute; z-index:-1; left:-8%; right:-8%; bottom:35px; height:190px; border-radius:50% 50% 0 0/28% 28% 0 0; background:linear-gradient(180deg,rgba(255,255,255,.15),#fff 28%,#e6f2fc); box-shadow:0 -18px 45px rgba(255,255,255,.7); }
+        .cc-christmas-content { position:relative; z-index:4; width:min(100%,970px); margin-inline:auto; padding:0 1rem 1.7rem; }
+        .cc-brand-lockup { display:flex; align-items:center; justify-content:center; gap:clamp(.6rem,2vw,1.5rem); margin:0 auto clamp(1.4rem,3vw,2.2rem); }
+        .cc-brand-mark { position:relative; flex:0 0 clamp(82px,13vw,148px); width:clamp(82px,13vw,148px); aspect-ratio:1; display:grid; place-items:center; }
+        .cc-brand-mark img { display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 5px 3px rgba(22,55,75,.12)); }
+        .cc-brand-santa { position:absolute; z-index:2; top:-12%; left:-11%; font-size:clamp(2rem,5vw,4rem); transform:rotate(-22deg); filter:drop-shadow(0 3px 2px #fff); }
+        .cc-brand-copy { text-align:left; min-width:0; }
+        .cc-brand-name { font-family:Georgia,"Times New Roman",serif; font-size:clamp(2rem,5.6vw,4.65rem); line-height:1; letter-spacing:-.055em; font-weight:700; white-space:nowrap; color:var(--cc-purple); }
+        .cc-brand-name em { color:var(--cc-teal); font-style:normal; }
+        .cc-brand-subtitle { margin-top:.5rem; color:#52616c; font-size:clamp(.75rem,2vw,1.55rem); font-weight:650; white-space:nowrap; }
+        .cc-brand-tagline { margin-top:.55rem; color:var(--cc-purple); font-family:Georgia,serif; font-size:clamp(1rem,2.7vw,2rem); text-align:center; }
+        .cc-christmas-wish { margin:0 auto .1rem; font-size:clamp(1rem,2.7vw,2rem); line-height:1.4; color:#16465b; font-weight:500; }
+        .cc-merry-title { margin:0; color:var(--cc-purple); font-family:"Brush Script MT","Segoe Script","URW Chancery L",cursive; font-weight:600; font-style:italic; font-size:clamp(3.4rem,10.3vw,8.1rem); line-height:1.1; letter-spacing:-.045em; text-shadow:0 2px 0 rgba(255,255,255,.65); }
+        .cc-merry-swish { width:min(66%,560px); height:14px; margin:-.05rem auto .35rem; border-top:5px solid var(--cc-teal); border-radius:50%; transform:rotate(-1deg); }
+        .cc-new-year-intro { margin:.15rem 0 0; font-size:clamp(1rem,2.8vw,2rem); }
+        .cc-new-year { margin:-.2rem 0 0; color:var(--cc-teal); font-size:clamp(4.2rem,9vw,7rem); font-weight:850; letter-spacing:-.045em; line-height:1.08; }
+        .cc-thanks { margin:.35rem auto 0; color:var(--cc-purple); font-size:clamp(.95rem,2.25vw,1.7rem); line-height:1.45; }
+        .cc-hero-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:.8rem; margin-top:1.4rem; }
+        .cc-seasonal-button { display:inline-flex; align-items:center; gap:.6rem; padding:.8rem 1.3rem; border-radius:999px; font-size:.95rem; font-weight:700; text-decoration:none; box-shadow:0 5px 18px rgba(37,28,63,.13); transition:transform .2s ease,box-shadow .2s ease; }
+        .cc-seasonal-button:hover { transform:translateY(-3px); box-shadow:0 9px 24px rgba(37,28,63,.2); }
+        .cc-seasonal-button svg { width:1rem; height:1rem; }
+        .cc-seasonal-button--light { color:var(--cc-purple); background:#fff; border:1px solid rgba(80,18,126,.18); }
+        .cc-seasonal-button--purple { color:#fff; background:var(--cc-purple); }
+        .cc-purple-ribbon { position:absolute; z-index:5; bottom:-1px; left:-2%; width:104%; min-height:72px; display:grid; place-items:center; color:#fff; background:var(--cc-purple); border-top:10px solid var(--cc-teal); clip-path:polygon(0 24%,18% 58%,44% 18%,67% 8%,84% 28%,100% 60%,100% 100%,0 100%); }
+        .cc-purple-ribbon span { padding-top:22px; font-family:Georgia,serif; font-size:clamp(1.1rem,2.8vw,2rem); font-weight:600; }
+        .cc-evergreen { position:absolute; z-index:1; pointer-events:none; filter:drop-shadow(0 5px 5px rgba(25,59,48,.15)); }
+        .cc-evergreen svg { display:block; width:100%; height:auto; }
+        .cc-evergreen--top { top:-12px; right:-12px; width:min(47%,620px); }
+        .cc-evergreen--left { left:-24px; bottom:30px; width:clamp(95px,18vw,260px); transform:rotate(-8deg); }
+        .cc-evergreen--right { right:-24px; bottom:25px; width:clamp(95px,18vw,260px); transform:scaleX(-1) rotate(-8deg); }
+        .cc-snowflakes { position:absolute; inset:0; z-index:0; pointer-events:none; color:var(--cc-purple); }
+        .cc-flake { position:absolute; font-size:clamp(1.5rem,4vw,3.4rem); text-shadow:0 2px 2px rgba(255,255,255,.9); animation:cc-float 6s ease-in-out infinite; }
+        .cc-flake--one{top:12%;left:4%}.cc-flake--two{top:36%;left:11%;color:var(--cc-teal);animation-delay:-2s}
+        .cc-flake--three{top:31%;right:9%;animation-delay:-3s}.cc-flake--four{top:61%;right:5%;color:var(--cc-teal);animation-delay:-1s}
+        .cc-flake--five{bottom:18%;left:27%;color:var(--cc-teal);animation-delay:-4s}.cc-flake--six{bottom:23%;right:21%;animation-delay:-2.5s}
+        .cc-flake--seven{top:7%;right:31%;color:#fff}.cc-flake--eight{bottom:40%;left:3%;font-size:2rem;color:#fff}
+        @keyframes cc-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(10deg)}}
+        .cc-bauble { position:absolute; z-index:2; width:clamp(52px,8vw,110px); aspect-ratio:1; border-radius:50%; box-shadow:inset -12px -14px 20px rgba(0,0,0,.2),inset 10px 9px 16px rgba(255,255,255,.42),0 8px 14px rgba(0,0,0,.16); pointer-events:none; }
+        .cc-bauble:before { content:""; position:absolute; width:19%; height:12%; left:40%; top:-8%; border-radius:4px 4px 0 0; background:linear-gradient(90deg,#9b7b37,#f8e5a0,#8a6a28); }
+        .cc-bauble:after { content:""; position:absolute; width:2px; height:34px; left:50%; bottom:100%; background:#8b815f; }
+        .cc-bauble--purple { right:5%; top:13%; background:radial-gradient(circle at 35% 27%,#dba7ff,#6f1a9e 48%,#380b64); }
+        .cc-bauble--purple svg { position:absolute; inset:17%; width:66%; fill:none; stroke:#f5e9ff; stroke-width:2; }
+        .cc-bauble--teal { right:1%; top:30%; background:radial-gradient(circle at 35% 27%,#b4ffff,#13aeb3 48%,#087078); }
+        .cc-bauble--teal:before,.cc-bauble--teal:after{display:none}
+        .cc-bauble--silver { right:7%; top:50%; width:clamp(42px,6vw,78px); display:grid; place-items:center; color:#fff; font-size:3.8rem; text-shadow:0 1px 4px #8899a7; background:linear-gradient(135deg,#fff,#9baab7,#fff); clip-path:polygon(50% 0,61% 36%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 36%); }
+        .cc-bauble-star { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:2.7rem; text-shadow:0 2px 6px rgba(0,0,0,.25); }
+        .cc-gift { position:absolute; z-index:2; left:2.5%; bottom:33px; width:clamp(90px,16vw,210px); height:clamp(90px,13vw,170px); transform:rotate(-7deg); pointer-events:none; }
+        .cc-gift-box { position:absolute; inset:28% 5% 0; border:5px solid #cba66c; border-radius:5px; background:linear-gradient(135deg,#f3e0b7,#c49c62); box-shadow:0 8px 14px rgba(66,45,20,.18); }
+        .cc-gift-box span { position:absolute; left:41%; width:18%; height:100%; background:#6f2591; }
+        .cc-gift-box i { position:absolute; top:45%; width:100%; height:16%; background:#6f2591; }
+        .cc-gift-bow { position:absolute; top:7%; left:30%; width:45%; height:32%; }
+        .cc-gift-bow b { position:absolute; width:52%; height:80%; border:8px solid #74319a; border-radius:70% 70% 15% 70%; transform:rotate(35deg); background:linear-gradient(135deg,#b979db,#58147f); }
+        .cc-gift-bow b+b { left:45%; transform:scaleX(-1) rotate(35deg); }
+        .cc-holly { position:absolute; z-index:3; width:80px; height:64px; pointer-events:none; }
+        .cc-holly--left{left:15%;top:29%;transform:rotate(-20deg)}.cc-holly--right{right:16%;bottom:24%;transform:rotate(30deg)}
+        .cc-holly span { position:absolute; width:44px; height:25px; border-radius:100% 0 100% 0; background:linear-gradient(135deg,#56a843,#145b35); transform:rotate(-25deg); }
+        .cc-holly span+span{left:25px;top:13px;transform:scaleX(-1) rotate(-25deg)}
+        .cc-holly i { position:absolute; left:28px; top:30px; width:13px; height:13px; border-radius:50%; background:#c41432; box-shadow:0 0 0 2px #e9a2a4,14px 5px 0 #be1630,-9px 8px 0 #a80b2c; }
+        @media(max-width:700px){
+            .cc-christmas-hero{min-height:690px;padding:2.2rem .65rem 6rem}
+            .cc-christmas-content{padding-inline:.3rem}
+            .cc-brand-lockup{gap:.35rem;margin-bottom:1.7rem}
+            .cc-brand-mark{flex-basis:76px;width:76px}
+            .cc-brand-name{font-size:clamp(1.7rem,7vw,2.7rem);letter-spacing:-.06em}
+            .cc-brand-subtitle{font-size:clamp(.62rem,2.4vw,.9rem);white-space:normal}
+            .cc-brand-tagline{font-size:1rem;margin-top:.3rem}
+            .cc-merry-title{font-size:clamp(3.1rem,13vw,5.7rem)}
+            .cc-new-year{font-size:5rem}
+            .cc-evergreen--top{width:65%;opacity:.8}
+            .cc-bauble--purple{right:1%;top:5%}.cc-bauble--teal{right:-2%;top:19%}
+            .cc-bauble--silver{right:1%;top:40%}
+            .cc-gift{left:-3%;bottom:35px;opacity:.85}
+            .cc-holly--left{left:3%;top:23%}.cc-holly--right{right:2%;bottom:19%}
+            .cc-flake--seven,.cc-flake--eight{display:none}
+            .cc-purple-ribbon{min-height:60px}
+            .cc-purple-ribbon span{padding-top:19px}
+        }
+        @media(max-width:390px){
+            .cc-christmas-hero{min-height:650px}
+            .cc-brand-mark{flex-basis:62px;width:62px}
+            .cc-brand-name{font-size:1.65rem}
+            .cc-brand-subtitle{font-size:.58rem}
+            .cc-brand-santa{font-size:1.8rem}
+            .cc-hero-actions{gap:.5rem}
+            .cc-seasonal-button{padding:.7rem .95rem;font-size:.85rem}
+            .cc-gift{width:76px;height:86px}
+        }
+        @media(prefers-reduced-motion:reduce){.cc-flake{animation:none}.cc-seasonal-button{transition:none}}
+    </style>\n    <!-- Site-wide custom stylesheet (animations, layout fixes, components) -->
     <link rel="stylesheet" href="/css/main.9eb98478.css">
     <link rel="stylesheet" href="/css/ticker.css?v=20261005a">
     <link rel="stylesheet" href="/css/aos.1aa8845f.css">
@@ -321,46 +425,69 @@
              CTA buttons. AOS fade-up animation on the content block.
              Animated blob decorations in the background use CSS keyframes.
              ================================================================ -->
-        <!-- Hero Section -->
-        <section class="relative pt-20 pb-16 lg:pt-12 lg:pb-20 overflow-hidden w-full flex items-center min-h-[68vh]">
-            <!-- Background Decorations -->
-            <div class="absolute inset-0 bg-hero-gradient opacity-5 z-0 pointer-events-none"></div>
-            <div class="absolute top-0 -left-4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob pointer-events-none"></div>
-            <div class="absolute top-0 -right-4 w-72 h-72 bg-teal-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000 pointer-events-none"></div>
+        <!-- Responsive, CSS/SVG-built seasonal hero. All copy remains live HTML text. -->
+        <section class="cc-christmas-hero" aria-labelledby="christmas-hero-title">
+            <div class="cc-winter-sky" aria-hidden="true"></div>
+            <div class="cc-snowbank" aria-hidden="true"></div>
+            <div class="cc-snowflakes" aria-hidden="true">
+                <span class="cc-flake cc-flake--one">❄</span><span class="cc-flake cc-flake--two">❄</span>
+                <span class="cc-flake cc-flake--three">❄</span><span class="cc-flake cc-flake--four">❄</span>
+                <span class="cc-flake cc-flake--five">❄</span><span class="cc-flake cc-flake--six">❄</span>
+                <span class="cc-flake cc-flake--seven">❄</span><span class="cc-flake cc-flake--eight">❄</span>
+            </div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="grid gap-12 items-center place-items-center text-center">
-                    <div class="space-y-8" data-aos="fade-up">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 border border-purple-200 text-compass-purple text-sm font-semibold">
-                            <span class="relative flex h-2 w-2">
-                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
-                              <span class="relative inline-flex rounded-full h-2 w-2 bg-compass-purple"></span>
-                            </span>
-                            Strategic Expertise & Practical Delivery
-                        </div>
-                        <h1 class="text-4xl lg:text-6xl font-bold tracking-tight text-gray-900 leading-[1.15]">
-                            Find Your Way in <br>
-                            <span class="gradient-text">Employability & Skills</span>
-                        </h1>
-                        <p class="text-lg text-gray-600 leading-relaxed max-w-lg">
-                            Compass Consult supports private, public and third-sector organisations to successfully navigate the UK employability and skills landscape.
-                        </p>
-                        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                            <a href="/pages/services.html" class="group inline-flex justify-center items-center px-8 py-3.5 border border-gray-200 text-base font-semibold rounded-full text-gray-700 bg-white hover:bg-gray-50 transition-all hover:-translate-y-1 hover:shadow-md hover:border-compass-teal">
-                                Our Expertise <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                            <a href="/pages/contact.html" class="group inline-flex justify-center items-center px-8 py-3.5 border border-transparent text-base font-semibold rounded-full text-white bg-compass-purple hover:bg-compass-lightPurple transition-all shadow-lg hover:-translate-y-1">
-                                Talk to Us <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
+            <div class="cc-evergreen cc-evergreen--top" aria-hidden="true">
+                <svg viewBox="0 0 620 230" role="presentation">
+                    <path d="M620 8C470 10 350 50 250 100S75 165 0 170" fill="none" stroke="#174b39" stroke-width="24" stroke-linecap="round"/>
+                    <g stroke="#176044" stroke-width="5" stroke-linecap="round">
+                        <path d="M520 28l-50 -45m25 52l-70 -22m42 35l-77 0m-25 13l-52 -44m24 52l-74 -14m35 27l-83 6m-28 11l-48 -35m16 42l-70 -7m27 17l-75 15m-25 7l-41 -27"/>
+                        <path d="M565 20l-5 -45m-8 49l-44 -37m-9 46l-65 -21m-45 37l-5 -48m-15 55l-57 -30m-32 55l-12 -46m-18 55l-52 -20m-28 36l-16 -40m-15 52l-56 -13"/>
+                    </g>
+                    <g fill="#f6fbff"><path d="M390 33l-32 -23 8 34-25 14 35 7 20 -20z"/><path d="M180 114l-32 -19 11 32-24 17 35 3 18 -23z"/><path d="M520 4l-26 -20 4 29-22 17 32 3 18 -17z"/></g>
+                    <g fill="#f7c94b"><circle cx="470" cy="15" r="9"/><circle cx="370" cy="58" r="8"/><circle cx="265" cy="91" r="8"/><circle cx="145" cy="132" r="7"/></g>
+                </svg>
+            </div>
+            <div class="cc-evergreen cc-evergreen--left" aria-hidden="true">
+                <svg viewBox="0 0 260 300" role="presentation"><path d="M0 300C40 210 85 135 260 0" fill="none" stroke="#174b39" stroke-width="22"/><g stroke="#176044" stroke-width="5" stroke-linecap="round"><path d="M40 240l-28 -48m38 32l-62 -20m86 -40l-36 -55m47 39l-68 -24m103 -43l-34 -52m43 36l-68 -20m103 -38l-22 -40m30 25l-55 -14"/></g><g fill="#fff"><circle cx="39" cy="235" r="14"/><circle cx="100" cy="143" r="12"/><circle cx="166" cy="63" r="10"/></g></svg>
+            </div>
+            <div class="cc-evergreen cc-evergreen--right" aria-hidden="true">
+                <svg viewBox="0 0 260 300" role="presentation"><path d="M260 300C220 210 175 135 0 0" fill="none" stroke="#174b39" stroke-width="22"/><g stroke="#176044" stroke-width="5" stroke-linecap="round"><path d="M220 240l28 -48m-38 32l62 -20m-86 -40l36 -55m-47 39l68 -24m-103 -43l34 -52m-43 36l68 -20m-103 -38l22 -40m-30 25l55 -14"/></g><g fill="#fff"><circle cx="220" cy="235" r="14"/><circle cx="160" cy="143" r="12"/><circle cx="94" cy="63" r="10"/></g></svg>
+            </div>
+
+            <div class="cc-bauble cc-bauble--purple" aria-hidden="true"><span class="cc-bauble-cap"></span><span class="cc-bauble-star">✧</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="33"/><path d="M50 13L60 42 88 50 60 58 50 87 40 58 12 50 40 42zM50 25L55 45 75 50 55 55 50 75 45 55 25 50 45 45z"/></svg></div>
+            <div class="cc-bauble cc-bauble--teal" aria-hidden="true"><span class="cc-bauble-cap"></span><span class="cc-bauble-star">✦</span></div>
+            <div class="cc-bauble cc-bauble--silver" aria-hidden="true">✧</div>
+
+            <div class="cc-gift" aria-hidden="true"><div class="cc-gift-box"><span></span><i></i></div><div class="cc-gift-bow"><b></b><b></b></div></div>
+            <div class="cc-holly cc-holly--left" aria-hidden="true"><span></span><span></span><i></i><i></i><i></i></div>
+            <div class="cc-holly cc-holly--right" aria-hidden="true"><span></span><span></span><i></i><i></i><i></i></div>
+
+            <div class="cc-christmas-content">
+                <div class="cc-brand-lockup">
+                    <div class="cc-brand-mark" aria-hidden="true">
+                        <span class="cc-brand-santa">🎅</span>
+                        <img src="/assets/logos/compass_rose.svg" alt="" width="148" height="148">
                     </div>
-                    
-                    <!-- Mobilisation Ready card removed -->
-                    
+                    <div class="cc-brand-copy">
+                        <div class="cc-brand-name"><span>Compass</span> <em>Consult</em></div>
+                        <div class="cc-brand-subtitle">(Employability &amp; Skills) Ltd</div>
+                        <div class="cc-brand-tagline">find your way</div>
+                    </div>
+                </div>
+
+                <p class="cc-christmas-wish">Wishes all of our clients and partners a very</p>
+                <h1 id="christmas-hero-title" class="cc-merry-title">Merry Christmas</h1>
+                <div class="cc-merry-swish" aria-hidden="true"></div>
+                <p class="cc-new-year-intro">and all the best for</p>
+                <p class="cc-new-year">2027</p>
+                <p class="cc-thanks">Thank you for your continued support<br class="hidden sm:block"> throughout the year.</p>
+
+                <div class="cc-hero-actions">
+                    <a href="/pages/services.html" class="cc-seasonal-button cc-seasonal-button--light">Explore our services <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                    <a href="/pages/contact.html" class="cc-seasonal-button cc-seasonal-button--purple">Talk to us <i data-lucide="arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
-            
-            <!-- (old inline text ticker removed; top ticker now used) -->
+            <div class="cc-purple-ribbon" aria-hidden="true"><span>find your way</span></div>
         </section>
 
         <section class="pb-16 lg:pb-20" aria-labelledby="home-guide-heading">
