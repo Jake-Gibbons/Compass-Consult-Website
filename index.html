@@ -98,7 +98,7 @@
     <link rel="manifest" href="/assets/icons/favicon/site.webmanifest">
     <meta name="apple-mobile-web-app-title" content="Compass Consult">
     <!-- Preload LCP image (logo) for faster paint -->
-    <link rel="preload" as="image" type="image/webp" href="/assets/images/christmas/christmas-hero-640.webp" imagesrcset="/assets/images/christmas/christmas-hero-640.webp 640w" imagesizes="100vw">
+    <link rel="preload" as="image" type="image/webp" href="/assets/images/christmas/christmas-hero-1536.webp" imagesrcset="/assets/images/christmas/christmas-hero-640.webp 640w, /assets/images/christmas/christmas-hero-960.webp 960w, /assets/images/christmas/christmas-hero-1280.webp 1280w, /assets/images/christmas/christmas-hero-1536.webp 1536w" imagesizes="100vw">
 
     <!-- Google Fonts — Plus Jakarta Sans (weights 300–700) -->
     <!-- Pre-built Tailwind CSS (replaces CDN runtime — 47 KB vs 3 MB) -->
@@ -195,7 +195,7 @@
     <style id="cc-christmas-image-hero-styles">
         .cc-christmas-image-hero { width:100%; background:#eaf3fb; overflow:hidden; }
         .cc-christmas-image-hero picture, .cc-christmas-image-hero img { display:block; width:100%; }
-        .cc-christmas-image-hero img { height:auto; aspect-ratio:3/2; object-fit:contain; }
+        .cc-christmas-image-hero img { height:auto; aspect-ratio:3/1; object-fit:contain; }
     </style>\n    <!-- Site-wide custom stylesheet (animations, layout fixes, components) -->
     <link rel="stylesheet" href="/css/main.9eb98478.css">
     <link rel="stylesheet" href="/css/ticker.css?v=20261005a">
@@ -330,11 +330,11 @@
         <section class="cc-christmas-image-hero" aria-label="Compass Consult wishes clients and partners a Merry Christmas and all the best for 2027">
             <picture>
                 <source type="image/webp"
-                    srcset="/assets/images/christmas/christmas-hero-640.webp 640w"
+                    srcset="/assets/images/christmas/christmas-hero-640.webp 640w, /assets/images/christmas/christmas-hero-960.webp 960w, /assets/images/christmas/christmas-hero-1280.webp 1280w, /assets/images/christmas/christmas-hero-1536.webp 1536w"
                     sizes="100vw">
-                <img src="/assets/images/christmas/christmas-hero-640.webp"
-                    srcset="/assets/images/christmas/christmas-hero-640.webp 640w"
-                    sizes="100vw" width="1536" height="1024"
+                <img src="/assets/images/christmas/christmas-hero-1536.webp"
+                    srcset="/assets/images/christmas/christmas-hero-640.webp 640w, /assets/images/christmas/christmas-hero-960.webp 960w, /assets/images/christmas/christmas-hero-1280.webp 1280w, /assets/images/christmas/christmas-hero-1536.webp 1536w"
+                    sizes="100vw" width="1536" height="512"
                     alt="Compass Consult wishes all clients and partners a Merry Christmas and all the best for 2027.">
             </picture>
         </section>
