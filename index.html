@@ -97,8 +97,26 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon/favicon-16x16.png">
     <link rel="manifest" href="/assets/icons/favicon/site.webmanifest">
     <meta name="apple-mobile-web-app-title" content="Compass Consult">
-    <!-- Preload LCP image (logo) for faster paint -->
-    <link rel="preload" as="image" type="image/webp" href="/assets/images/christmas/christmas-hero-640.webp" imagesrcset="/assets/images/christmas/christmas-hero-640.webp 640w" imagesizes="100vw">
+    <!-- The seasonal hero runs through 31 December 2026 (UK local date), then the standard hero is shown. -->
+    <script>
+        (function () {
+            var parts = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit'
+            }).formatToParts(new Date());
+            var date = parts.find(function (part) { return part.type === 'year'; }).value + '-' +
+                parts.find(function (part) { return part.type === 'month'; }).value + '-' +
+                parts.find(function (part) { return part.type === 'day'; }).value;
+            if (date >= '2026-12-17' && date < '2027-01-01') {
+                document.documentElement.classList.add('cc-winter-season');
+                var preload = document.createElement('link');
+                preload.rel = 'preload';
+                preload.as = 'image';
+                preload.type = 'image/webp';
+                preload.href = '/assets/images/christmas/christmas-hero-640.webp';
+                document.head.appendChild(preload);
+            }
+        }());
+    </script>
 
     <!-- Google Fonts — Plus Jakarta Sans (weights 300–700) -->
     <!-- Pre-built Tailwind CSS (replaces CDN runtime — 47 KB vs 3 MB) -->
@@ -193,9 +211,20 @@
         /* removed sidebar full-width; keep original sizing */
     </style>
     <style id="cc-christmas-image-hero-styles">
+        #cc-seasonal-hero { display:none; position:relative; }
+        #cc-normal-hero { display:block; }
+        .cc-winter-season #cc-seasonal-hero { display:block; }
+        .cc-winter-season #cc-normal-hero { display:none; }
         .cc-christmas-image-hero { width:100%; background:#eaf3fb; overflow:hidden; }
         .cc-christmas-image-hero picture, .cc-christmas-image-hero img { display:block; width:100%; }
         .cc-christmas-image-hero img { height:auto; aspect-ratio:3/2; object-fit:contain; }
+        .cc-snowfall { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:2; }
+        .cc-snow-layer { position:absolute; top:-100%; left:0; width:100%; height:200%; background-repeat:repeat; animation:cc-snow-fall linear infinite; will-change:transform; }
+        .cc-snow-layer--far { opacity:.55; background-image:radial-gradient(2px 2px at 24px 32px,#fff 98%,transparent),radial-gradient(2px 2px at 112px 86px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 174px 145px,#fff 98%,transparent); background-size:220px 190px,280px 240px,190px 210px; animation-duration:22s; }
+        .cc-snow-layer--mid { opacity:.75; background-image:radial-gradient(3px 3px at 48px 72px,#fff 98%,transparent),radial-gradient(2px 2px at 154px 24px,#fff 98%,transparent),radial-gradient(2.5px 2.5px at 220px 156px,#fff 98%,transparent); background-size:300px 260px,240px 220px,340px 300px; animation-duration:16s; }
+        .cc-snow-layer--near { opacity:.9; background-image:radial-gradient(4px 4px at 76px 42px,#fff 98%,transparent),radial-gradient(3px 3px at 206px 118px,#fff 98%,transparent); background-size:360px 310px,420px 360px; animation-duration:12s; }
+        @keyframes cc-snow-fall { from { transform:translateY(0) translateX(0); } to { transform:translateY(50%) translateX(28px); } }
+        @media (prefers-reduced-motion:reduce) { .cc-snow-layer { animation:none; transform:none; top:0; height:100%; opacity:.45; } }
     </style>\n    <!-- Site-wide custom stylesheet (animations, layout fixes, components) -->
     <link rel="stylesheet" href="/css/main.9eb98478.css">
     <link rel="stylesheet" href="/css/ticker.css?v=20261005a">
@@ -325,18 +354,55 @@
              CTA buttons. AOS fade-up animation on the content block.
              Animated blob decorations in the background use CSS keyframes.
              ================================================================ -->
-        <!-- Responsive, CSS/SVG-built seasonal hero. All copy remains live HTML text. -->
-        <!-- Seasonal artwork hero. Responsive WebP sources are selected by the browser. -->
-        <section class="cc-christmas-image-hero" aria-label="Compass Consult wishes clients and partners a Merry Christmas and all the best for 2027">
+        <!-- Standard homepage hero, restored automatically from 1 January 2027. -->
+        <section id="cc-normal-hero" class="relative pt-20 pb-16 lg:pt-12 lg:pb-20 overflow-hidden w-full flex items-center min-h-[68vh]">
+            <div class="absolute inset-0 bg-hero-gradient opacity-5 z-0 pointer-events-none"></div>
+            <div class="absolute top-0 -left-4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob pointer-events-none"></div>
+            <div class="absolute top-0 -right-4 w-72 h-72 bg-teal-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000 pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid gap-12 items-center place-items-center text-center">
+                    <div class="space-y-8" data-aos="fade-up">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 border border-purple-200 text-compass-purple text-sm font-semibold">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-compass-purple"></span>
+                            </span>
+                            Strategic Expertise &amp; Practical Delivery
+                        </div>
+                        <h1 class="text-4xl lg:text-6xl font-bold tracking-tight text-gray-900 leading-[1.15]">
+                            Find Your Way in <br>
+                            <span class="gradient-text">Employability &amp; Skills</span>
+                        </h1>
+                        <p class="text-lg text-gray-600 leading-relaxed max-w-lg">
+                            Compass Consult supports private, public and third-sector organisations to successfully navigate the UK employability and skills landscape.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                            <a href="/pages/services.html" class="group inline-flex justify-center items-center px-8 py-3.5 border border-gray-200 text-base font-semibold rounded-full text-gray-700 bg-white hover:bg-gray-50 transition-all hover:-translate-y-1 hover:shadow-md hover:border-compass-teal">
+                                Our Expertise <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                            <a href="/pages/contact.html" class="group inline-flex justify-center items-center px-8 py-3.5 border border-transparent text-base font-semibold rounded-full text-white bg-compass-purple hover:bg-compass-lightPurple transition-all shadow-lg hover:-translate-y-1">
+                                Talk to Us <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seasonal Christmas hero with a lightweight, layered snowfall effect. -->
+        <section id="cc-seasonal-hero" class="cc-christmas-image-hero" aria-label="Compass Consult wishes clients and partners a Merry Christmas and all the best for 2027">
             <picture>
-                <source type="image/webp"
-                    srcset="/assets/images/christmas/christmas-hero-640.webp 640w"
-                    sizes="100vw">
+                <source type="image/webp" srcset="/assets/images/christmas/christmas-hero-640.webp 640w" sizes="100vw">
                 <img src="/assets/images/christmas/christmas-hero-640.webp"
-                    srcset="/assets/images/christmas/christmas-hero-640.webp 640w"
-                    sizes="100vw" width="1536" height="1024"
+                    srcset="/assets/images/christmas/christmas-hero-640.webp 640w" sizes="100vw"
+                    width="1536" height="1024"
                     alt="Compass Consult wishes all clients and partners a Merry Christmas and all the best for 2027.">
             </picture>
+            <div class="cc-snowfall" aria-hidden="true">
+                <span class="cc-snow-layer cc-snow-layer--far"></span>
+                <span class="cc-snow-layer cc-snow-layer--mid"></span>
+                <span class="cc-snow-layer cc-snow-layer--near"></span>
+            </div>
         </section>
 
         <section class="pb-16 lg:pb-20" aria-labelledby="home-guide-heading">
