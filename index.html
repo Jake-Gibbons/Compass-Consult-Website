@@ -218,13 +218,13 @@
         .cc-christmas-image-hero { width:100%; background:#eaf3fb; overflow:hidden; }
         .cc-christmas-image-hero picture, .cc-christmas-image-hero img { display:block; width:100%; }
         .cc-christmas-image-hero img { height:auto; aspect-ratio:3/2; object-fit:contain; }
-        .cc-snowfall { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:2; }
+        .cc-snowfall { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:5; }
         .cc-snow-layer { position:absolute; top:-100%; left:0; width:100%; height:200%; background-repeat:repeat; animation:cc-snow-fall linear infinite; will-change:transform; }
-        .cc-snow-layer--far { opacity:.55; background-image:radial-gradient(2px 2px at 24px 32px,#fff 98%,transparent),radial-gradient(2px 2px at 112px 86px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 174px 145px,#fff 98%,transparent); background-size:220px 190px,280px 240px,190px 210px; animation-duration:22s; }
-        .cc-snow-layer--mid { opacity:.75; background-image:radial-gradient(3px 3px at 48px 72px,#fff 98%,transparent),radial-gradient(2px 2px at 154px 24px,#fff 98%,transparent),radial-gradient(2.5px 2.5px at 220px 156px,#fff 98%,transparent); background-size:300px 260px,240px 220px,340px 300px; animation-duration:16s; }
-        .cc-snow-layer--near { opacity:.9; background-image:radial-gradient(4px 4px at 76px 42px,#fff 98%,transparent),radial-gradient(3px 3px at 206px 118px,#fff 98%,transparent); background-size:360px 310px,420px 360px; animation-duration:12s; }
-        @keyframes cc-snow-fall { from { transform:translateY(0) translateX(0); } to { transform:translateY(50%) translateX(28px); } }
-        @media (prefers-reduced-motion:reduce) { .cc-snow-layer { animation:none; transform:none; top:0; height:100%; opacity:.45; } }
+        .cc-snow-layer--far { opacity:.75; background-image:radial-gradient(2px 2px at 24px 32px,#fff 98%,transparent),radial-gradient(2px 2px at 112px 86px,#fff 98%,transparent),radial-gradient(2px 2px at 174px 145px,#fff 98%,transparent); background-size:150px 160px,190px 210px,170px 180px; animation-duration:16s; }
+        .cc-snow-layer--mid { opacity:.9; background-image:radial-gradient(3px 3px at 48px 72px,#fff 98%,transparent),radial-gradient(3px 3px at 154px 24px,#fff 98%,transparent),radial-gradient(2.5px 2.5px at 220px 156px,#fff 98%,transparent); background-size:220px 230px,200px 210px,250px 260px; animation-duration:11s; }
+        .cc-snow-layer--near { opacity:1; background-image:radial-gradient(4px 4px at 76px 42px,#fff 98%,transparent),radial-gradient(3px 3px at 206px 118px,#fff 98%,transparent); background-size:280px 290px,320px 330px; animation-duration:8s; }
+        @keyframes cc-snow-fall { from { transform:translate3d(0,0,0); } to { transform:translate3d(28px,50%,0); } }
+        @media (prefers-reduced-motion:reduce) { .cc-snow-layer { animation:none; transform:none; top:0; height:100%; opacity:.8; } }
     </style>
     <!-- Site-wide custom stylesheet (animations, layout fixes, components) -->
     <link rel="stylesheet" href="/css/main.9eb98478.css">
