@@ -1,0 +1,86 @@
+media:
+  input: assets/images
+  output: /assets/images
+
+content:
+  - name: editorial-inbox
+    label: News & Events drafts
+    type: collection
+    path: data/editorial-inbox
+    operations:
+      rename: false
+      delete: false
+    filename:
+      template: "{primary}.json"
+      field: false
+    view:
+      primary: id
+      fields: [title, kind, status, eventStart]
+      sort: [title, eventStart]
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: id
+        type: string
+        required: true
+        description: Unique post ID. LinkedIn-created entries use the activity ID.
+      - name: sourcePostUrn
+        type: string
+      - name: sourceUrl
+        type: string
+        required: true
+      - name: title
+        type: string
+        required: true
+      - name: subtitle
+        type: text
+      - name: body
+        type: text
+        required: true
+      - name: kind
+        type: select
+        options:
+          values:
+            - news
+            - event
+        default: news
+      - name: status
+        type: select
+        options:
+          values:
+            - needs-review
+            - pending
+            - published
+            - rejected
+        default: needs-review
+      - name: eventStart
+        type: string
+        description: Required for Events. Use YYYY-MM-DD for all-day or YYYY-MM-DDTHH:mm for a UK local start time.
+      - name: eventEnd
+        type: string
+        description: Required for timed Events (YYYY-MM-DDTHH:mm). For all-day Events, use YYYY-MM-DD.
+      - name: allDay
+        type: boolean
+        default: false
+        description: Leave false for timed events. A date-only start is treated as an all-day event.
+      - name: location
+        type: string
+      - name: bookingUrl
+        type: string
+      - name: ctaLabel
+        type: string
+      - name: image
+        type: image
+      - name: imageAlt
+        type: string
+      - name: imageWidth
+        type: number
+      - name: imageHeight
+        type: number
+      - name: reviewNotes
+        type: text
+
+settings:
+  content:
+    merge: true
