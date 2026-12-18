@@ -36,6 +36,35 @@
   ],
   "entries": [
     {
+      "id": "news-jon-smith-connector-award-shortlist",
+      "kind": "news",
+      "title": "Jon Smith shortlisted for Connector Award 2027",
+      "subtitle": "Sector Supplier Awards 2027",
+      "paragraphs": [
+        "Jon Smith, CEO of Compass Consult, has been shortlisted for the Connector Award at the Sector Supplier Awards 2027, hosted by the Apprenticeships & Skills Group.",
+        "The nomination recognises his contribution to the employability, skills and apprenticeship sectors, including championing opportunities, connecting organisations and helping people access the support and skills they need.",
+        "The awards celebration takes place on 23 February 2027 at the Park Regis Hotel, Birmingham."
+      ],
+      "links": [
+        {
+          "label": "Visit the official Sector Supplier Awards website",
+          "href": "https://www.apprenticeships-conference.com/sector-supplier-awards-2027"
+        },
+        {
+          "label": "Read the company announcement",
+          "href": "https://www.linkedin.com/feed/update/urn:li:activity:7536092593156321285?updateEntityUrn=urn%3Ali%3Afs_updateV2%3A%28urn%3Ali%3Aactivity%3A7536092593156321285%2CFEED_DETAIL%2CEMPTY%2CDEFAULT%2Cfalse%29"
+        }
+      ],
+      "sources": [
+        {
+          "role": "company",
+          "url": "https://www.linkedin.com/company/compass-consult-employability-and-skills-ltd/posts/"
+        }
+      ],
+      "newsList": "latest",
+      "feedOrder": 0
+    },
+    {
       "id": "news-east-midlands-budget-2027",
       "kind": "news",
       "title": "East Midlands budget proposals put skills and jobs in focus",
@@ -67,11 +96,15 @@
       "title": "Hope for Britain: putting people and places back in control",
       "subtitle": "Compass Consult's response to the Government's ten-year plan",
       "paragraphs": [
-        "Compass Consult has published a response to Hope for Britain, the Government's ten-year plan to put people and places back in control. The company welcomes the ambition to move greater powers and resources closer to mayors, strategic authorities, local government and communities.",
-        "The response focuses on the practical test of devolution: whether it leads to better outcomes for citizens. That means getting commissioning, local capacity, partnership working and accountability right, and ensuring that public service reform connects with the needs of people and places.",
-        "The Government published the plan on 17 December 2026. Compass's full response is available in the Government & Devolution section of its Resource Library."
+        "Compass Consult has published a response to Hope for Britain, the Government's ten-year plan to put people and places back in control. The response welcomes the ambition to transfer greater powers and resources away from Westminster and place them with mayors, strategic authorities, local government and communities.",
+        "It sets out six practical tests for successful implementation: meaningful decision-making powers and sustainable funding for devolved authorities; employment and skills strategies connected to local economic growth; joined-up health and employment support; housing treated as essential social and economic infrastructure; public services organised around citizens rather than organisational boundaries; and clear delivery, accountability and shared outcomes.",
+        "Compass Consult's full response is available to read online. The Government's plan is also available from GOV.UK."
       ],
       "links": [
+        {
+          "label": "Read Compass Consult's full response",
+          "href": "/pages/hope-for-britain-response.html"
+        },
         {
           "label": "Read the Government's Hope for Britain plan",
           "href": "https://www.gov.uk/government/publications/hope-for-britain"
@@ -90,15 +123,16 @@
     {
       "id": "news-welfare-state-working-state-milburn",
       "kind": "news",
-      "title": "From a Welfare State to a Working State",
-      "subtitle": "Jon Smith contributes to the IEP debate on the future of employment, skills and opportunity",
+      "title": "IEP Partner Spotlight: From a Welfare State to a Working State",
+      "subtitle": "Jon Smith's article on the Milburn Review features in the IEP's December newsletter",
       "paragraphs": [
-        "The Institute of Employability Professionals' latest publication features a contribution from Compass Consult chief executive Jon Smith on the Milburn Review and the future direction of employment support.",
-        "The article considers the wider shift in how employment, skills and opportunity are understood, and the implications for the systems and services that help people move towards and into work."
+        "The Institute of Employability Professionals' December newsletter features Compass Consult CEO Jon Smith in its Partner Spotlight, including his article and photograph.",
+        "His article, From a Welfare State to a Working State, considers the Milburn Review and the future of employment, skills and opportunity. It explores why employment support needs to be joined up around people's circumstances and the barriers they face.",
+        "The article is part of the wider debate about how policy, commissioning and delivery can help more people move towards and into sustainable work."
       ],
       "links": [
         {
-          "label": "Read the article in the IEP publication",
+          "label": "Read Jon Smith's article in the IEP publication",
           "href": "https://www.myiep.uk/blogs-and-opinion/from-a-welfare-state-to-a-working-state-a-defining-moment-for-the-future-of-employment-skills-and-opportunity/"
         }
       ],
