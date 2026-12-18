@@ -3,7 +3,7 @@
   "coverage": {
     "complete": false,
     "reachedEnd": false,
-    "verifiedOn": "2026-11-11",
+    "verifiedOn": "2026-12-18",
     "companyFeedManifestSize": 114,
     "fullSelectedRecords": 64,
     "previewScreenedFullTextNotCollected": 37,
@@ -11,14 +11,16 @@
     "documentTitlesNotReviewed": 4,
     "excludedJobAdverts": 4,
     "jonProfile": "not visited in this company batch",
-    "publicNote": "A selection from the Compass Consult company LinkedIn page, not a complete record. 64 posts were read in full from a 114-post list. 37 previews, 5 reposts and 4 document titles were not fully reviewed, and 4 job adverts were left out. There is no confirmed end of the company feed. Personal profile posts are not used. Undated items follow the order of the reviewed company posts, not an invented publication time.",
+    "publicNote": "Company LinkedIn page reviewed on 18 December 2026. The latest visible company-page updates have been added to News & Events, with relative age labels retained where LinkedIn did not provide exact publication dates. This is a current-feed review, not a claim that the entire historical feed has been exhaustively captured. Earlier coverage was a selection of company-page posts; personal-profile-only posts are excluded.",
     "jonSelectedPositions": 37,
     "jonUniqueUrns": 36,
     "jonManifestSize": 292,
     "jonPreviewOnly": 255,
     "jonReachedEnd": false,
     "source": "company-page-only",
-    "jonProfileUsed": false
+    "jonProfileUsed": false,
+    "latestReview": "2026-12-18",
+    "latestReviewItems": 9
   },
   "held": [
     {
@@ -33,6 +35,240 @@
     }
   ],
   "entries": [
+    {
+      "id": "news-east-midlands-budget-2027",
+      "kind": "news",
+      "title": "East Midlands budget proposals put skills and jobs in focus",
+      "subtitle": "Have your say on £593 million of proposed regional investment",
+      "paragraphs": [
+        "Compass shared the East Midlands Combined County Authority's draft budget proposals for 2027/28, which set out £593 million of planned investment across services, infrastructure and development.",
+        "The proposals include around £92 million a year for skills and employment programmes, supporting young people, adult learners and people out of work to develop skills and access opportunities. They also include investment in local growth and transport.",
+        "The public consultation is open until 6 January 2027. The final budget will shape how the region supports residents, employers and local economic growth."
+      ],
+      "links": [
+        {
+          "label": "Read the budget proposals and consultation",
+          "href": "https://www.eastmidlands-cca.gov.uk/news/emcca-budget-proposals/"
+        }
+      ],
+      "sources": [
+        {
+          "role": "company",
+          "url": "https://www.linkedin.com/company/compass-consult-employability-and-skills-ltd/posts/"
+        }
+      ],
+      "relativeTimeLabel": "2h",
+      "newsList": "latest",
+      "feedOrder": 1
+    },
+    {
+      "id": "news-hope-for-britain-compass-response",
+      "kind": "news",
+      "title": "Hope for Britain: putting people and places back in control",
+      "subtitle": "Compass Consult's response to the Government's ten-year plan",
+      "paragraphs": [
+        "Compass Consult has published a response to Hope for Britain, the Government's ten-year plan to put people and places back in control. The company welcomes the ambition to move greater powers and resources closer to mayors, strategic authorities, local government and communities.",
+        "The response focuses on the practical test of devolution: whether it leads to better outcomes for citizens. That means getting commissioning, local capacity, partnership working and accountability right, and ensuring that public service reform connects with the needs of people and places.",
+        "The Government published the plan on 17 December 2026. Compass's full response is available in the Government & Devolution section of its Resource Library."
+      ],
+      "links": [
+        {
+          "label": "Read the Government's Hope for Britain plan",
+          "href": "https://www.gov.uk/government/publications/hope-for-britain"
+        }
+      ],
+      "sources": [
+        {
+          "role": "company",
+          "url": "https://www.linkedin.com/company/compass-consult-employability-and-skills-ltd/posts/"
+        }
+      ],
+      "relativeTimeLabel": "3h",
+      "newsList": "latest",
+      "feedOrder": 2
+    },
+    {
+      "id": "news-welfare-state-working-state-milburn",
+      "kind": "news",
+      "title": "From a Welfare State to a Working State",
+      "subtitle": "Jon Smith contributes to the IEP debate on the future of employment, skills and opportunity",
+      "paragraphs": [
+        "The Institute of Employability Professionals' latest publication features a contribution from Compass Consult chief executive Jon Smith on the Milburn Review and the future direction of employment support.",
+        "The article considers the wider shift in how employment, skills and opportunity are understood, and the implications for the systems and services that help people move towards and into work."
+      ],
+      "links": [
+        {
+          "label": "Read the article in the IEP publication",
+          "href": "https://www.myiep.uk/blogs-and-opinion/from-a-welfare-state-to-a-working-state-a-defining-moment-for-the-future-of-employment-skills-and-opportunity/"
+        }
+      ],
+      "sources": [
+        {
+          "role": "company",
+          "url": "https://www.linkedin.com/company/compass-consult-employability-and-skills-ltd/posts/"
+        }
+      ],
+      "relativeTimeLabel": "20h",
+      "newsList": "latest",
+      "feedOrder": 3
+    },
+    {
+      "id": "news-restart-scheme-impact-evaluation",
+      "kind": "news",
+      "title": "Restart Scheme evaluation highlights the value of sustained employment support",
+      "subtitle": "Compass CEO Jon Smith calls for continuity as the sector transitions to Future Employment Support",
+      "paragraphs": [
+        "The Department for Work and Pensions' Restart Scheme Impact Evaluation found an estimated 6.23 percentage-point increase in employment after 12 months, sustained at 6.10 percentage points after 24 months. It also reported positive employment impacts across all 12 Contract Package Areas.",
+        "Drawing on his experience of the programme, Compass chief executive Jon Smith says the findings reinforce the value of personalised, specialist employment support that addresses barriers, builds confidence and creates sustainable pathways into work.",
+        "The post raises concern about a potential 13-month gap between the end of Restart referrals and the planned introduction of Future Employment Support in July 2028. Jon supports extending Restart where successor provision is not ready, protecting participants, skilled staff and delivery partnerships."
+      ],
+      "links": [
+        {
+          "label": "Read the DWP impact evaluation",
+          "href": "https://assets.publishing.service.gov.uk/media/6b1ffa456f54d533e8f0c914/restart-scheme-a-quantitative-assessment.pdf"
+        },
+        {
+          "label": "Read ERSA's response and recommendations",
+          "href": "https://ersa.org.uk/restart-impact-evaluation-ersa-calls-for-extension-to-protect-sector-talent-and-deliver-successful-devolution/"
+        }
+      ],
+      "sources": [
+        {
+          "role": "company",
+          "url": "https://www.linkedin.com/company/compass-consult-employability-and-skills-ltd/posts/"
+        }
+      ],
+      "relativeTimeLabel": "1d",
+      "newsList": "latest",
+      "feedOrder": 4
+    },
+    {
+      "id": "news-employment-tribunal-reform-consultation",
+      "kind": "news",
+      "title": "Employment Tribunal reform: balancing efficiency with access to justice",
+      "subtitle": "Jon Smith responds to the Government's consultation on proposed reforms",
+      "paragraphs": [
+        "Compass shared chief executive Jon Smith's response to the Government's consultation on reforming the Employment Tribunal system. The proposals cover how claims are submitted, assessed and allocated, earlier dispute resolution, and greater proportionality in proceedings.",
+        "The post recognises the need to improve speed, efficiency and accessibility for workers and employers, while warning that efficiency must not come at the expense of fairness or disadvantage people without legal representation.",
+        "The consultation applies to England and Wales and closes on 11 February 2027."
+      ],
+      "links": [
+        {
+          "label": "Read the Employment Tribunal reform consultation",
+          "href": "https://www.gov.uk/government/consultations/reforms-to-the-employment-tribunal"
+        }
+      ],
+      "sources": [
+        {
+          "role": "company",
+          "url": "https://www.linkedin.com/company/compass-consult-employability-and-skills-ltd/posts/"
+        }
+      ],
+      "relativeTimeLabel": "1d",
+      "newsList": "latest",
+      "feedOrder": 5
+    },
+    {
+      "id": "news-national-care-service",
+      "kind": "news",
+      "title": "A National Care Service must build on local knowledge and joined-up support",
+      "subtitle": "Compass contributes to the debate on the future of adult social care",
+      "paragraphs": [
+        "Compass highlights the opportunity presented by a National Care Service to address fragmented provision, inconsistent access, workforce sustainability and funding.",
+        "The company's post argues that structural reform must retain local knowledge, trusted relationships and community-based delivery, while connecting health, social care, housing, employment and wider support. It also stresses the importance of valuing the care workforce and investing in skills and progression.",
+        "The post points to lessons from Scotland and Wales and calls for a person-centred system that supports dignity, independence and better outcomes."
+      ],
+      "links": [
+        {
+          "label": "Read the LGIU and CIPFA National Care Service series",
+          "href": "https://lgiu.org/topics/health-and-social-care/cipfa-and-lgiu-a-national-care-service-series/"
+        }
+      ],
+      "sources": [
+        {
+          "role": "company",
+          "url": "https://www.linkedin.com/company/compass-consult-employability-and-skills-ltd/posts/"
+        }
+      ],
+      "relativeTimeLabel": "2d",
+      "newsList": "latest",
+      "feedOrder": 6
+    },
+    {
+      "id": "news-juniper-training-award-2026",
+      "kind": "news",
+      "title": "Juniper Training named Training Provider of the Year 2026",
+      "subtitle": "Compass congratulates the team on recognition at the Black Country Apprenticeship Awards",
+      "paragraphs": [
+        "Compass Consult congratulates Juniper Training on being named Training Provider of the Year 2026 at the Black Country Apprenticeship Awards.",
+        "The recognition celebrates the contribution of high-quality training, apprenticeships and wraparound support in helping people overcome barriers, develop skills and realise their potential."
+      ],
+      "links": [
+        {
+          "label": "Read the award announcement",
+          "href": "https://www.sstaffs.gov.uk/news/2026/12/15/juniper-training-named-training-provider-year-black-country-apprenticeship-awards"
+        }
+      ],
+      "sources": [
+        {
+          "role": "company",
+          "url": "https://www.linkedin.com/company/compass-consult-employability-and-skills-ltd/posts/"
+        }
+      ],
+      "relativeTimeLabel": "3d",
+      "newsList": "latest",
+      "feedOrder": 7
+    },
+    {
+      "id": "news-substance-misuse-workplace-support",
+      "kind": "news",
+      "title": "Substance misuse, mental health and the importance of supportive workplaces",
+      "paragraphs": [
+        "Compass shared a warning about the normalisation of cocaine use, particularly in working environments, and the harm that can follow when substance misuse develops into dependency, debt and deteriorating mental health.",
+        "The company's response argues for looking beyond the immediate issue to the circumstances that contribute to addiction. It highlights early intervention, accessible mental health support, prevention and joined-up services, alongside workplace cultures where people can ask for help without stigma."
+      ],
+      "links": [
+        {
+          "label": "Read the BBC report",
+          "href": "https://www.bbc.co.uk/news/articles/cqde1jzkkw5wo"
+        }
+      ],
+      "sources": [
+        {
+          "role": "company",
+          "url": "https://www.linkedin.com/company/compass-consult-employability-and-skills-ltd/posts/"
+        }
+      ],
+      "relativeTimeLabel": "4d",
+      "newsList": "latest",
+      "feedOrder": 8
+    },
+    {
+      "id": "news-rough-sleeping-programme-update",
+      "kind": "news",
+      "title": "Rough Sleeping Programme: early delivery data shows the scale of the challenge",
+      "subtitle": "Compass reviews the first month of programme management information",
+      "paragraphs": [
+        "Compass reviewed the first published management information for the Rough Sleeping Programme. For October 2026, local areas reported that 3,276 people had received at least one offer of a route off the streets, with 4,251 offers made in total. The total includes repeat offers and offers to people at immediate risk of rough sleeping.",
+        "By 31 October, 1,966 programme-funded bedspaces had been reported, of which 25% were occupied. 82% of responding local areas said they were confident they could offer everyone sleeping rough in their area a route off the streets by 1 December.",
+        "The figures are an early snapshot during mobilisation, and the Government notes that reporting coverage and data quality vary between areas. The next test is whether accommodation is matched with appropriate, sustained support."
+      ],
+      "links": [
+        {
+          "label": "Read the October 2026 programme data",
+          "href": "https://www.gov.uk/government/publications/rough-sleeping-programme-management-information-october-2026/rough-sleeping-programme-management-information-october-2026"
+        }
+      ],
+      "sources": [
+        {
+          "role": "company",
+          "url": "https://www.linkedin.com/company/compass-consult-employability-and-skills-ltd/posts/"
+        }
+      ],
+      "relativeTimeLabel": "1w",
+      "newsList": "latest",
+      "feedOrder": 9
+    },
     {
       "baseline": false,
       "source": "manual",
@@ -1140,7 +1376,7 @@
       "kicker": "Grant guidance",
       "location": null,
       "newsList": "latest",
-      "feedOrder": 6,
+      "feedOrder": 15,
       "relativeTimeLabel": null,
       "schedule": {
         "precision": "date",
@@ -1181,7 +1417,7 @@
       "kicker": "Youth services",
       "location": null,
       "newsList": "latest",
-      "feedOrder": 9,
+      "feedOrder": 18,
       "relativeTimeLabel": null,
       "schedule": {
         "precision": "date",
@@ -1214,7 +1450,7 @@
       "kicker": null,
       "location": null,
       "newsList": "latest",
-      "feedOrder": 1,
+      "feedOrder": 10,
       "relativeTimeLabel": "15h",
       "schedule": {
         "precision": "unknown",
@@ -1253,7 +1489,7 @@
       "kicker": null,
       "location": null,
       "newsList": "latest",
-      "feedOrder": 2,
+      "feedOrder": 11,
       "relativeTimeLabel": "1w",
       "schedule": {
         "precision": "unknown",
@@ -1295,7 +1531,7 @@
       "kicker": null,
       "location": null,
       "newsList": "latest",
-      "feedOrder": 3,
+      "feedOrder": 12,
       "relativeTimeLabel": "2w",
       "schedule": {
         "precision": "unknown",
@@ -1337,7 +1573,7 @@
       "kicker": null,
       "location": null,
       "newsList": "latest",
-      "feedOrder": 4,
+      "feedOrder": 13,
       "relativeTimeLabel": "3w",
       "schedule": {
         "precision": "unknown",
@@ -1384,7 +1620,7 @@
       "kicker": null,
       "location": null,
       "newsList": "latest",
-      "feedOrder": 5,
+      "feedOrder": 14,
       "relativeTimeLabel": "3w",
       "schedule": {
         "precision": "unknown",
@@ -1427,7 +1663,7 @@
       "kicker": null,
       "location": null,
       "newsList": "latest",
-      "feedOrder": 7,
+      "feedOrder": 16,
       "relativeTimeLabel": "1mo",
       "schedule": {
         "precision": "unknown",
@@ -1465,7 +1701,7 @@
       "kicker": null,
       "location": null,
       "newsList": "latest",
-      "feedOrder": 8,
+      "feedOrder": 17,
       "relativeTimeLabel": "1mo",
       "schedule": {
         "precision": "unknown",
@@ -1503,7 +1739,7 @@
       "kicker": null,
       "location": null,
       "newsList": "archive",
-      "feedOrder": 101,
+      "feedOrder": 110,
       "relativeTimeLabel": "2mo",
       "schedule": {
         "precision": "unknown",
@@ -1545,7 +1781,7 @@
       "kicker": null,
       "location": null,
       "newsList": "archive",
-      "feedOrder": 102,
+      "feedOrder": 111,
       "relativeTimeLabel": "2mo",
       "schedule": {
         "precision": "unknown",
@@ -1587,7 +1823,7 @@
       "kicker": null,
       "location": null,
       "newsList": "archive",
-      "feedOrder": 103,
+      "feedOrder": 112,
       "relativeTimeLabel": "4mo",
       "schedule": {
         "precision": "unknown",
@@ -1629,7 +1865,7 @@
       "kicker": null,
       "location": null,
       "newsList": "archive",
-      "feedOrder": 104,
+      "feedOrder": 113,
       "relativeTimeLabel": "5mo",
       "schedule": {
         "precision": "unknown",
@@ -1671,7 +1907,7 @@
       "kicker": null,
       "location": null,
       "newsList": "archive",
-      "feedOrder": 105,
+      "feedOrder": 114,
       "relativeTimeLabel": "5mo",
       "schedule": {
         "precision": "unknown",
@@ -1709,7 +1945,7 @@
       "kicker": null,
       "location": null,
       "newsList": "archive",
-      "feedOrder": 106,
+      "feedOrder": 115,
       "relativeTimeLabel": "5mo",
       "schedule": {
         "precision": "unknown",
@@ -1751,7 +1987,7 @@
       "kicker": null,
       "location": null,
       "newsList": "archive",
-      "feedOrder": 107,
+      "feedOrder": 116,
       "relativeTimeLabel": "6mo",
       "schedule": {
         "precision": "unknown",
@@ -1789,7 +2025,7 @@
       "kicker": null,
       "location": null,
       "newsList": "archive",
-      "feedOrder": 108,
+      "feedOrder": 117,
       "relativeTimeLabel": "8mo",
       "schedule": {
         "precision": "unknown",
@@ -1827,7 +2063,7 @@
       "kicker": null,
       "location": null,
       "newsList": "archive",
-      "feedOrder": 109,
+      "feedOrder": 118,
       "relativeTimeLabel": "9mo",
       "schedule": {
         "precision": "unknown",
