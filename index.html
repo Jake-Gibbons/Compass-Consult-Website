@@ -106,8 +106,8 @@
             var date = parts.find(function (part) { return part.type === 'year'; }).value + '-' +
                 parts.find(function (part) { return part.type === 'month'; }).value + '-' +
                 parts.find(function (part) { return part.type === 'day'; }).value;
-            if (date >= '2026-12-17' && date < '2027-01-01') {
-                document.documentElement.classList.add('cc-winter-season');
+            if (date < '2026-12-17' || date >= '2027-01-01') {
+                document.documentElement.classList.add('cc-standard-season');
             }
         }());
     </script>
@@ -205,9 +205,12 @@
         /* removed sidebar full-width; keep original sizing */
     </style>
     <style id="cc-christmas-message-hero-styles">
-        #cc-seasonal-hero { display:none; position:relative; isolation:isolate; overflow:hidden; min-height:clamp(440px, 62vw, 720px); padding:clamp(3.5rem,7vw,6.5rem) clamp(1rem,4vw,3rem); color:#173b50; text-align:center; background:linear-gradient(135deg,#f7fbff 0%,#e5f2fb 48%,#d6e9f4 100%); }
-        .cc-winter-season #cc-seasonal-hero { display:flex; }
-        .cc-winter-season #cc-normal-hero { display:none; }
+        /* Christmas greeting is the safe default during the seasonal window.
+           The standard hero is selected only when the date script explicitly opts out. */
+        #cc-seasonal-hero { display:flex; position:relative; isolation:isolate; overflow:hidden; min-height:clamp(440px, 62vw, 720px); padding:clamp(3.5rem,7vw,6.5rem) clamp(1rem,4vw,3rem); color:#173b50; text-align:center; background:linear-gradient(135deg,#f7fbff 0%,#e5f2fb 48%,#d6e9f4 100%); }
+        #cc-normal-hero { display:none; }
+        .cc-standard-season #cc-seasonal-hero { display:none; }
+        .cc-standard-season #cc-normal-hero { display:flex; }
         #cc-seasonal-hero .cc-winter-glow { position:absolute; inset:0; z-index:-2; pointer-events:none; background:radial-gradient(circle at 12% 16%,rgba(255,255,255,.98) 0 2px,transparent 15%),radial-gradient(circle at 82% 20%,rgba(255,255,255,.9) 0 3px,transparent 20%),radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.9),transparent 58%),linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.08)); }
         #cc-seasonal-hero .cc-winter-content { position:relative; z-index:2; width:min(100%,1100px); margin:auto; padding:clamp(1.5rem,4vw,3rem); border:1px solid rgba(255,255,255,.72); border-radius:2rem; background:rgba(255,255,255,.72); box-shadow:0 24px 80px rgba(37,76,105,.12); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
         #cc-seasonal-hero .cc-winter-brand { margin:0 0 .5rem; color:#483086; font-family:Georgia,serif; font-size:clamp(1.25rem,3vw,2rem); font-weight:700; letter-spacing:-.035em; }
