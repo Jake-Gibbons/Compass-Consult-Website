@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="title desc">
+  <title id="title">ISO</title>
+  <desc id="desc">White ISO globe emblem and lettering on a blue square background.</desc>
+  <rect width="600" height="600" fill="#0870b9"/>
+  <g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M112 202 Q300 -30 488 202"/>
+    <path d="M158 202 Q300 20 442 202"/>
+    <path d="M210 202 Q300 70 390 202"/>
+    <path d="M300 62 V202"/>
+    <path d="M170 112 Q300 198 430 112"/>
+    <path d="M125 145 Q300 255 475 145"/>
+    <path d="M112 398 Q300 630 488 398"/>
+    <path d="M158 398 Q300 580 442 398"/>
+    <path d="M210 398 Q300 530 390 398"/>
+    <path d="M300 398 V538"/>
+    <path d="M125 455 Q300 345 475 455"/>
+    <path d="M170 488 Q300 402 430 488"/>
+  </g>
+  <text x="300" y="358" text-anchor="middle" fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-size="218" font-weight="900" letter-spacing="-13">ISO</text>
+</svg>
