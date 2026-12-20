@@ -108,12 +108,6 @@
                 parts.find(function (part) { return part.type === 'day'; }).value;
             if (date >= '2026-12-17' && date < '2027-01-01') {
                 document.documentElement.classList.add('cc-winter-season');
-                var preload = document.createElement('link');
-                preload.rel = 'preload';
-                preload.as = 'image';
-                preload.type = 'image/webp';
-                preload.href = '/assets/images/christmas/christmas-hero-640.webp';
-                document.head.appendChild(preload);
             }
         }());
     </script>
