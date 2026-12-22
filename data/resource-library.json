@@ -3539,7 +3539,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 2101301,
       "sha256": "",
@@ -3557,8 +3557,15 @@
       "audience": "",
       "origin": "onedrive",
       "aliasOf": "",
-      "organizations": [],
-      "topics": []
+      "organizations": [
+        "Advisory, Conciliation and Arbitration Service (ACAS)"
+      ],
+      "topics": [
+        "ACAS",
+        "Employment law",
+        "Code of practice",
+        "Workplace relations"
+      ]
     },
     {
       "id": "employment-policy-and-employability-cces-acas-code-of-practice-2026-jpg",
@@ -3573,7 +3580,7 @@
       "documentType": "JPG",
       "format": "JPG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 2591698,
       "sha256": "",
@@ -3591,8 +3598,15 @@
       "audience": "",
       "origin": "onedrive",
       "aliasOf": "",
-      "organizations": [],
-      "topics": []
+      "organizations": [
+        "Advisory, Conciliation and Arbitration Service (ACAS)"
+      ],
+      "topics": [
+        "ACAS",
+        "Employment law",
+        "Code of practice",
+        "Workplace relations"
+      ]
     },
     {
       "id": "employment-policy-and-employability-cces-accelerate-your-career-nov-26-png",
@@ -3607,7 +3621,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 1968489,
       "sha256": "",
@@ -3626,7 +3640,12 @@
       "origin": "onedrive",
       "aliasOf": "",
       "organizations": [],
-      "topics": []
+      "topics": [
+        "Career development",
+        "Employability",
+        "Skills development",
+        "Career progression"
+      ]
     },
     {
       "id": "employment-policy-and-employability-cces-cipd-labour-market-outlook-autumn-2026-png",
@@ -3641,7 +3660,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 1808657,
       "sha256": "",
@@ -3659,8 +3678,15 @@
       "audience": "",
       "origin": "onedrive",
       "aliasOf": "",
-      "organizations": [],
-      "topics": []
+      "organizations": [
+        "Chartered Institute of Personnel and Development (CIPD)"
+      ],
+      "topics": [
+        "Labour market",
+        "Workforce trends",
+        "Employment",
+        "Human resources"
+      ]
     },
     {
       "id": "governance-and-project-management-data-dissemination-nov-26-png",
@@ -3675,7 +3701,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 1877388,
       "sha256": "",
@@ -3694,7 +3720,13 @@
       "origin": "onedrive",
       "aliasOf": "",
       "organizations": [],
-      "topics": []
+      "topics": [
+        "Data management",
+        "Data dissemination",
+        "Research",
+        "Monitoring and evaluation",
+        "Reporting"
+      ]
     },
     {
       "id": "governance-and-project-management-iptt-nov-2026-png",
@@ -3709,7 +3741,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 1721309,
       "sha256": "",
@@ -3728,7 +3760,13 @@
       "origin": "onedrive",
       "aliasOf": "",
       "organizations": [],
-      "topics": []
+      "topics": [
+        "IPTT",
+        "Indicators",
+        "Performance measurement",
+        "Monitoring and evaluation",
+        "Project management"
+      ]
     },
     {
       "id": "governance-and-project-management-me-meal-difference-nov-26-png",
@@ -3743,7 +3781,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 1761761,
       "sha256": "",
@@ -3762,7 +3800,13 @@
       "origin": "onedrive",
       "aliasOf": "",
       "organizations": [],
-      "topics": []
+      "topics": [
+        "MEAL",
+        "Monitoring and evaluation",
+        "Accountability",
+        "Learning",
+        "Performance management"
+      ]
     },
     {
       "id": "governance-and-project-management-meal-vs-merl-nov-26-png",
@@ -3777,7 +3821,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 1888790,
       "sha256": "",
@@ -3796,7 +3840,13 @@
       "origin": "onedrive",
       "aliasOf": "",
       "organizations": [],
-      "topics": []
+      "topics": [
+        "MEAL",
+        "MERL",
+        "Monitoring and evaluation",
+        "Research",
+        "Learning"
+      ]
     },
     {
       "id": "governance-and-project-management-results-chain-nov-2026-png",
@@ -3811,7 +3861,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 1799225,
       "sha256": "",
@@ -3830,7 +3880,13 @@
       "origin": "onedrive",
       "aliasOf": "",
       "organizations": [],
-      "topics": []
+      "topics": [
+        "Results chain",
+        "Results-based management",
+        "Theory of change",
+        "Outcomes",
+        "Project design"
+      ]
     },
     {
       "id": "governance-and-project-management-smart-v-cream-nov-26-png",
@@ -3845,7 +3901,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 1942961,
       "sha256": "",
@@ -3864,7 +3920,13 @@
       "origin": "onedrive",
       "aliasOf": "",
       "organizations": [],
-      "topics": []
+      "topics": [
+        "SMART objectives",
+        "CREAM objectives",
+        "Performance management",
+        "Project management",
+        "Goal setting"
+      ]
     },
     {
       "id": "governance-and-project-management-the-meal-cycle-nov-26-png",
@@ -3879,7 +3941,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 1693447,
       "sha256": "",
@@ -3898,7 +3960,13 @@
       "origin": "onedrive",
       "aliasOf": "",
       "organizations": [],
-      "topics": []
+      "topics": [
+        "MEAL",
+        "Monitoring",
+        "Evaluation",
+        "Accountability",
+        "Learning"
+      ]
     },
     {
       "id": "health-and-social-care-nhs-activity-and-productivity-measures-png",
@@ -3913,7 +3981,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 1949983,
       "sha256": "",
@@ -3931,8 +3999,16 @@
       "audience": "",
       "origin": "onedrive",
       "aliasOf": "",
-      "organizations": [],
-      "topics": []
+      "organizations": [
+        "National Health Service (NHS)"
+      ],
+      "topics": [
+        "NHS",
+        "Healthcare",
+        "Productivity",
+        "Activity measures",
+        "Performance measurement"
+      ]
     },
     {
       "id": "health-and-social-care-nhs-barrier-removal-png",
@@ -3947,7 +4023,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 2040359,
       "sha256": "",
@@ -3965,8 +4041,16 @@
       "audience": "",
       "origin": "onedrive",
       "aliasOf": "",
-      "organizations": [],
-      "topics": []
+      "organizations": [
+        "National Health Service (NHS)"
+      ],
+      "topics": [
+        "NHS",
+        "Healthcare",
+        "Access to healthcare",
+        "Barriers to care",
+        "Service improvement"
+      ]
     },
     {
       "id": "health-and-social-care-nhs-funding-png",
@@ -3981,7 +4065,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 1917901,
       "sha256": "",
@@ -3999,8 +4083,15 @@
       "audience": "",
       "origin": "onedrive",
       "aliasOf": "",
-      "organizations": [],
-      "topics": []
+      "organizations": [
+        "National Health Service (NHS)"
+      ],
+      "topics": [
+        "NHS",
+        "Healthcare funding",
+        "Public finance",
+        "Health policy"
+      ]
     },
     {
       "id": "health-and-social-care-nhs-health-png",
@@ -4015,7 +4106,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 2108611,
       "sha256": "",
@@ -4033,8 +4124,15 @@
       "audience": "",
       "origin": "onedrive",
       "aliasOf": "",
-      "organizations": [],
-      "topics": []
+      "organizations": [
+        "National Health Service (NHS)"
+      ],
+      "topics": [
+        "NHS",
+        "Health policy",
+        "Healthcare",
+        "Public services"
+      ]
     },
     {
       "id": "health-and-social-care-nhs-leadership-png",
@@ -4049,7 +4147,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 1891328,
       "sha256": "",
@@ -4067,8 +4165,15 @@
       "audience": "",
       "origin": "onedrive",
       "aliasOf": "",
-      "organizations": [],
-      "topics": []
+      "organizations": [
+        "National Health Service (NHS)"
+      ],
+      "topics": [
+        "NHS",
+        "Healthcare leadership",
+        "Leadership and management",
+        "Workforce"
+      ]
     },
     {
       "id": "health-and-social-care-nhs-neighbourhood-working-png",
@@ -4083,7 +4188,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 1976762,
       "sha256": "",
@@ -4101,8 +4206,16 @@
       "audience": "",
       "origin": "onedrive",
       "aliasOf": "",
-      "organizations": [],
-      "topics": []
+      "organizations": [
+        "National Health Service (NHS)"
+      ],
+      "topics": [
+        "NHS",
+        "Neighbourhood health",
+        "Integrated care",
+        "Partnership working",
+        "Community health"
+      ]
     },
     {
       "id": "health-and-social-care-nhs-understanding-the-nhs-png",
@@ -4117,7 +4230,7 @@
       "documentType": "PNG",
       "format": "PNG",
       "directories": [
-        "library"
+        "infographics"
       ],
       "bytes": 2112397,
       "sha256": "",
@@ -4135,8 +4248,15 @@
       "audience": "",
       "origin": "onedrive",
       "aliasOf": "",
-      "organizations": [],
-      "topics": []
+      "organizations": [
+        "National Health Service (NHS)"
+      ],
+      "topics": [
+        "NHS",
+        "Health policy",
+        "Healthcare system",
+        "Public services"
+      ]
     },
     {
       "id": "employment-policy-and-employability-universal-credit-work-search-review-frequency-trial-dwp-research-report-1157-jpg",
