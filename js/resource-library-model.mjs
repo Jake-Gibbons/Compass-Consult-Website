@@ -74,6 +74,7 @@ export const ORGANIZATION_RULES = [
 ];
 
 export const TOPIC_RULES = [
+  { name: 'Milburn Review', terms: ['milburn review', 'welfare state to a working state'] },
   { name: 'Local Growth Fund', terms: ['local growth fund'] },
   { name: 'Youth Guarantee', terms: ['youth guarantee'] },
   { name: 'National Youth Strategy', terms: ['national youth strategy'] },
