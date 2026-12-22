@@ -77,6 +77,8 @@ async function main() {
   const previous = JSON.parse(await fs.readFile(path.join(rootDir, 'data', 'resource-library.json'), 'utf8'));
   const previousByHash = new Map();
   for (const entry of previous.entries) {
+    // New catalogue records may temporarily lack a content hash when imported from GitHub assets.
+    if (!entry.sha256) continue;
     const urls = previousByHash.get(entry.sha256) || new Set();
     urls.add(entry.url);
     for (const legacy of entry.legacyUrls || []) urls.add(legacy);
