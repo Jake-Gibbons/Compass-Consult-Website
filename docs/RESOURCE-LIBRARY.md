@@ -8,11 +8,12 @@ The webpage lists this folder tree. It does not split the same files into separa
 
 The Staying Close Word guide is in both Education & Skills and Government & Devolution, matching the supplied folder. The two copies are the same file.
 
-Featured is a virtual section shown first. It is not a folder on disk. One draw with Node `crypto.randomInt`, without replacement, chose three distinct non-image documents. The selection is stored on those catalogue entries so it stays the same on later visits:
+Featured is a virtual section shown first. It is not a folder on disk. Featured resources are selected explicitly in the catalogue and remain in their original category:
 
-- `Employment Policy & Employability/CCES Jobs Guarantee Phase One April 26.pdf`
-- `Leadership & Management/Jon Smith Thought Leadership Blog April 2026.pdf`
-- `Government & Devolution/CCES LGR Update Briefing Oct 2026.pdf`
+- `Government & Devolution/CCES Response to 10 Year Plan 18 Dec 26.pdf`
+- `Government & Devolution/From a Welfare State to a Working State - Milburn Review.jpg`
+
+The Milburn Review infographic also carries the `Milburn Review` topic tag, so it appears in the topic/tag view and search results.
 
 Each file also stays in its original category. Every PNG infographic has the New label. That label is the catalogue `isNew` flag, not a date cutoff.
 
