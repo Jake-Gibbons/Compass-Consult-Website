@@ -2,10 +2,10 @@
   "updated": "2026-12-22",
   "note": "Single resource directory copied from the supplied OneDrive folder. Marketing is not included.",
   "counts": {
-    "sourceRecords": 106,
-    "uniqueSourceFiles": 105,
-    "catalogueEntries": 115,
-    "storedOriginals": 115
+    "sourceRecords": 107,
+    "uniqueSourceFiles": 106,
+    "catalogueEntries": 116,
+    "storedOriginals": 116
   },
   "entries": [
     {
@@ -4340,6 +4340,58 @@
         "Future of work",
         "Occupational change",
         "Employment"
+      ]
+    },
+    {
+      "id": "cces-response-hope-for-britain-ten-year-plan-december-2026",
+      "canonicalId": "cces-response-hope-for-britain-ten-year-plan-december-2026",
+      "title": "Compass Consult Response: Hope for Britain – A Ten-Year Plan",
+      "description": "Compass Consult's response to the Government's Hope for Britain ten-year plan, examining devolution, employment and skills, health, housing and place-based public services.",
+      "alt": "Cover and four-page Compass Consult response to Hope for Britain, the Government's ten-year plan to put people and places back in control, authored by Jon Smith in December 2026.",
+      "originalFilename": "CCES Response to 10 Year Plan 18 Dec 26.pdf",
+      "sourcePath": "Government & Devolution/CCES Response to 10 Year Plan 18 Dec 26.pdf",
+      "topic": "Government & Devolution",
+      "subtopic": "Hope for Britain",
+      "documentType": "PDF",
+      "format": "PDF",
+      "directories": [
+        "library"
+      ],
+      "bytes": 177903,
+      "sha256": "",
+      "url": "/assets/resources/Government & Devolution/CCES Response to 10 Year Plan 18 Dec 26.pdf",
+      "previewUrl": "",
+      "previewKind": "document",
+      "previewWidth": 0,
+      "previewHeight": 0,
+      "legacyUrls": [],
+      "documentDateLabel": "18 December 2026",
+      "sortDate": "2026-12-18",
+      "isNew": true,
+      "featured": true,
+      "addedOrder": 116,
+      "audience": "",
+      "origin": "onedrive",
+      "aliasOf": "",
+      "organizations": [
+        "Compass Consult",
+        "UK Government"
+      ],
+      "topics": [
+        "Hope for Britain",
+        "Ten-year plan",
+        "Devolution",
+        "Local government",
+        "Strategic authorities",
+        "Employment and skills",
+        "Economic growth",
+        "Health and employment",
+        "Housing",
+        "Place-based working",
+        "Public service reform",
+        "Integrated services",
+        "Commissioning",
+        "Accountability"
       ]
     }
   ]
