@@ -97,20 +97,8 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon/favicon-16x16.png">
     <link rel="manifest" href="/assets/icons/favicon/site.webmanifest">
     <meta name="apple-mobile-web-app-title" content="Compass Consult">
-    <!-- The seasonal hero runs through 31 December 2026 (UK local date), then the standard hero is shown. -->
-    <script>
-        (function () {
-            var parts = new Intl.DateTimeFormat('en-GB', {
-                timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit'
-            }).formatToParts(new Date());
-            var date = parts.find(function (part) { return part.type === 'year'; }).value + '-' +
-                parts.find(function (part) { return part.type === 'month'; }).value + '-' +
-                parts.find(function (part) { return part.type === 'day'; }).value;
-            if (date >= '2026-12-17' && date < '2027-01-01') {
-                document.documentElement.classList.add('cc-winter-season');
-            }
-        }());
-    </script>
+    <!-- External same-origin script: allowed by the site Content Security Policy. -->
+    <script src="/js/seasonal-hero-2026.js?v=20261222"></script>
 
     <!-- Google Fonts — Plus Jakarta Sans (weights 300–700) -->
     <!-- Pre-built Tailwind CSS (replaces CDN runtime — 47 KB vs 3 MB) -->
