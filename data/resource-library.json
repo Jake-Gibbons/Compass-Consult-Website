@@ -3428,8 +3428,8 @@
       "id": "sync-from-a-welfare-state-to-a-working-state-milburn-review",
       "canonicalId": "sync-from-a-welfare-state-to-a-working-state-milburn-review",
       "title": "From a Welfare State to a Working State - Milburn Review",
-      "description": "Government & Devolution",
-      "alt": "Compass Consult infographic: From a Welfare State to a Working State - Milburn Review.",
+      "description": "Compass Consult infographic exploring the shift from a welfare state to a working state in the context of the Milburn Review.",
+      "alt": "Compass Consult infographic: From a Welfare State to a Working State – Milburn Review.",
       "originalFilename": "From a Welfare State to a Working State - Milburn Review.jpg",
       "sourcePath": "Government & Devolution/From a Welfare State to a Working State - Milburn Review.jpg",
       "topic": "Government & Devolution",
@@ -3450,13 +3450,15 @@
       "documentDateLabel": "",
       "sortDate": "",
       "isNew": true,
-      "featured": false,
+      "featured": true,
       "addedOrder": 93,
       "audience": "",
       "origin": "sync",
       "aliasOf": "",
       "organizations": [],
-      "topics": []
+      "topics": [
+        "Milburn Review"
+      ]
     },
     {
       "id": "sync-draft-acas-code-of-practice-overview",
