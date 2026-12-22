@@ -219,6 +219,24 @@
         @keyframes cc-snow-fall { from { transform:translate3d(0,0,0); } to { transform:translate3d(34px,50%,0); } }
         @keyframes cc-ornament-sway { 0%,100% { transform:rotate(-5deg) translateY(0); } 50% { transform:rotate(5deg) translateY(7px); } }
         @media (max-width:640px) { #cc-seasonal-hero { min-height:540px; padding:1.25rem .65rem; } #cc-seasonal-hero .cc-winter-content { padding:1.4rem .8rem; border-radius:1.25rem; } #cc-seasonal-hero .cc-winter-footer { margin:1.5rem -.8rem -.8rem; } #cc-seasonal-hero .cc-winter-ornament--two { right:3%; top:5%; } #cc-seasonal-hero .cc-winter-ornament--three { bottom:5%; left:3%; } }
+        /* Seasonal brand refinements: logo, purple/blue snowfall and a clear CTA. */
+        #cc-seasonal-hero .cc-winter-logo { display:block; width:min(240px,62vw); height:auto; max-height:112px; object-fit:contain; margin:0 auto 1rem; }
+        #cc-seasonal-hero .cc-winter-subbrand { margin:.15rem 0 0; color:#334b83; }
+        #cc-seasonal-hero .cc-winter-tagline { margin:.45rem 0 1.8rem; color:#483086; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+        #cc-seasonal-hero .cc-winter-rule { background:linear-gradient(90deg,transparent,#483086 18%,#397fd5 82%,transparent); }
+        #cc-seasonal-hero .cc-winter-newyear { color:#397fd5; }
+        #cc-seasonal-hero .cc-winter-footer { display:inline-flex; align-items:center; justify-content:center; gap:.75rem; margin:1.8rem 0 0; padding:.95rem 2rem; border:1px solid rgba(255,255,255,.65); border-radius:999px; color:#fff; text-decoration:none; background:linear-gradient(110deg,#483086 0%,#365da8 55%,#397fd5 100%); box-shadow:0 10px 28px rgba(72,48,134,.25); font-size:1.05rem; font-weight:700; letter-spacing:.02em; transition:transform .2s ease,box-shadow .2s ease,filter .2s ease; }
+        #cc-seasonal-hero .cc-winter-footer span { display:inline-block; font-size:1.3em; line-height:1; transition:transform .2s ease; }
+        #cc-seasonal-hero .cc-winter-footer:hover { transform:translateY(-3px); box-shadow:0 15px 34px rgba(54,93,168,.32); filter:saturate(1.12); }
+        #cc-seasonal-hero .cc-winter-footer:hover span { transform:translateX(4px); }
+        #cc-seasonal-hero .cc-winter-footer:focus-visible { outline:3px solid #397fd5; outline-offset:4px; }
+        #cc-seasonal-hero .cc-snow-layer--far { opacity:.78; background-image:radial-gradient(circle,#483086 0 1.5px,transparent 2.5px); }
+        #cc-seasonal-hero .cc-snow-layer--mid { opacity:.72; background-image:radial-gradient(circle,#397fd5 0 2.5px,transparent 3.5px); }
+        #cc-seasonal-hero .cc-snow-layer--near { opacity:.66; background-image:radial-gradient(circle,#6d8ee0 0 3.5px,transparent 4.5px); }
+        #cc-seasonal-hero .cc-winter-ornament--one { color:#483086; }
+        #cc-seasonal-hero .cc-winter-ornament--two, #cc-seasonal-hero .cc-winter-ornament--three { color:#397fd5; }
+        @media (max-width:640px) { #cc-seasonal-hero .cc-winter-logo { width:min(190px,58vw); max-height:88px; } #cc-seasonal-hero .cc-winter-footer { margin-top:1.4rem; padding:.85rem 1.6rem; } }
+        @media (prefers-reduced-motion:reduce) { #cc-seasonal-hero .cc-winter-footer, #cc-seasonal-hero .cc-winter-footer span { transition:none; } }
         @media (prefers-reduced-motion:reduce) { #cc-seasonal-hero .cc-snow-layer,#cc-seasonal-hero .cc-winter-ornament { animation:none; } }
     </style>
     <!-- Site-wide custom stylesheet (animations, layout fixes, components) -->
@@ -392,7 +410,7 @@
             <span class="cc-winter-ornament cc-winter-ornament--two" aria-hidden="true">✳</span>
             <span class="cc-winter-ornament cc-winter-ornament--three" aria-hidden="true">❄</span>
             <div class="cc-winter-content">
-                <p class="cc-winter-brand">Compass Consult</p>
+                <img class="cc-winter-logo" src="/assets/logos/christmas-logo.webp" width="240" height="160" alt="Compass Consult" loading="eager" decoding="async">
                 <p class="cc-winter-subbrand">(Employability &amp; Skills) Ltd</p>
                 <p class="cc-winter-tagline">find your way</p>
                 <p class="cc-winter-greeting">Wishing all our clients and partners a very</p>
@@ -401,7 +419,7 @@
                 <p class="cc-winter-greeting">and all the best for</p>
                 <p class="cc-winter-newyear">2027</p>
                 <p class="cc-winter-thanks">Thank you for your trust and support throughout 2026. We look forward to working with you in 2027.</p>
-                <p class="cc-winter-footer">find your way</p>
+                <a class="cc-winter-footer" href="/pages/services.html">Find your way <span aria-hidden="true">→</span></a>
             </div>
             <div class="cc-snowfall" aria-hidden="true">
                 <span class="cc-snow-layer cc-snow-layer--far"></span>
