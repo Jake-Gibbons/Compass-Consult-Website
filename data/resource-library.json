@@ -2,10 +2,10 @@
   "updated": "2026-12-22",
   "note": "Single resource directory copied from the supplied OneDrive folder. Marketing is not included.",
   "counts": {
-    "sourceRecords": 104,
-    "uniqueSourceFiles": 103,
-    "catalogueEntries": 113,
-    "storedOriginals": 113
+    "sourceRecords": 106,
+    "uniqueSourceFiles": 105,
+    "catalogueEntries": 115,
+    "storedOriginals": 115
   },
   "entries": [
     {
@@ -4137,6 +4137,90 @@
       "aliasOf": "",
       "organizations": [],
       "topics": []
+    },
+    {
+      "id": "employment-policy-and-employability-universal-credit-work-search-review-frequency-trial-dwp-research-report-1157-jpg",
+      "canonicalId": "employment-policy-and-employability-universal-credit-work-search-review-frequency-trial-dwp-research-report-1157-jpg",
+      "title": "Universal Credit: Work Search Review Frequency Trial",
+      "description": "Employment Policy & Employability",
+      "alt": "Infographic summarising the DWP Universal Credit work search review frequency trial, its impact assessment and cost-benefit analysis (Research Report 1157).",
+      "originalFilename": "Universal Credit Work Search Review Frequency Trial - DWP Research Report 1157.jpg",
+      "sourcePath": "Employment Policy & Employability/Universal Credit Work Search Review Frequency Trial - DWP Research Report 1157.jpg",
+      "topic": "Employment Policy & Employability",
+      "subtopic": "",
+      "documentType": "JPG",
+      "format": "JPG",
+      "directories": [
+        "library"
+      ],
+      "bytes": 447309,
+      "sha256": "",
+      "url": "/assets/resources/Employment Policy & Employability/Universal Credit Work Search Review Frequency Trial - DWP Research Report 1157.jpg",
+      "previewUrl": "/assets/resources/Employment Policy & Employability/Universal Credit Work Search Review Frequency Trial - DWP Research Report 1157.jpg",
+      "previewKind": "image",
+      "previewWidth": 0,
+      "previewHeight": 0,
+      "legacyUrls": [],
+      "documentDateLabel": "15 December 2026",
+      "sortDate": "2026-12-15",
+      "isNew": true,
+      "featured": false,
+      "addedOrder": 114,
+      "audience": "",
+      "origin": "onedrive",
+      "aliasOf": "",
+      "organizations": [
+        "Department for Work and Pensions"
+      ],
+      "topics": [
+        "Universal Credit",
+        "DWP",
+        "Work search",
+        "Employment support",
+        "Cost-benefit analysis"
+      ]
+    },
+    {
+      "id": "employment-policy-and-employability-how-close-is-ai-to-your-job-jpg",
+      "canonicalId": "employment-policy-and-employability-how-close-is-ai-to-your-job-jpg",
+      "title": "How Close Is AI to Your Job?",
+      "description": "Employment Policy & Employability",
+      "alt": "Compass Consult infographic showing estimated AI usefulness across a range of occupations, based on Tamlinson et al., Microsoft Research, Working with AI (2024).",
+      "originalFilename": "How Close Is AI to Your Job.jpg",
+      "sourcePath": "Employment Policy & Employability/How Close Is AI to Your Job.jpg",
+      "topic": "Employment Policy & Employability",
+      "subtopic": "",
+      "documentType": "JPG",
+      "format": "JPG",
+      "directories": [
+        "library"
+      ],
+      "bytes": 173261,
+      "sha256": "",
+      "url": "/assets/resources/Employment Policy & Employability/How Close Is AI to Your Job.jpg",
+      "previewUrl": "/assets/resources/Employment Policy & Employability/How Close Is AI to Your Job.jpg",
+      "previewKind": "image",
+      "previewWidth": 0,
+      "previewHeight": 0,
+      "legacyUrls": [],
+      "documentDateLabel": "",
+      "sortDate": "",
+      "isNew": true,
+      "featured": false,
+      "addedOrder": 115,
+      "audience": "",
+      "origin": "onedrive",
+      "aliasOf": "",
+      "organizations": [
+        "Microsoft Research"
+      ],
+      "topics": [
+        "Artificial intelligence",
+        "AI",
+        "Future of work",
+        "Occupational change",
+        "Employment"
+      ]
     }
   ]
 }
