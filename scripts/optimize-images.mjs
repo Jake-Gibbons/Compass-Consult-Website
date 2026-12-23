@@ -53,9 +53,27 @@ async function optimizeAuthorityTickerImages() {
   }
 }
 
+async function optimizeEventArtwork() {
+  const eventImages = [
+    { input: 'iep dido harding', output: 'iep-fellows-lecture-2027.webp' },
+    { input: 'juniper', output: 'juniper-apprenticeship-awards-2027.webp' }
+  ];
+
+  for (const image of eventImages) {
+    const input = join(ROOT, 'assets', 'images', 'news-events', image.input);
+    const output = join(ROOT, 'assets', 'images', 'news-events', image.output);
+    await sharp(input)
+      .rotate()
+      .webp({ quality: 82, effort: 6 })
+      .toFile(output);
+    console.log(`event artwork: ${image.output}`);
+  }
+}
+
 async function main() {
   await optimizeLogo();
   await optimizeAuthorityTickerImages();
+  await optimizeEventArtwork();
   console.log('Image optimization complete.');
 }
 
