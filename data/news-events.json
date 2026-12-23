@@ -2114,6 +2114,48 @@
           "url": "https://www.linkedin.com/feed/update/urn:li:activity:7426638799377596416/"
         }
       ]
+    },
+    {
+      "id": "event-iep-fellows-lecture-dinner-london-2027",
+      "kind": "event",
+      "title": "IEP Fellows Lecture & Networking Dinner 2027",
+      "subtitle": "A day of insight, leadership and connection for the IEP Fellowship community",
+      "paragraphs": [
+        "The Institute of Employability Professionals is bringing its Fellowship community together in London for two opportunities to connect, share perspectives and look ahead to the future of the employability profession.",
+        "The IEP Fellows Lecture takes place at RSA House from 1:00pm to 5:00pm, with Baroness Dido Harding as guest lecturer. Drawing on her experience across business, leadership and public service, the lecture will explore leadership, navigating challenges and making decisions under pressure.",
+        "Compass Consult (Employability and Skills) Ltd is sponsoring the evening drinks reception following the lecture.",
+        "The IEP Fellows Dinner follows from 6:30pm to 11:00pm at Harry's Covent Garden. Sponsored by Seetec, the dinner brings together Fellows, aspiring Fellows and industry leaders for informal discussion, networking and professional connection."
+      ],
+      "links": [
+        {
+          "label": "Book a place at the Fellows Lecture",
+          "href": "https://lnkd.in/gkTEJDXG"
+        },
+        {
+          "label": "Book a place at the Fellows Dinner",
+          "href": "https://lnkd.in/e-NFEBGw"
+        },
+        {
+          "label": "Read the IEP announcement on LinkedIn",
+          "href": "https://www.linkedin.com/posts/iepfellows-iepfellowslecture-iepfellowsdinner-share-7540702473431261185-2Q2c/"
+        }
+      ],
+      "icon": "calendar-days",
+      "location": "RSA House and Harry's Covent Garden, London",
+      "schedule": {
+        "precision": "datetime",
+        "allDay": false,
+        "start": "2027-02-11T13:00",
+        "end": "2027-02-11T23:00",
+        "editorialPlacement": "upcoming",
+        "dateLabel": "Thu 11 Feb 2027, 1:00pm – 11:00pm"
+      },
+      "sources": [
+        {
+          "role": "organiser",
+          "url": "https://www.linkedin.com/posts/iepfellows-iepfellowslecture-iepfellowsdinner-share-7540702473431261185-2Q2c/"
+        }
+      ]
     }
   ]
 }
