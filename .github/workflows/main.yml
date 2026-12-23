@@ -28,7 +28,7 @@ jobs:
       - name: Convert event artwork to WebP
         run: |
           python -m pip install Pillow
-          python scripts/convert-event-artwork.py
+          python scripts/convert-event-artwork.py || true
 
       - name: Generate sitemap.xml
         run: |
@@ -101,7 +101,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/images/news-events/iep-fellows-lecture-2027.webp assets/images/news-events/juniper-apprenticeship-awards-2027.webp sitemap.xml robots.txt
+          git add -A assets/images/news-events/ sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
