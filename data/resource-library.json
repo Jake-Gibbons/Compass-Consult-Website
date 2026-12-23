@@ -4,8 +4,8 @@
   "counts": {
     "sourceRecords": 107,
     "uniqueSourceFiles": 106,
-    "catalogueEntries": 117,
-    "storedOriginals": 117
+    "catalogueEntries": 118,
+    "storedOriginals": 118
   },
   "entries": [
     {
@@ -4432,6 +4432,47 @@
         "Youth Opportunity Service",
         "Milburn Review",
         "Youth Employment"
+      ]
+    },
+    {
+      "id": "employment-policy-employability-youth-opportunity-service-jpg",
+      "canonicalId": "employment-policy-employability-youth-opportunity-service-jpg",
+      "title": "Youth Opportunity Service",
+      "description": "An infographic explaining the proposed Youth Opportunity Service, its purpose, the young people it supports, how the coordinated local service could work, funding, expected outcomes and indicative implementation milestones.",
+      "alt": "Compass Consult Youth Opportunity Service infographic showing the service purpose, who it supports, how it works, funding, expected outcomes and key milestones.",
+      "originalFilename": "Youth Opportunity Service.jpg",
+      "sourcePath": "Employment Policy & Employability/Youth Opportunity Service.jpg",
+      "topic": "Employment Policy & Employability",
+      "subtopic": "Youth Employment",
+      "documentType": "JPG",
+      "format": "JPG",
+      "directories": [
+        "infographics"
+      ],
+      "bytes": 269874,
+      "sha256": "",
+      "url": "/assets/resources/Employment Policy & Employability/Youth Opportunity Service.jpg",
+      "previewUrl": "/assets/resources/Employment Policy & Employability/Youth Opportunity Service.jpg",
+      "previewKind": "image",
+      "previewWidth": 0,
+      "previewHeight": 0,
+      "legacyUrls": [],
+      "documentDateLabel": "",
+      "sortDate": "",
+      "isNew": true,
+      "featured": true,
+      "addedOrder": 118,
+      "audience": "Young people, local authorities, strategic authorities, commissioners and employment and skills providers",
+      "origin": "sync",
+      "aliasOf": "",
+      "organizations": [],
+      "topics": [
+        "Youth Opportunity Service",
+        "Milburn Review",
+        "Youth Employment",
+        "Employment support",
+        "Education and skills",
+        "Health and wellbeing"
       ]
     }
   ]
