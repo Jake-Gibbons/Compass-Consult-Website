@@ -2157,8 +2157,8 @@
         }
       ],
       "image": {
-        "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3NCxhGTIdqopMXy5ia2ZLVMZDVZ/1d32561f-1d31-444d-85cb-512a73a62325.webp",
-        "alt": "IEP Fellows Lecture and Fellows Dinner 2027 event graphic, Thursday 11 February in London",
+        "src": "/assets/images/news-events/iep-fellows-lecture-2027.webp",
+        "alt": "IEP Fellows Lecture and Fellows Dinner 2027 event artwork, Thursday 11 February in London",
         "width": 1080,
         "height": 1042
       }
@@ -2203,10 +2203,10 @@
         }
       ],
       "image": {
-        "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3NCxhGTIdqopMXy5ia2ZLVMZDVZ/9f1db6d9-d6d3-4f62-bbcd-d6ae145906d3.png",
-        "alt": "Juniper Apprenticeship Awards 2027 announcement naming Compass Consult as Trophy Sponsor",
-        "width": 1080,
-        "height": 1226
+        "src": "/assets/images/news-events/juniper-apprenticeship-awards-2027.webp",
+        "alt": "Juniper Apprenticeship Awards 2027 artwork naming Compass Consult as Trophy Sponsor",
+        "width": 420,
+        "height": 477
       }
     }
   ]
