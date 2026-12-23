@@ -36,6 +36,39 @@
   ],
   "entries": [
     {
+      "id": "news-youth-opportunity-service-proposals",
+      "kind": "news",
+      "title": "Youth Opportunity Service proposals signal a new approach to supporting young people",
+      "subtitle": "A proposed joined-up service for employment, education, skills and wellbeing",
+      "paragraphs": [
+        "The Government’s proposed Youth Opportunity Service (YOS) represents a significant potential change in how young people are supported into employment, education and training. The proposal follows the recommendations of the Alan Milburn review, From a Welfare State to a Working State: A New Settlement for the Next Generation, published in December 2026.",
+        "At its heart is an ambition to replace fragmented youth employment, welfare, careers, skills and health support with a single, locally accountable and coordinated service. The aim is to make it easier for young people to find the right help and to ensure that services work together around their circumstances and aspirations.",
+        "The accompanying overview describes a model bringing together employment and employer brokerage, education and skills, health and wellbeing, and sustained support. It highlights young people who are not in education, employment or training, those at risk of becoming NEET, young people with SEND or disabilities, those experiencing homelessness, and young people with complex barriers.",
+        "The proposal also places an emphasis on local delivery and partnership. Strategic authorities, local delivery partners, employers, education and training providers, and health services would need to work together to provide coherent support and clear routes into opportunity.",
+        "The infographic sets out an indicative programme of policy development and mobilisation, followed by early implementation and wider devolution. It presents the YOS as a long-term reform intended to help more young people progress into education, training and sustainable employment.",
+        "Compass Consult believes that young people benefit when support is joined up, accessible and built around individual needs. The proposals provide an important opportunity to consider how local services can work together to remove barriers and help every young person find their way.",
+        "A full synopsis of the Youth Opportunity Service is available in the Resource Library on the Compass Consult website."
+      ],
+      "links": [
+        {
+          "label": "Explore the Compass Consult Resource Library",
+          "href": "/pages/resources.html"
+        },
+        {
+          "label": "View the Compass Consult LinkedIn post",
+          "href": "https://www.linkedin.com/company/compass-consult-employability-and-skills-ltd/posts/"
+        }
+      ],
+      "sources": [
+        {
+          "role": "company",
+          "url": "https://www.linkedin.com/company/compass-consult-employability-and-skills-ltd/posts/"
+        }
+      ],
+      "newsList": "latest",
+      "feedOrder": -1
+    },
+    {
       "id": "news-jon-smith-connector-award-shortlist",
       "kind": "news",
       "title": "Jon Smith shortlisted for Connector Award 2027",
