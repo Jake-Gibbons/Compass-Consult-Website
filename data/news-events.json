@@ -2155,7 +2155,13 @@
           "role": "organiser",
           "url": "https://www.linkedin.com/posts/iepfellows-iepfellowslecture-iepfellowsdinner-share-7540702473431261185-2Q2c/"
         }
-      ]
+      ],
+      "image": {
+        "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3NCxhGTIdqopMXy5ia2ZLVMZDVZ/1d32561f-1d31-444d-85cb-512a73a62325.webp",
+        "alt": "IEP Fellows Lecture and Fellows Dinner 2027 event graphic, Thursday 11 February in London, featuring IEP branding and Compass Consult among the sponsors",
+        "width": 1080,
+        "height": 1042
+      }
     },
     {
       "id": "event-juniper-training-apprenticeship-awards-2027",
