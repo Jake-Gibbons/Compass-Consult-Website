@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "note": "Single resource directory copied from the supplied OneDrive folder. Marketing is not included.",
   "counts": {
     "sourceRecords": 107,
     "uniqueSourceFiles": 106,
-    "catalogueEntries": 116,
-    "storedOriginals": 116
+    "catalogueEntries": 117,
+    "storedOriginals": 117
   },
   "entries": [
     {
@@ -4394,6 +4394,44 @@
         "Integrated services",
         "Commissioning",
         "Accountability"
+      ]
+    },
+    {
+      "id": "employment-policy-employability-cces-youth-opportunity-service-factsheet-december-2026-pdf",
+      "canonicalId": "employment-policy-employability-cces-youth-opportunity-service-factsheet-december-2026-pdf",
+      "title": "Government's Youth Opportunity Service (YOS): Full Policy Synopsis",
+      "description": "A 19-page policy analysis of the proposed Youth Opportunity Service in England, covering the delivery model, target cohorts, funding and devolution, participation guarantees, implementation timetable and implications for the employment and skills sector.",
+      "alt": "Cover page of the Compass Consult Youth Opportunity Service policy synopsis.",
+      "originalFilename": "CCES Youth Opportunity Service Factsheet Dec 26_261223_122913.pdf",
+      "sourcePath": "Employment Policy & Employability/CCES Youth Opportunity Service Factsheet Dec 26_261223_122913.pdf",
+      "topic": "Employment Policy & Employability",
+      "subtopic": "Youth Employment",
+      "documentType": "Factsheets",
+      "format": "PDF",
+      "directories": [
+        "files"
+      ],
+      "bytes": 2391206,
+      "sha256": "F617E400A49EBA93503490DA54E95F50D1B01C9F3B2DAE15150A43A821DEBB77",
+      "url": "/assets/resources/Employment Policy & Employability/CCES Youth Opportunity Service Factsheet Dec 26_261223_122913.pdf",
+      "previewUrl": "/assets/resources/_previews/Employment Policy & Employability/CCES Youth Opportunity Service Factsheet Dec 26_261223_122913.webp",
+      "previewKind": "pdf-page",
+      "previewWidth": 600,
+      "previewHeight": 849,
+      "legacyUrls": [],
+      "documentDateLabel": "22 December 2026",
+      "sortDate": "2026-12-22",
+      "isNew": true,
+      "featured": true,
+      "addedOrder": 117,
+      "audience": "Local authorities, strategic authorities, commissioners and employment and skills providers",
+      "origin": "sync",
+      "aliasOf": "",
+      "organizations": [],
+      "topics": [
+        "Youth Opportunity Service",
+        "Milburn Review",
+        "Youth Employment"
       ]
     }
   ]
