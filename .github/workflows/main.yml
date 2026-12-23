@@ -20,6 +20,11 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Convert event artwork to WebP
+        run: |
+          python -m pip install --upgrade Pillow
+          python scripts/convert-event-artwork.py
+
       - name: Generate sitemap.xml
         run: |
           TODAY=$(date -u +"%Y-%m-%d")
@@ -87,14 +92,14 @@ jobs:
           echo "Generated robots.txt:"
           cat robots.txt
 
-      - name: Commit and push sitemap and robots.txt
+      - name: Commit generated event artwork and sitemap
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml robots.txt
+          git add assets/images/news-events/iep-fellows-lecture-2027.webp assets/images/news-events/juniper-apprenticeship-awards-2027.webp sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: update sitemap.xml and robots.txt [skip ci]"
+            git commit -m "chore: publish optimised event artwork and sitemap [skip ci]"
             git push
           fi
