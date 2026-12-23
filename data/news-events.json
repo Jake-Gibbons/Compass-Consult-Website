@@ -2156,6 +2156,46 @@
           "url": "https://www.linkedin.com/posts/iepfellows-iepfellowslecture-iepfellowsdinner-share-7540702473431261185-2Q2c/"
         }
       ]
+    },
+    {
+      "id": "event-juniper-training-apprenticeship-awards-2027",
+      "baseline": false,
+      "kind": "event",
+      "title": "5th Annual Juniper Training Apprenticeship Awards",
+      "subtitle": "Celebrating apprentices, employers and the people who make a difference",
+      "paragraphs": [
+        "Compass Consult is proud to support the 5th Annual Juniper Training Apprenticeship Awards, taking place on 7 May 2027 at The Grand Station, Wolverhampton.",
+        "The partnership is particularly special to Compass. Chief Executive Jon Smith began his career in the employability and skills sector at Juniper Training in Walsall, at the turn of the century, and remains closely connected to the organisation through that experience.",
+        "Compass is supporting Juniper Training Ltd by sponsoring the awards. The event recognises the achievements of apprentices, employers and mentors, and the contribution they make to opening doors, building confidence, developing skills and creating opportunities.",
+        "Compass Consult is also named as the Trophy Sponsor for the Juniper Training Apprenticeship Awards 2027."
+      ],
+      "links": [
+        {
+          "label": "Read the Compass Consult announcement",
+          "href": "https://www.linkedin.com/feed/update/urn:li:activity:7533199619959345152/"
+        },
+        {
+          "label": "Juniper Training awards and sponsor spotlight",
+          "href": "https://lnkd.in/eBWAvd98"
+        }
+      ],
+      "icon": "calendar-days",
+      "location": "The Grand Station, Wolverhampton",
+      "schedule": {
+        "precision": "date",
+        "allDay": true,
+        "start": "2027-05-07",
+        "end": "2027-05-07",
+        "editorialPlacement": "upcoming",
+        "dateLabel": "Fri 7 May 2027"
+      },
+      "sources": [
+        {
+          "role": "company",
+          "activityId": "7533199619959345152",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533199619959345152/"
+        }
+      ]
     }
   ]
 }
