@@ -37,12 +37,30 @@ function applyImage(card, imageUrl) {
 
 const cache = readCache();
 const cards = [...document.querySelectorAll('.story-card[data-kind="news"][data-og-source]')];
-const seenSources = new Set();
+const sourceRequests = new Map();
+
+async function resolvePreview(source) {
+  if (!sourceRequests.has(source)) {
+    const request = (async () => {
+      try {
+        const response = await fetch(`/api/news-og-image?url=${encodeURIComponent(source)}`, {
+          headers: { Accept: "application/json" }
+        });
+        if (!response.ok) return null;
+        const result = await response.json();
+        return result.image || null;
+      } catch {
+        return null;
+      }
+    })();
+    sourceRequests.set(source, request);
+  }
+  return sourceRequests.get(source);
+}
 
 async function loadPreview(card) {
   const source = card.dataset.ogSource;
-  if (!source || seenSources.has(source)) return;
-  seenSources.add(source);
+  if (!source) return;
 
   const cached = cache[source];
   if (cached?.url && Date.now() - cached.savedAt < CACHE_TTL) {
@@ -50,19 +68,11 @@ async function loadPreview(card) {
     return;
   }
 
-  try {
-    const response = await fetch(`/api/news-og-image?url=${encodeURIComponent(source)}`, {
-      headers: { Accept: "application/json" }
-    });
-    if (!response.ok) return;
-    const result = await response.json();
-    if (!result.image) return;
-    cache[source] = { url: result.image, savedAt: Date.now() };
-    writeCache(cache);
-    applyImage(card, result.image);
-  } catch {
-    // A missing preview must not affect the news card or page.
-  }
+  const imageUrl = await resolvePreview(source);
+  if (!imageUrl) return;
+  cache[source] = { url: imageUrl, savedAt: Date.now() };
+  writeCache(cache);
+  applyImage(card, imageUrl);
 }
 
 if ("IntersectionObserver" in window) {
