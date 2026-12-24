@@ -239,6 +239,17 @@ function renderBody(entry) {
   return `${paragraphs}${lists}${renderLinks(entry.links)}`;
 }
 
+function openGraphSource(entry) {
+  if (entry.kind !== "news" || entry.image?.src) return "";
+  const candidates = [
+    ...(entry.links || []).map((link) => link.href),
+    ...(entry.sources || []).map((source) => source.url)
+  ].filter((href) => /^https:\/\//i.test(href || "") && !/\.pdf(?:[?#]|$)/i.test(href));
+  const article = candidates.find((href) => !/linkedin\.com/i.test(href));
+  if (article) return article;
+  return candidates.find((href) => /linkedin\.com\/(?:feed\/update|posts\/)/i.test(href)) || "";
+}
+
 function dataAttributes(entry, placement) {
   const schedule = entry.schedule || {};
   const attrs = [
@@ -249,7 +260,8 @@ function dataAttributes(entry, placement) {
     `data-editorial-placement="${escapeHtml(schedule.editorialPlacement || placement)}"`,
     `data-date-label="${escapeHtml(schedule.dateLabel || "")}"`,
     `data-location-label="${escapeHtml(entry.location || "")}"`,
-    `data-feed-order="${Number(entry.feedOrder || 0)}"`
+    `data-feed-order="${Number(entry.feedOrder || 0)}"`,
+    ...(openGraphSource(entry) ? [`data-og-source="${escapeHtml(openGraphSource(entry))}"`] : [])
   ];
   if (schedule.start) attrs.push(`data-event-start="${escapeHtml(schedule.start)}"`);
   if (schedule.end) attrs.push(`data-event-end="${escapeHtml(schedule.end)}"`);
