@@ -64,12 +64,16 @@ describe('resource catalogue fidelity', () => {
     expect([...duplicated[0]].every((url) => url.endsWith('Staying Close Implementation Guide for Local Authorities.docx'))).toBe(true);
   });
 
-  it('features the Hope for Britain response and Milburn Review infographic, and marks every infographic New', () => {
+  it('features the selected resources and marks only the latest uploads New', () => {
     const featured = entries.filter((entry) => entry.featured);
-    expect(featured).toHaveLength(2);
+    expect(featured).toHaveLength(6);
     expect(featured.map((entry) => entry.sourcePath).sort()).toEqual([
+      'Employment Policy & Employability/CCES Youth Opportunity Service Factsheet Dec 26_261223_122913.pdf',
+      'Employment Policy & Employability/Youth Opportunity Service.jpg',
       'Government & Devolution/CCES Response to 10 Year Plan 18 Dec 26.pdf',
-      'Government & Devolution/From a Welfare State to a Working State - Milburn Review.jpg'
+      'Government & Devolution/From a Welfare State to a Working State - Milburn Review.jpg',
+      'Housing/JS Blog Hope for Homelessness Dec 2026.pdf',
+      'Housing/Rough Sleeping Programme 26.12.26.png'
     ]);
     const milburn = entries.find((entry) => entry.id === 'sync-from-a-welfare-state-to-a-working-state-milburn-review');
     expect(milburn.featured).toBe(true);
@@ -77,15 +81,16 @@ describe('resource catalogue fidelity', () => {
     expect(filterEntries(entries, { search: 'Milburn Review' })).toContain(milburn);
     const staying = entries.filter((entry) => entry.sha256 === 'D553D8F191B71F27F4204E1ED988185F8903DFB826BFFD8BF8BC87D995EF5C45');
     expect(staying.filter((entry) => entry.featured)).toHaveLength(0);
-    const infographics = entries.filter((entry) => entry.format === 'PNG');
-    expect(infographics).toHaveLength(40);
-    expect(infographics.every((entry) => entry.isNew)).toBe(true);
+    const newest = filterEntries(entries, { scope: 'new' });
+    expect(newest.map((entry) => entry.sourcePath).sort()).toEqual([
+      'Housing/JS Blog Hope for Homelessness Dec 2026.pdf',
+      'Housing/Rough Sleeping Programme 26.12.26.png'
+    ]);
     const grouped = groupEntries(entries, 'folders');
     expect(grouped.featured.map((entry) => entry.id).sort()).toEqual(featured.map((entry) => entry.id).sort());
     expect(grouped.groups[0].name).toBe('Education & Skills');
-    expect(filterEntries(entries, { scope: 'new' })).toHaveLength(40);
-    expect(filterEntries(entries, { scope: 'featured' })).toHaveLength(2);
-    const row = renderResourceRow(infographics[0]);
+    expect(filterEntries(entries, { scope: 'featured' })).toHaveLength(6);
+    const row = renderResourceRow(newest[0]);
     expect(row).toContain('resource-tree__new');
     expect(row).toContain('>New<');
   });
@@ -252,7 +257,7 @@ describe('resource catalogue fidelity', () => {
     expect(filterEntries(entries, { search: 'safeguarding' }).some((entry) => entry.topic === 'Education & Skills')).toBe(true);
     expect(filterEntries(entries, { search: 'marketing' })).toHaveLength(0);
     expect(filterEntries(entries, { search: 'labour market' }).some((entry) => entry.format === 'PDF')).toBe(true);
-    expect(filterEntries(entries, { scope: 'new' })).toHaveLength(40);
+    expect(filterEntries(entries, { scope: 'new' })).toHaveLength(2);
     const alphabetical = filterEntries(entries, { search: 'housing' })
       .sort((left, right) => compareEntries(left, right, 'alphabetical'));
     expect(alphabetical.length).toBeGreaterThan(1);
