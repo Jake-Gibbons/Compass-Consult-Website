@@ -29,8 +29,8 @@ Previous public URLs redirect to the new paths. The rules are marked in `netlify
 
 | | |
 |---|---|
-| Files in the folder | 86 |
-| Unique files | 85 |
+| Files listed in the library | 120 |
+| Unique files | 119 |
 | Top-level categories | 8 |
 
 ## Folder tree

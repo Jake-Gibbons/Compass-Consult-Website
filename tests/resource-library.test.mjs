@@ -24,14 +24,14 @@ function sha256(filePath) {
 }
 
 describe('resource catalogue fidelity', () => {
-  it('publishes the supplied folder as one directory of 86 records and 85 unique files', () => {
+  it('publishes the library as one directory of 120 listed files', () => {
     expect(catalogue.counts).toMatchObject({
-      sourceRecords: 86,
-      uniqueSourceFiles: 85,
-      catalogueEntries: 86,
-      storedOriginals: 86
+      sourceRecords: 107,
+      uniqueSourceFiles: 106,
+      catalogueEntries: 120,
+      storedOriginals: 120
     });
-    expect(entries).toHaveLength(86);
+    expect(entries).toHaveLength(120);
     expect(new Set(entries.map((entry) => entry.topic))).toEqual(new Set([
       'Education & Skills',
       'Employment Policy & Employability',
