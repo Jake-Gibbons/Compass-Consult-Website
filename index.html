@@ -218,6 +218,13 @@
         #cc-seasonal-hero .cc-ny-from { margin:0; font-size:clamp(1.05rem,1.9vw,1.45rem); font-weight:700; line-height:1.35; }
         #cc-seasonal-hero .cc-ny-wish { max-width:36rem; margin:.5rem auto; font-size:clamp(1rem,1.6vw,1.25rem); font-weight:500; line-height:1.45; }
         #cc-seasonal-hero .cc-ny-together { margin:0; font-size:clamp(1.05rem,1.9vw,1.45rem); font-weight:700; line-height:1.35; }
+        #cc-seasonal-hero .cc-ny-video { position:relative; width:min(640px,100%); aspect-ratio:16/9; margin:1.4rem auto 0; overflow:hidden; border:4px solid #fff; border-radius:20px; background:#fff; box-shadow:0 18px 44px rgba(42,16,104,.3); }
+        #cc-seasonal-hero .cc-ny-video video { display:block; width:100%; height:100%; object-fit:cover; background:#fff; }
+        #cc-seasonal-hero .cc-ny-play { position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:center; width:100%; padding:0 1rem clamp(.7rem,2.2vw,1.2rem); border:0; background:linear-gradient(180deg,rgba(42,16,104,0) 60%,rgba(42,16,104,.3)); cursor:pointer; }
+        #cc-seasonal-hero .cc-ny-play[hidden] { display:none; }
+        #cc-seasonal-hero .cc-ny-play span { display:inline-flex; align-items:center; gap:.6rem; padding:.6rem 1.25rem; border-radius:999px; color:#fff; background:#483086; font-size:clamp(.95rem,1.6vw,1.1rem); font-weight:700; box-shadow:0 8px 22px rgba(42,16,104,.4); transition:background-color .2s ease; }
+        #cc-seasonal-hero .cc-ny-play:hover span { background:#5b3fa3; }
+        #cc-seasonal-hero .cc-ny-play:focus-visible { outline:4px solid #087f8c; outline-offset:-4px; border-radius:16px; }
         #cc-seasonal-hero .cc-ny-cta { display:inline-flex; align-items:center; gap:.65rem; margin:1.25rem 0 0; padding:.8rem 1.9rem; border-radius:999px; color:#fff; background:#483086; box-shadow:0 10px 28px rgba(72,48,134,.25); font-weight:700; text-decoration:none; transition:transform .2s ease,background-color .2s ease; }
         #cc-seasonal-hero .cc-ny-cta:hover { transform:translateY(-3px); background:#5b3fa3; }
         #cc-seasonal-hero .cc-ny-cta:focus-visible { outline:3px solid #087f8c; outline-offset:4px; }
@@ -423,6 +430,14 @@
                 <p class="cc-ny-from">From all at Compass Consult (Employability &amp; Skills) Ltd</p>
                 <p class="cc-ny-wish">Wishing our clients, partners, colleagues and friends a healthy, happy and successful New Year.</p>
                 <p class="cc-ny-together">Together, let’s continue to <em>find your way</em> in 2027.</p>
+                <div class="cc-ny-video" data-year-review>
+                    <video controls playsinline preload="none" width="1920" height="1080" poster="/assets/images/new-year/year-in-review-2026-poster.webp" aria-label="Compass Consult 2026: A Year in Review. Music and on-screen text, no speech.">
+                        <source src="/assets/videos/year-in-review-2026-720p.mp4" type="video/mp4" media="(max-width: 767px)">
+                        <source src="/assets/videos/year-in-review-2026-1080p.mp4" type="video/mp4">
+                        <a href="/assets/videos/year-in-review-2026-720p.mp4">Watch our 2026 Year in Review</a>
+                    </video>
+                    <button type="button" class="cc-ny-play" aria-label="Watch the video: Compass Consult 2026, A Year in Review" hidden><span><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z"/></svg>Watch the video</span></button>
+                </div>
                 <a class="cc-ny-cta" href="/pages/services.html">Find your way <span aria-hidden="true">→</span></a>
             </div>
         </section>
@@ -720,6 +735,7 @@
     <script defer src="/js/main.70cbe9c0.js?v=20261209-consent-audit-6"></script>
     <script defer src="/js/ticker-fix.js?v=20261115a"></script>
     <script type="module" src="/js/ticker-interaction.mjs?v=20261115a"></script>
+    <script defer src="/js/year-review-video.js?v=20261230"></script>
     <script defer src="/pwa-update.js"></script>
 </body>
 </html>

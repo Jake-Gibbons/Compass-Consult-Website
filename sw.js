@@ -26,6 +26,11 @@ function isCacheableStaticAsset(requestUrl, request) {
     return false;
   }
 
+  // Browsers stream video in byte ranges, which the Cache API cannot store or replay.
+  if (requestUrl.pathname.startsWith('/assets/videos/')) {
+    return false;
+  }
+
   return (
     requestUrl.pathname.startsWith('/assets/') ||
     requestUrl.pathname.startsWith('/css/') ||
