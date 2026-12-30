@@ -98,7 +98,7 @@
     <link rel="manifest" href="/assets/icons/favicon/site.webmanifest">
     <meta name="apple-mobile-web-app-title" content="Compass Consult">
     <!-- External same-origin script: allowed by the site Content Security Policy. -->
-    <script src="/js/seasonal-hero-2026.js?v=20261222"></script>
+    <script src="/js/seasonal-hero-2026.js?v=20261230"></script>
 
     <!-- Google Fonts — Plus Jakarta Sans (weights 300–700) -->
     <!-- Pre-built Tailwind CSS (replaces CDN runtime — 47 KB vs 3 MB) -->
@@ -192,52 +192,40 @@
         @media (max-width: 640px) { .site-logo { max-height: 60px; } }
         /* removed sidebar full-width; keep original sizing */
     </style>
-    <style id="cc-christmas-message-hero-styles">
-        #cc-seasonal-hero { display:none; position:relative; isolation:isolate; overflow:hidden; min-height:clamp(440px, 62vw, 720px); padding:clamp(3.5rem,7vw,6.5rem) clamp(1rem,4vw,3rem); color:#173b50; text-align:center; background:linear-gradient(135deg,#f7fbff 0%,#e5f2fb 48%,#d6e9f4 100%); }
-        .cc-winter-season #cc-seasonal-hero { display:flex; }
-        .cc-winter-season #cc-normal-hero { display:none; }
-        #cc-seasonal-hero .cc-winter-glow { position:absolute; inset:0; z-index:-2; pointer-events:none; background:radial-gradient(circle at 12% 16%,rgba(255,255,255,.98) 0 2px,transparent 15%),radial-gradient(circle at 82% 20%,rgba(255,255,255,.9) 0 3px,transparent 20%),radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.9),transparent 58%),linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.08)); }
-        #cc-seasonal-hero .cc-winter-content { position:relative; z-index:2; width:min(100%,1100px); margin:auto; padding:clamp(1.5rem,4vw,3rem); border:1px solid rgba(255,255,255,.72); border-radius:2rem; background:rgba(255,255,255,.72); box-shadow:0 24px 80px rgba(37,76,105,.12); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-        #cc-seasonal-hero .cc-winter-brand { margin:0 0 .5rem; color:#483086; font-family:Georgia,serif; font-size:clamp(1.25rem,3vw,2rem); font-weight:700; letter-spacing:-.035em; }
-        #cc-seasonal-hero .cc-winter-subbrand { margin:0; color:#40515b; font-size:clamp(.85rem,1.7vw,1.15rem); font-weight:600; }
-        #cc-seasonal-hero .cc-winter-tagline { margin:.65rem 0 2rem; color:#483086; font-family:Georgia,serif; font-size:clamp(1rem,2vw,1.4rem); font-style:italic; }
-        #cc-seasonal-hero .cc-winter-greeting { margin:0; color:#173b50; font-size:clamp(1.05rem,2.5vw,1.65rem); font-weight:500; }
-        #cc-seasonal-hero .cc-winter-merry { margin:.15rem 0 .1rem; color:#542080; font-family:"Brush Script MT","Segoe Script",cursive; font-size:clamp(3.4rem,10vw,8.2rem); font-weight:600; line-height:1.05; letter-spacing:-.055em; text-shadow:0 3px 0 rgba(255,255,255,.85); }
-        #cc-seasonal-hero .cc-winter-rule { width:min(38rem,72%); height:5px; margin:.2rem auto 1rem; border-radius:50%; background:linear-gradient(90deg,transparent,#168d91 18%,#168d91 82%,transparent); transform:skewY(-2deg); }
-        #cc-seasonal-hero .cc-winter-newyear { margin:.2rem 0; color:#087f83; font-size:clamp(3.5rem,9vw,7rem); font-weight:800; line-height:1; letter-spacing:-.06em; }
-        #cc-seasonal-hero .cc-winter-thanks { max-width:42rem; margin:1rem auto 0; color:#542080; font-family:Georgia,serif; font-size:clamp(1rem,2.2vw,1.55rem); line-height:1.5; }
-        #cc-seasonal-hero .cc-winter-footer { margin:2rem -1rem -1rem; padding:1rem; color:#fff; background:linear-gradient(105deg,#39206f,#552080 55%,#087f83); font-size:clamp(1.15rem,2.4vw,1.7rem); font-weight:600; letter-spacing:.02em; }
-        #cc-seasonal-hero .cc-winter-ornament { position:absolute; z-index:1; color:#6b3292; font-size:clamp(2rem,5vw,4rem); line-height:1; opacity:.72; pointer-events:none; animation:cc-ornament-sway 5s ease-in-out infinite; }
-        #cc-seasonal-hero .cc-winter-ornament--one { top:9%; left:5%; }
-        #cc-seasonal-hero .cc-winter-ornament--two { top:16%; right:7%; color:#087f83; animation-delay:-2s; }
-        #cc-seasonal-hero .cc-winter-ornament--three { bottom:12%; left:9%; color:#087f83; animation-delay:-3s; }
-        #cc-seasonal-hero .cc-snowfall { position:absolute; inset:0; z-index:3; overflow:hidden; pointer-events:none; }
-        #cc-seasonal-hero .cc-snow-layer { position:absolute; top:-100%; left:0; display:block; width:100%; height:200%; background-repeat:repeat; animation:cc-snow-fall linear infinite; will-change:transform; }
-        #cc-seasonal-hero .cc-snow-layer--far { opacity:.72; background-image:radial-gradient(circle,#fff 0 1.5px,transparent 2.5px); background-size:83px 91px; animation-duration:17s; }
-        #cc-seasonal-hero .cc-snow-layer--mid { opacity:.82; background-image:radial-gradient(circle,#fff 0 2.5px,transparent 3.5px); background-size:137px 119px; animation-duration:12s; }
-        #cc-seasonal-hero .cc-snow-layer--near { opacity:.9; background-image:radial-gradient(circle,#fff 0 3.5px,transparent 4.5px); background-size:197px 173px; animation-duration:8s; }
-        @keyframes cc-snow-fall { from { transform:translate3d(0,0,0); } to { transform:translate3d(34px,50%,0); } }
-        @keyframes cc-ornament-sway { 0%,100% { transform:rotate(-5deg) translateY(0); } 50% { transform:rotate(5deg) translateY(7px); } }
-        @media (max-width:640px) { #cc-seasonal-hero { min-height:540px; padding:1.25rem .65rem; } #cc-seasonal-hero .cc-winter-content { padding:1.4rem .8rem; border-radius:1.25rem; } #cc-seasonal-hero .cc-winter-footer { margin:1.5rem -.8rem -.8rem; } #cc-seasonal-hero .cc-winter-ornament--two { right:3%; top:5%; } #cc-seasonal-hero .cc-winter-ornament--three { bottom:5%; left:3%; } }
-        /* Seasonal brand refinements: logo, purple/blue snowfall and a clear CTA. */
-        #cc-seasonal-hero .cc-winter-logo { display:block; width:min(360px,78vw); height:auto; max-height:170px; object-fit:contain; margin:0 auto 1.25rem; }
-        #cc-seasonal-hero .cc-winter-subbrand { margin:.15rem 0 0; color:#334b83; }
-        #cc-seasonal-hero .cc-winter-tagline { margin:.45rem 0 1.8rem; color:#483086; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
-        #cc-seasonal-hero .cc-winter-rule { background:linear-gradient(90deg,transparent,#483086 18%,#397fd5 82%,transparent); }
-        #cc-seasonal-hero .cc-winter-newyear { color:#397fd5; }
-        #cc-seasonal-hero .cc-winter-footer { display:inline-flex; align-items:center; justify-content:center; gap:.75rem; margin:1.8rem 0 0; padding:.95rem 2rem; border:1px solid rgba(255,255,255,.65); border-radius:999px; color:#fff; text-decoration:none; background:linear-gradient(110deg,#483086 0%,#365da8 55%,#397fd5 100%); box-shadow:0 10px 28px rgba(72,48,134,.25); font-size:1.05rem; font-weight:700; letter-spacing:.02em; transition:transform .2s ease,box-shadow .2s ease,filter .2s ease; }
-        #cc-seasonal-hero .cc-winter-footer span { display:inline-block; font-size:1.3em; line-height:1; transition:transform .2s ease; }
-        #cc-seasonal-hero .cc-winter-footer:hover { transform:translateY(-3px); box-shadow:0 15px 34px rgba(54,93,168,.32); filter:saturate(1.12); }
-        #cc-seasonal-hero .cc-winter-footer:hover span { transform:translateX(4px); }
-        #cc-seasonal-hero .cc-winter-footer:focus-visible { outline:3px solid #397fd5; outline-offset:4px; }
-        #cc-seasonal-hero .cc-snow-layer--far { opacity:.78; background-image:radial-gradient(circle,#483086 0 1.5px,transparent 2.5px); }
-        #cc-seasonal-hero .cc-snow-layer--mid { opacity:.72; background-image:radial-gradient(circle,#397fd5 0 2.5px,transparent 3.5px); }
-        #cc-seasonal-hero .cc-snow-layer--near { opacity:.66; background-image:radial-gradient(circle,#6d8ee0 0 3.5px,transparent 4.5px); }
-        #cc-seasonal-hero .cc-winter-ornament--one { color:#483086; }
-        #cc-seasonal-hero .cc-winter-ornament--two, #cc-seasonal-hero .cc-winter-ornament--three { color:#397fd5; }
-        @media (max-width:640px) { #cc-seasonal-hero .cc-winter-logo { width:min(280px,76vw); max-height:132px; } #cc-seasonal-hero .cc-winter-footer { margin-top:1.4rem; padding:.85rem 1.6rem; } }
-        @media (prefers-reduced-motion:reduce) { #cc-seasonal-hero .cc-winter-footer, #cc-seasonal-hero .cc-winter-footer span { transition:none; } }
-        @media (prefers-reduced-motion:reduce) { #cc-seasonal-hero .cc-snow-layer,#cc-seasonal-hero .cc-winter-ornament { animation:none; } }
+    <style id="cc-new-year-hero-styles">
+        @font-face { font-family:"Kaushan Script"; src:url("/assets/fonts/kaushan-script-latin.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+        #cc-seasonal-hero { --cc-band:clamp(150px,21.875vw,340px); display:none; position:relative; isolation:isolate; overflow:hidden; padding:clamp(1.5rem,3vw,2.75rem) 1rem calc(var(--cc-band) * .9); color:#2a1068; text-align:center; background:radial-gradient(ellipse 50% 62% at 50% 46%,#fff 0 48%,rgba(255,255,255,.82) 68%,rgba(255,255,255,0) 100%),linear-gradient(180deg,#2b3fa8 0%,#3f78d6 42%,#9cc0f0 74%,#f3e9f6 100%); }
+        .cc-new-year-season #cc-seasonal-hero { display:block; }
+        .cc-new-year-season #cc-normal-hero { display:none; }
+        #cc-seasonal-hero .cc-ny-skyline { position:absolute; z-index:-1; inset:auto 0 0; height:var(--cc-band); background:url("/assets/images/new-year/skyline.webp") 50% 100%/100% 100% no-repeat; pointer-events:none; }
+        #cc-seasonal-hero .cc-ny-firework { position:absolute; z-index:-1; width:var(--size); aspect-ratio:1; background:center/contain no-repeat; pointer-events:none; animation:cc-ny-burst 6s ease-out infinite; }
+        #cc-seasonal-hero .cc-ny-firework--purple { --size:clamp(120px,19vw,290px); top:-2%; left:-2%; background-image:url("/assets/images/new-year/firework-purple.webp"); }
+        #cc-seasonal-hero .cc-ny-firework--blue { --size:clamp(80px,12vw,190px); top:40%; left:2%; background-image:url("/assets/images/new-year/firework-blue.webp"); animation-delay:-2s; }
+        #cc-seasonal-hero .cc-ny-firework--teal { --size:clamp(105px,15vw,240px); top:0; right:-1%; background-image:url("/assets/images/new-year/firework-teal.webp"); animation-delay:-4s; }
+        #cc-seasonal-hero .cc-ny-firework--lilac { --size:clamp(70px,10vw,160px); top:38%; right:4%; background-image:url("/assets/images/new-year/firework-lilac.webp"); animation-delay:-1s; }
+        @keyframes cc-ny-burst { 0% { transform:scale(.35); opacity:0; } 22% { transform:scale(1); opacity:1; } 70% { transform:scale(1.03); opacity:1; } 100% { transform:scale(1.06); opacity:0; } }
+        #cc-seasonal-hero .cc-ny-content { position:relative; text-wrap:balance; max-width:800px; margin:auto; }
+        #cc-seasonal-hero .cc-ny-logo { display:block; width:min(330px,62vw); height:auto; margin:0 auto; }
+        #cc-seasonal-hero .cc-ny-title { margin:.1em 0 0; font-family:"Kaushan Script","Brush Script MT",cursive; font-size:clamp(3.4rem,8.6vw,7.4rem); font-weight:400; line-height:1.08; color:#4a148c; }
+        #cc-seasonal-hero .cc-ny-title span { color:#087f8c; white-space:nowrap; }
+        #cc-seasonal-hero .cc-ny-swash { display:block; width:min(30rem,70%); height:auto; margin:0 auto 1rem; }
+        #cc-seasonal-hero .cc-ny-from { margin:0; font-size:clamp(1.05rem,1.9vw,1.45rem); font-weight:700; line-height:1.35; }
+        #cc-seasonal-hero .cc-ny-wish { max-width:36rem; margin:.5rem auto; font-size:clamp(1rem,1.6vw,1.25rem); font-weight:500; line-height:1.45; }
+        #cc-seasonal-hero .cc-ny-together { margin:0; font-size:clamp(1.05rem,1.9vw,1.45rem); font-weight:700; line-height:1.35; }
+        #cc-seasonal-hero .cc-ny-cta { display:inline-flex; align-items:center; gap:.65rem; margin:1.25rem 0 0; padding:.8rem 1.9rem; border-radius:999px; color:#fff; background:#483086; box-shadow:0 10px 28px rgba(72,48,134,.25); font-weight:700; text-decoration:none; transition:transform .2s ease,background-color .2s ease; }
+        #cc-seasonal-hero .cc-ny-cta:hover { transform:translateY(-3px); background:#5b3fa3; }
+        #cc-seasonal-hero .cc-ny-cta:focus-visible { outline:3px solid #087f8c; outline-offset:4px; }
+        @media (min-width:768px) and (max-width:1279px) { #cc-seasonal-hero .cc-ny-firework--blue { top:44%; left:-5%; } #cc-seasonal-hero .cc-ny-firework--lilac { top:44%; right:-4%; } }
+        /* Phones: fireworks sit above the message and the skyline is cropped, not squashed. */
+        @media (max-width:767px) {
+            #cc-seasonal-hero { padding-top:7.5rem; background:radial-gradient(ellipse 95% 50% at 50% 54%,#fff 0 60%,rgba(255,255,255,.85) 78%,rgba(255,255,255,0) 100%),linear-gradient(180deg,#2b3fa8 0%,#3f78d6 30%,#9cc0f0 74%,#f3e9f6 100%); }
+            #cc-seasonal-hero .cc-ny-skyline { background-size:auto 100%; background-position:22% 100%; }
+            #cc-seasonal-hero .cc-ny-firework--purple { top:-14px; left:-18px; --size:150px; }
+            #cc-seasonal-hero .cc-ny-firework--blue { top:8px; left:37%; --size:84px; }
+            #cc-seasonal-hero .cc-ny-firework--teal { top:-4px; right:-14px; --size:125px; }
+            #cc-seasonal-hero .cc-ny-firework--lilac { display:none; }
+        }
+        @media (prefers-reduced-motion:reduce) { #cc-seasonal-hero .cc-ny-firework { animation:none; } #cc-seasonal-hero .cc-ny-cta { transition:none; } }
     </style>
     <!-- Site-wide custom stylesheet (animations, layout fixes, components) -->
     <link rel="stylesheet" href="/css/main.9eb98478.css">
@@ -368,7 +356,7 @@
              CTA buttons. AOS fade-up animation on the content block.
              Animated blob decorations in the background use CSS keyframes.
              ================================================================ -->
-        <!-- Standard homepage hero, restored automatically from 1 January 2027. -->
+        <!-- Standard homepage hero, restored automatically from 11 January 2027. -->
         <section id="cc-normal-hero" class="relative pt-20 pb-16 lg:pt-12 lg:pb-20 overflow-hidden w-full flex items-center min-h-[68vh]">
             <div class="absolute inset-0 bg-hero-gradient opacity-5 z-0 pointer-events-none"></div>
             <div class="absolute top-0 -left-4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob pointer-events-none"></div>
@@ -403,26 +391,21 @@
             </div>
         </section>
 
-        <!-- Seasonal Christmas greeting: responsive live text with layered snowfall. -->
-        <section id="cc-seasonal-hero" aria-label="Compass Consult wishes all clients and partners a Merry Christmas and all the best for 2027">
-            <div class="cc-winter-glow" aria-hidden="true"></div>
-            <span class="cc-winter-ornament cc-winter-ornament--one" aria-hidden="true">❄</span>
-            <span class="cc-winter-ornament cc-winter-ornament--two" aria-hidden="true">✳</span>
-            <span class="cc-winter-ornament cc-winter-ornament--three" aria-hidden="true">❄</span>
-            <div class="cc-winter-content">
-                <img class="cc-winter-logo" src="/assets/logos/christmas-logo.webp" width="240" height="160" alt="Compass Consult" loading="eager" decoding="async">
-                                        <p class="cc-winter-greeting">Wishing all our clients and partners a very</p>
-                <h1 class="cc-winter-merry">Merry Christmas</h1>
-                <div class="cc-winter-rule" aria-hidden="true"></div>
-                <p class="cc-winter-greeting">and all the best for</p>
-                <p class="cc-winter-newyear">2027</p>
-                <p class="cc-winter-thanks">Thank you for your trust and support throughout 2026. We look forward to working with you in 2027.</p>
-                <a class="cc-winter-footer" href="/pages/services.html">Find your way <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="cc-snowfall" aria-hidden="true">
-                <span class="cc-snow-layer cc-snow-layer--far"></span>
-                <span class="cc-snow-layer cc-snow-layer--mid"></span>
-                <span class="cc-snow-layer cc-snow-layer--near"></span>
+        <!-- Seasonal New Year greeting: live text over fireworks and a London skyline. -->
+        <section id="cc-seasonal-hero" aria-label="Happy New Year from Compass Consult">
+            <div class="cc-ny-skyline" aria-hidden="true"></div>
+            <span class="cc-ny-firework cc-ny-firework--purple" aria-hidden="true"></span>
+            <span class="cc-ny-firework cc-ny-firework--blue" aria-hidden="true"></span>
+            <span class="cc-ny-firework cc-ny-firework--teal" aria-hidden="true"></span>
+            <span class="cc-ny-firework cc-ny-firework--lilac" aria-hidden="true"></span>
+            <div class="cc-ny-content">
+                <img class="cc-ny-logo" src="/assets/logos/optimized/Logo-960.webp" width="960" height="360" alt="Compass Consult (Employability &amp; Skills) Ltd" loading="lazy" decoding="async">
+                <h1 class="cc-ny-title">Happy <span>New Year</span></h1>
+                <svg class="cc-ny-swash" viewBox="0 0 600 34" aria-hidden="true" focusable="false"><defs><linearGradient id="cc-ny-swash-fill"><stop offset="0" stop-color="#5b1a9c"/><stop offset="1" stop-color="#0a9aa5"/></linearGradient></defs><path d="M0 32C150 6 390-8 600 24 400 4 170 14 0 32Z" fill="url(#cc-ny-swash-fill)"/></svg>
+                <p class="cc-ny-from">From all at Compass Consult (Employability &amp; Skills) Ltd</p>
+                <p class="cc-ny-wish">Wishing our clients, partners, colleagues and friends a healthy, happy and successful New Year.</p>
+                <p class="cc-ny-together">Together, let’s continue to <em>find your way</em> in 2027.</p>
+                <a class="cc-ny-cta" href="/pages/services.html">Find your way <span aria-hidden="true">→</span></a>
             </div>
         </section>
 
