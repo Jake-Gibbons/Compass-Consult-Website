@@ -4,8 +4,8 @@
   "counts": {
     "sourceRecords": 107,
     "uniqueSourceFiles": 106,
-    "catalogueEntries": 120,
-    "storedOriginals": 120
+    "catalogueEntries": 121,
+    "storedOriginals": 121
   },
   "entries": [
     {
@@ -4561,6 +4561,48 @@
         "Housing",
         "Housing benefit",
         "Care leavers"
+      ]
+    },
+    {
+      "id": "government-devolution-js-blog-milburn-report-18-nov-2026-pdf",
+      "canonicalId": "government-devolution-js-blog-milburn-report-18-nov-2026-pdf",
+      "title": "From a Welfare State to a Working State: A Defining Moment for the Future of Employment, Skills and Opportunity",
+      "description": "A blog by Jon Smith on Alan Milburn's review of support for young people. It covers the proposed Youth Opportunity Service, local decision-making, the role of employers, joining up health, skills and employment, and the questions government and local leaders need to answer on implementation.",
+      "alt": "First page of the Compass Consult blog by Jon Smith on the Milburn Review, November 2026.",
+      "originalFilename": "JS Blog Milburn Report 18 Nov 2026.pdf",
+      "sourcePath": "Government & Devolution/JS Blog Milburn Report 18 Nov 2026.pdf",
+      "topic": "Government & Devolution",
+      "subtopic": "",
+      "documentType": "Blogs",
+      "format": "PDF",
+      "directories": [
+        "library"
+      ],
+      "bytes": 176133,
+      "sha256": "FF79695C09E0DE0B02A8CD23E3B2468E1AE4E7EDAC6FD3A8546E69756025AC06",
+      "url": "/assets/resources/Government & Devolution/JS Blog Milburn Report 18 Nov 2026.pdf",
+      "previewUrl": "/assets/resources/_previews/Government & Devolution/JS Blog Milburn Report 18 Nov 2026.webp",
+      "previewKind": "pdf-page",
+      "previewWidth": 600,
+      "previewHeight": 777,
+      "legacyUrls": [],
+      "documentDateLabel": "18 November 2026",
+      "sortDate": "2026-11-18",
+      "isNew": false,
+      "featured": false,
+      "addedOrder": 121,
+      "audience": "",
+      "origin": "sync",
+      "aliasOf": "",
+      "organizations": [
+        "Compass Consult"
+      ],
+      "topics": [
+        "Milburn Review",
+        "Youth Opportunity Service",
+        "Youth Employment",
+        "Devolution",
+        "Employment and skills"
       ]
     }
   ]
