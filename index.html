@@ -198,11 +198,17 @@
         .cc-new-year-season #cc-seasonal-hero { display:block; }
         .cc-new-year-season #cc-normal-hero { display:none; }
         #cc-seasonal-hero .cc-ny-skyline { position:absolute; z-index:-1; inset:auto 0 0; height:var(--cc-band); background:url("/assets/images/new-year/skyline.webp") 50% 100%/100% 100% no-repeat; pointer-events:none; }
-        #cc-seasonal-hero .cc-ny-firework { position:absolute; z-index:-1; width:var(--size); aspect-ratio:1; background:center/contain no-repeat; pointer-events:none; animation:cc-ny-burst 6s ease-out infinite; }
+        #cc-seasonal-hero .cc-ny-firework { position:absolute; z-index:-2; width:var(--size); aspect-ratio:1; background:center/contain no-repeat; pointer-events:none; animation:cc-ny-burst 6s ease-out infinite; }
         #cc-seasonal-hero .cc-ny-firework--purple { --size:clamp(120px,19vw,290px); top:-2%; left:-2%; background-image:url("/assets/images/new-year/firework-purple.webp"); }
         #cc-seasonal-hero .cc-ny-firework--blue { --size:clamp(80px,12vw,190px); top:40%; left:2%; background-image:url("/assets/images/new-year/firework-blue.webp"); animation-delay:-2s; }
         #cc-seasonal-hero .cc-ny-firework--teal { --size:clamp(105px,15vw,240px); top:0; right:-1%; background-image:url("/assets/images/new-year/firework-teal.webp"); animation-delay:-4s; }
         #cc-seasonal-hero .cc-ny-firework--lilac { --size:clamp(70px,10vw,160px); top:38%; right:4%; background-image:url("/assets/images/new-year/firework-lilac.webp"); animation-delay:-1s; }
+        #cc-seasonal-hero .cc-ny-firework--a { --size:clamp(70px,9vw,150px); top:1%; left:21%; background-image:url("/assets/images/new-year/firework-blue.webp"); animation-delay:-3.3s; }
+        #cc-seasonal-hero .cc-ny-firework--b { --size:clamp(65px,8vw,135px); top:-1%; right:20%; background-image:url("/assets/images/new-year/firework-lilac.webp"); animation-delay:-5.2s; }
+        #cc-seasonal-hero .cc-ny-firework--c { --size:clamp(60px,8vw,130px); top:27%; left:-2%; background-image:url("/assets/images/new-year/firework-teal.webp"); animation-delay:-.6s; }
+        #cc-seasonal-hero .cc-ny-firework--d { --size:clamp(75px,10vw,165px); top:25%; right:-3%; background-image:url("/assets/images/new-year/firework-purple.webp"); animation-delay:-2.7s; }
+        #cc-seasonal-hero .cc-ny-firework--e { --size:clamp(50px,7vw,110px); top:55%; left:15%; background-image:url("/assets/images/new-year/firework-lilac.webp"); animation-delay:-4.6s; }
+        #cc-seasonal-hero .cc-ny-firework--f { --size:clamp(55px,8vw,125px); top:55%; right:14%; background-image:url("/assets/images/new-year/firework-blue.webp"); animation-delay:-3.8s; }
         @keyframes cc-ny-burst { 0% { transform:scale(.35); opacity:0; } 22% { transform:scale(1); opacity:1; } 70% { transform:scale(1.03); opacity:1; } 100% { transform:scale(1.06); opacity:0; } }
         #cc-seasonal-hero .cc-ny-content { position:relative; text-wrap:balance; max-width:800px; margin:auto; }
         #cc-seasonal-hero .cc-ny-logo { display:block; width:min(330px,62vw); height:auto; margin:0 auto; }
@@ -215,7 +221,7 @@
         #cc-seasonal-hero .cc-ny-cta { display:inline-flex; align-items:center; gap:.65rem; margin:1.25rem 0 0; padding:.8rem 1.9rem; border-radius:999px; color:#fff; background:#483086; box-shadow:0 10px 28px rgba(72,48,134,.25); font-weight:700; text-decoration:none; transition:transform .2s ease,background-color .2s ease; }
         #cc-seasonal-hero .cc-ny-cta:hover { transform:translateY(-3px); background:#5b3fa3; }
         #cc-seasonal-hero .cc-ny-cta:focus-visible { outline:3px solid #087f8c; outline-offset:4px; }
-        @media (min-width:768px) and (max-width:1279px) { #cc-seasonal-hero .cc-ny-firework--blue { top:44%; left:-5%; } #cc-seasonal-hero .cc-ny-firework--lilac { top:44%; right:-4%; } }
+        @media (min-width:768px) and (max-width:1279px) { #cc-seasonal-hero .cc-ny-firework--blue { top:44%; left:-5%; } #cc-seasonal-hero .cc-ny-firework--lilac { top:44%; right:-4%; } #cc-seasonal-hero .cc-ny-firework--c { top:27%; left:-3%; } #cc-seasonal-hero .cc-ny-firework--d { top:25%; right:-3%; } #cc-seasonal-hero .cc-ny-firework--e { top:62%; left:3%; } #cc-seasonal-hero .cc-ny-firework--f { top:61%; right:3%; } }
         /* Phones: fireworks sit above the message and the skyline is cropped, not squashed. */
         @media (max-width:767px) {
             #cc-seasonal-hero { padding-top:7.5rem; background:radial-gradient(ellipse 95% 50% at 50% 54%,#fff 0 60%,rgba(255,255,255,.85) 78%,rgba(255,255,255,0) 100%),linear-gradient(180deg,#2b3fa8 0%,#3f78d6 30%,#9cc0f0 74%,#f3e9f6 100%); }
@@ -223,7 +229,13 @@
             #cc-seasonal-hero .cc-ny-firework--purple { top:-14px; left:-18px; --size:150px; }
             #cc-seasonal-hero .cc-ny-firework--blue { top:8px; left:37%; --size:84px; }
             #cc-seasonal-hero .cc-ny-firework--teal { top:-4px; right:-14px; --size:125px; }
-            #cc-seasonal-hero .cc-ny-firework--lilac { display:none; }
+            #cc-seasonal-hero .cc-ny-firework--lilac { top:112px; right:1%; --size:72px; }
+            #cc-seasonal-hero .cc-ny-firework--a { top:-26px; left:27%; --size:64px; }
+            #cc-seasonal-hero .cc-ny-firework--b { top:-22px; left:58%; right:auto; --size:70px; }
+            #cc-seasonal-hero .cc-ny-firework--c { top:128px; left:1%; --size:66px; }
+            #cc-seasonal-hero .cc-ny-firework--d { top:76px; right:27%; --size:66px; }
+            #cc-seasonal-hero .cc-ny-firework--e { top:215px; left:-22px; --size:80px; }
+            #cc-seasonal-hero .cc-ny-firework--f { top:205px; right:-26px; --size:88px; }
         }
         @media (prefers-reduced-motion:reduce) { #cc-seasonal-hero .cc-ny-firework { animation:none; } #cc-seasonal-hero .cc-ny-cta { transition:none; } }
     </style>
@@ -398,6 +410,12 @@
             <span class="cc-ny-firework cc-ny-firework--blue" aria-hidden="true"></span>
             <span class="cc-ny-firework cc-ny-firework--teal" aria-hidden="true"></span>
             <span class="cc-ny-firework cc-ny-firework--lilac" aria-hidden="true"></span>
+            <span class="cc-ny-firework cc-ny-firework--a" aria-hidden="true"></span>
+            <span class="cc-ny-firework cc-ny-firework--b" aria-hidden="true"></span>
+            <span class="cc-ny-firework cc-ny-firework--c" aria-hidden="true"></span>
+            <span class="cc-ny-firework cc-ny-firework--d" aria-hidden="true"></span>
+            <span class="cc-ny-firework cc-ny-firework--e" aria-hidden="true"></span>
+            <span class="cc-ny-firework cc-ny-firework--f" aria-hidden="true"></span>
             <div class="cc-ny-content">
                 <img class="cc-ny-logo" src="/assets/logos/optimized/Logo-640.webp" width="640" height="240" alt="Compass Consult (Employability &amp; Skills) Ltd" loading="eager" fetchpriority="high">
                 <h1 class="cc-ny-title">Happy <span>New Year</span></h1>
